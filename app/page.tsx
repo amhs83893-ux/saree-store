@@ -18,6 +18,24 @@ type SareeItem = {
   image: string;
 };
 
+type CustomerOrderForm = {
+  fullName: string;
+  fullAddress: string;
+  landmark: string;
+  areaPincode: string;
+  callingNo: string;
+  alternativeNo: string;
+};
+
+const emptyOrderForm: CustomerOrderForm = {
+  fullName: "",
+  fullAddress: "",
+  landmark: "",
+  areaPincode: "",
+  callingNo: "",
+  alternativeNo: "",
+};
+
 const collections: SareeItem[] = [
   {
     id: "powerloom-saree",
@@ -81,46 +99,52 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
   "Cotton Silk": "Cotton Silk",
 };
 
-function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) {
+function buildWhatsAppUrl(
+  itemTitle?: string,
+  price?: number,
+  imagePath?: string,
+  form?: CustomerOrderForm
+) {
   const fullPhotoUrl = imagePath ? SITE_URL + imagePath : "";
-  const lines =
-    price !== undefined
-      ? [
-          "*Shri Sharda Saree*",
-          "Selected Saree: " + itemTitle,
-          "Price: ₹" + price,
-          ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
-          "",
-          "• Please make sure calling is available on the mobile number you send",
-          "• Cash On Delivery Not Available ❌",
-          "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
-          "Delivery in 3 to 5 days via courier",
-          "",
-          "*Shipping Details:*",
-          "Full Name :",
-          "Full Address :",
-          "Landmark :",
-          "Area Pincode :",
-          "Calling No. :",
-          "Alternative Mo. No. :",
-        ]
-      : [
-          "*Shri Sharda Saree*",
-          "Inquiry For: " + itemTitle + " (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
-          "",
-          "• Please make sure calling is available on the mobile number you send",
-          "• Cash On Delivery Not Available ❌",
-          "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
-          "Delivery in 3 to 5 days via courier",
-          "",
-          "*Shipping Details:*",
-          "Full Name :",
-          "Full Address :",
-          "Landmark :",
-          "Area Pincode :",
-          "Calling No. :",
-          "Alternative Mo. No. :",
-        ];
+  const f = form ?? emptyOrderForm;
+
+  const lines = itemTitle
+    ? [
+        "*Shri Sharda Saree*",
+        "Selected Saree: " + itemTitle,
+        "Price: ₹" + (price ?? PRICE_PER_SAREE),
+        ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
+        "",
+        "• Please make sure calling is available on the mobile number you send",
+        "• Cash On Delivery Not Available ❌",
+        "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
+        "Delivery in 3 to 5 days via courier",
+        "",
+        "*Shipping Details:*",
+        "Full Name : " + f.fullName.trim(),
+        "Full Address : " + f.fullAddress.trim(),
+        "Landmark : " + f.landmark.trim(),
+        "Area Pincode : " + f.areaPincode.trim(),
+        "Calling No. : " + f.callingNo.trim(),
+        "Alternative Mo. No. : " + f.alternativeNo.trim(),
+      ]
+    : [
+        "*Shri Sharda Saree*",
+        "Inquiry For: Saree Collection (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
+        "",
+        "• Please make sure calling is available on the mobile number you send",
+        "• Cash On Delivery Not Available ❌",
+        "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
+        "Delivery in 3 to 5 days via courier",
+        "",
+        "*Shipping Details:*",
+        "Full Name : " + f.fullName.trim(),
+        "Full Address : " + f.fullAddress.trim(),
+        "Landmark : " + f.landmark.trim(),
+        "Area Pincode : " + f.areaPincode.trim(),
+        "Calling No. : " + f.callingNo.trim(),
+        "Alternative Mo. No. : " + f.alternativeNo.trim(),
+      ];
 
   return (
     "https://wa.me/" +
@@ -133,13 +157,39 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
 export default function HomePage() {
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | SareeItem["category"]>("All");
+  const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
+    null
+  );
+  const [orderForm, setOrderForm] = useState<CustomerOrderForm>(emptyOrderForm);
 
   const visibleItems =
     selectedCategory === "All"
       ? collections
       : collections.filter((item) => item.category === selectedCategory);
 
-  const generalWhatsAppLink = getWhatsAppLink("Saree Collection");
+  const generalWhatsAppLink = buildWhatsAppUrl();
+
+  function openOrderModal(item: SareeItem) {
+    setActiveOrderSaree(item);
+    setOrderForm(emptyOrderForm);
+  }
+
+  function closeOrderModal() {
+    setActiveOrderSaree(null);
+  }
+
+  function handleFormSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (!activeOrderSaree) return;
+    const url = buildWhatsAppUrl(
+      activeOrderSaree.title,
+      activeOrderSaree.price,
+      activeOrderSaree.image,
+      orderForm
+    );
+    window.open(url, "_blank", "noopener,noreferrer");
+    closeOrderModal();
+  }
 
   return (
     <main className="min-h-screen bg-[#fbf8f3] text-[#241715]">
@@ -200,8 +250,8 @@ export default function HomePage() {
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
             Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
-            Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—message us directly on
-            WhatsApp with your shipping details for availability and courier dispatch.
+            Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—select a saree to fill
+            your shipping details and send your order directly on WhatsApp.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -301,19 +351,192 @@ export default function HomePage() {
               </div>
 
               <div className="border-t border-[#efe2ce] bg-[#fffdf9] p-4">
-                <a
-                  href={getWhatsAppLink(item.title, item.price, item.image)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={() => openOrderModal(item)}
                   className="block w-full rounded-lg bg-[#1b7a4b] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs transition hover:bg-[#145e39]"
                 >
                   Order on WhatsApp • ₹{item.price}
-                </a>
+                </button>
               </div>
             </article>
           ))}
         </div>
       </section>
+
+      {/* Order Details Popup Modal */}
+      {activeOrderSaree && (
+        <div
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#241715]/60 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="order-modal-title"
+        >
+          <div className="max-h-[92vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#e3cfa8] bg-[#fffdf9] p-5 shadow-xl sm:p-6">
+            <div className="flex items-start justify-between gap-4 border-b border-[#efe2ce] pb-4">
+              <div className="flex items-center gap-3.5">
+                <img
+                  src={activeOrderSaree.image}
+                  alt={activeOrderSaree.title}
+                  className="h-16 w-14 shrink-0 rounded-lg border border-[#e3cfa8] object-cover bg-[#f4ece0]"
+                />
+                <div>
+                  <span className="inline-block rounded-full bg-[#fdf5e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#7c4d16]">
+                    {activeOrderSaree.badge}
+                  </span>
+                  <h4
+                    id="order-modal-title"
+                    className="mt-1 text-base font-bold text-[#241715]"
+                  >
+                    {activeOrderSaree.title}
+                  </h4>
+                  <p className="text-sm font-bold text-[#5e1924]">
+                    Price: ₹{activeOrderSaree.price}
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeOrderModal}
+                aria-label="Close order form"
+                className="rounded-lg border border-[#dcc5a5] px-2.5 py-1 text-xs font-semibold text-[#4e3832] transition hover:bg-[#f6efe5]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-3 rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-3 text-xs leading-relaxed text-[#4e3832]">
+              <p>• Please make sure calling is available on the mobile number you send</p>
+              <p>• Cash On Delivery Not Available ❌ • कैश ऑन डिलीवरी उपलब्ध नहीं है ❌</p>
+              <p className="mt-0.5 font-medium text-[#241715]">
+                Delivery in 3 to 5 days via courier
+              </p>
+            </div>
+
+            <form onSubmit={handleFormSubmit} className="mt-4 space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-[#241715]">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={orderForm.fullName}
+                  onChange={(e) =>
+                    setOrderForm({ ...orderForm, fullName: e.target.value })
+                  }
+                  placeholder="Enter full name"
+                  className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-[#241715]">
+                  Full Address *
+                </label>
+                <textarea
+                  rows={2}
+                  required
+                  value={orderForm.fullAddress}
+                  onChange={(e) =>
+                    setOrderForm({ ...orderForm, fullAddress: e.target.value })
+                  }
+                  placeholder="House no., street, locality, city, state"
+                  className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                />
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241715]">
+                    Landmark
+                  </label>
+                  <input
+                    type="text"
+                    value={orderForm.landmark}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, landmark: e.target.value })
+                    }
+                    placeholder="Nearby landmark"
+                    className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241715]">
+                    Area Pincode *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={orderForm.areaPincode}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, areaPincode: e.target.value })
+                    }
+                    placeholder="6-digit pincode"
+                    className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div>
+                  <label className="block text-xs font-semibold text-[#241715]">
+                    Calling No. *
+                  </label>
+                  <input
+                    type="tel"
+                    required
+                    value={orderForm.callingNo}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, callingNo: e.target.value })
+                    }
+                    placeholder="Active calling number"
+                    className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-[#241715]">
+                    Alternative Mo. No.
+                  </label>
+                  <input
+                    type="tel"
+                    value={orderForm.alternativeNo}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, alternativeNo: e.target.value })
+                    }
+                    placeholder="Optional second number"
+                    className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                  />
+                </div>
+              </div>
+
+              <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
+                <button
+                  type="submit"
+                  className="flex-1 rounded-lg bg-[#1b7a4b] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs transition hover:bg-[#145e39]"
+                >
+                  Send Order on WhatsApp • ₹{activeOrderSaree.price}
+                </button>
+                <a
+                  href={buildWhatsAppUrl(
+                    activeOrderSaree.title,
+                    activeOrderSaree.price,
+                    activeOrderSaree.image
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-lg border border-[#d6be9b] bg-white px-4 py-2.5 text-center text-xs font-semibold text-[#241715] transition hover:bg-[#f6efe5] sm:flex sm:items-center"
+                >
+                  Direct Chat
+                </a>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
 
       {/* Store Highlights Section */}
       <section id="highlights" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
@@ -331,9 +554,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#5e1924]">Step-by-Step Order Form</p>
+            <p className="text-sm font-bold text-[#5e1924]">Guided Order Box</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Pre-filled WhatsApp format with photo link, COD note, and shipping fields.
+              Enter name, address, pincode, and calling number right on the site.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
