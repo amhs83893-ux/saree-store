@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 
 const WHATSAPP_NUMBER = "919236760668";
+const SITE_URL = "https://shrishardasaree.com";
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
@@ -80,13 +81,15 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
   "Cotton Silk": "Cotton Silk",
 };
 
-function getWhatsAppLink(itemTitle: string, price?: number) {
+function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) {
+  const fullPhotoUrl = imagePath ? SITE_URL + imagePath : "";
   const lines =
     price !== undefined
       ? [
           "*Shri Sharda Saree*",
           "Selected Saree: " + itemTitle,
           "Price: ₹" + price,
+          ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
           "",
           "Online payment available | Cash on delivery (COD) details on confirmation",
           "Delivery in 3 to 5 days via courier",
@@ -297,7 +300,7 @@ export default function HomePage() {
 
               <div className="border-t border-[#efe2ce] bg-[#fffdf9] p-4">
                 <a
-                  href={getWhatsAppLink(item.title, item.price)}
+                  href={getWhatsAppLink(item.title, item.price, item.image)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="block w-full rounded-lg bg-[#1b7a4b] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs transition hover:bg-[#145e39]"
@@ -328,7 +331,7 @@ export default function HomePage() {
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
             <p className="text-sm font-bold text-[#5e1924]">Step-by-Step Order Form</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Pre-filled WhatsApp format for name, address, pincode, and calling number.
+              Pre-filled WhatsApp format with photo link and shipping fields.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
