@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const WHATSAPP_NUMBER = "919236760668"; // अपना 10 अंकों का WhatsApp नंबर (91 के साथ) डालें
+const WHATSAPP_NUMBER = "919236760688"; // अपना 10 अंकों का WhatsApp नंबर (91 के साथ) डालें
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
