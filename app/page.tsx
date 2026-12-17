@@ -97,13 +97,12 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
           "Delivery in 3 to 5 days via courier",
           "",
           "*Shipping Details:*",
-          "Full Name :---------",
-          "Full Address :---------",
-          "Landmark :-------",
-          "Area Pincode :--------",
-          "Calling No. :---------",
-          "Alternative Mo. No. :--------",
-          "Size / Colour :-----------",
+          "Full Name :",
+          "Full Address :",
+          "Landmark :",
+          "Area Pincode :",
+          "Calling No. :",
+          "Alternative Mo. No. :",
         ]
       : [
           "*Shri Sharda Saree*",
@@ -121,7 +120,7 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
           "Area Pincode :",
           "Calling No. :",
           "Alternative Mo. No. :",
-            ];
+        ];
 
   return (
     "https://wa.me/" +
@@ -391,4 +390,3 @@ export default function HomePage() {
     </main>
   );
 }
-      
