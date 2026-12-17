@@ -5,6 +5,8 @@ import React, { useState } from "react";
 const WHATSAPP_NUMBER = "919236760668";
 const SITE_URL = "https://shrishardasaree.com";
 const PRICE_PER_SAREE = 699;
+const UPI_ID = "9236069089.ibz@icici";
+const PAYEE_NAME = "Shri Sharda Saree";
 
 type SareeItem = {
   id: string;
@@ -25,6 +27,7 @@ type CustomerOrderForm = {
   areaPincode: string;
   callingNo: string;
   alternativeNo: string;
+  utrNumber: string;
 };
 
 const emptyOrderForm: CustomerOrderForm = {
@@ -34,6 +37,7 @@ const emptyOrderForm: CustomerOrderForm = {
   areaPincode: "",
   callingNo: "",
   alternativeNo: "",
+  utrNumber: "",
 };
 
 const collections: SareeItem[] = [
@@ -99,6 +103,19 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
   "Cotton Silk": "Cotton Silk",
 };
 
+function buildUpiIntentUrl(amount: number, noteText: string) {
+  return (
+    "upi://pay?pa=" +
+    encodeURIComponent(UPI_ID) +
+    "&pn=" +
+    encodeURIComponent(PAYEE_NAME) +
+    "&am=" +
+    encodeURIComponent(String(amount)) +
+    "&cu=INR&tn=" +
+    encodeURIComponent(noteText)
+  );
+}
+
 function buildWhatsAppUrl(
   itemTitle?: string,
   price?: number,
@@ -107,13 +124,16 @@ function buildWhatsAppUrl(
 ) {
   const fullPhotoUrl = imagePath ? SITE_URL + imagePath : "";
   const f = form ?? emptyOrderForm;
+  const orderPrice = price ?? PRICE_PER_SAREE;
 
   const lines = itemTitle
     ? [
         "*Shri Sharda Saree*",
         "Selected Saree: " + itemTitle,
-        "Price: ₹" + (price ?? PRICE_PER_SAREE),
+        "Price: ₹" + orderPrice,
         ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
+        "UPI ID: " + UPI_ID,
+        "UTR / Payment Ref : " + (f.utrNumber.trim() || "(Will share screenshot)"),
         "",
         "• Please make sure calling is available on the mobile number you send",
         "• Cash On Delivery Not Available ❌",
@@ -131,6 +151,7 @@ function buildWhatsAppUrl(
     : [
         "*Shri Sharda Saree*",
         "Inquiry For: Saree Collection (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
+        "UPI ID: " + UPI_ID,
         "",
         "• Please make sure calling is available on the mobile number you send",
         "• Cash On Delivery Not Available ❌",
@@ -161,6 +182,7 @@ export default function HomePage() {
     null
   );
   const [orderForm, setOrderForm] = useState<CustomerOrderForm>(emptyOrderForm);
+  const [copiedUpi, setCopiedUpi] = useState(false);
 
   const visibleItems =
     selectedCategory === "All"
@@ -172,10 +194,22 @@ export default function HomePage() {
   function openOrderModal(item: SareeItem) {
     setActiveOrderSaree(item);
     setOrderForm(emptyOrderForm);
+    setCopiedUpi(false);
   }
 
   function closeOrderModal() {
     setActiveOrderSaree(null);
+    setCopiedUpi(false);
+  }
+
+  async function handleCopyUpi() {
+    try {
+      await navigator.clipboard.writeText(UPI_ID);
+      setCopiedUpi(true);
+      setTimeout(() => setCopiedUpi(false), 2000);
+    } catch {
+      setCopiedUpi(false);
+    }
   }
 
   function handleFormSubmit(e: React.FormEvent) {
@@ -251,7 +285,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
             Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
             Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—select a saree to fill
-            your shipping details and send your order directly on WhatsApp.
+            your shipping details, pay via UPI, and send your order on WhatsApp.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -364,7 +398,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Order Details Popup Modal */}
+      {/* Order Details & UPI Payment Popup Modal */}
       {activeOrderSaree && (
         <div
           className="fixed inset-0 z-40 flex items-center justify-center bg-[#241715]/60 p-4 backdrop-blur-[2px]"
@@ -378,7 +412,7 @@ export default function HomePage() {
                 <img
                   src={activeOrderSaree.image}
                   alt={activeOrderSaree.title}
-                  className="h-16 w-14 shrink-0 rounded-lg border border-[#e3cfa8] object-cover bg-[#f4ece0]"
+                  className="h-16 w-14 shrink-0 rounded-lg border border-[#e3cfa8] bg-[#f4ece0] object-cover"
                 />
                 <div>
                   <span className="inline-block rounded-full bg-[#fdf5e6] px-2.5 py-0.5 text-[11px] font-semibold text-[#7c4d16]">
@@ -391,7 +425,7 @@ export default function HomePage() {
                     {activeOrderSaree.title}
                   </h4>
                   <p className="text-sm font-bold text-[#5e1924]">
-                    Price: ₹{activeOrderSaree.price}
+                    Amount to Pay: ₹{activeOrderSaree.price}
                   </p>
                 </div>
               </div>
@@ -404,6 +438,43 @@ export default function HomePage() {
               >
                 ✕
               </button>
+            </div>
+
+            {/* UPI Payment Box */}
+            <div className="mt-3 rounded-xl border border-[#dec392] bg-[#fdf5e6] p-3.5 text-xs text-[#241715]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-bold text-[#5e1924]">
+                    Online UPI Payment — ₹{activeOrderSaree.price}
+                  </p>
+                  <p className="mt-0.5 font-mono text-xs font-semibold text-[#241715]">
+                    UPI ID: {UPI_ID}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleCopyUpi}
+                    className="rounded-lg border border-[#9a6224] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-[#5e1924] transition hover:bg-[#fbf8f3]"
+                  >
+                    {copiedUpi ? "Copied ✓" : "Copy UPI ID"}
+                  </button>
+                  <a
+                    href={buildUpiIntentUrl(
+                      activeOrderSaree.price,
+                      activeOrderSaree.title
+                    )}
+                    className="rounded-lg bg-[#5e1924] px-3 py-1.5 text-[11px] font-semibold text-white transition hover:bg-[#46111a]"
+                  >
+                    Pay ₹{activeOrderSaree.price} via UPI App
+                  </a>
+                </div>
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-[#58423b]">
+                Pay ₹{activeOrderSaree.price} using any UPI app (GPay, PhonePe, Paytm, BHIM) and
+                enter the UTR / Transaction ID below or share payment proof on WhatsApp.
+              </p>
             </div>
 
             <div className="mt-3 rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-3 text-xs leading-relaxed text-[#4e3832]">
@@ -513,6 +584,21 @@ export default function HomePage() {
                 </div>
               </div>
 
+              <div>
+                <label className="block text-xs font-semibold text-[#241715]">
+                  UPI UTR / Transaction ID (Optional)
+                </label>
+                <input
+                  type="text"
+                  value={orderForm.utrNumber}
+                  onChange={(e) =>
+                    setOrderForm({ ...orderForm, utrNumber: e.target.value })
+                  }
+                  placeholder="Enter 12-digit UTR or leave blank to send screenshot"
+                  className="mt-1 w-full rounded-lg border border-[#d6be9b] bg-white px-3 py-2 text-sm text-[#241715] focus:border-[#5e1924] focus:outline-none"
+                />
+              </div>
+
               <div className="flex flex-col gap-2.5 pt-2 sm:flex-row">
                 <button
                   type="submit"
@@ -548,9 +634,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#5e1924]">Accurate Weave Notes</p>
+            <p className="text-sm font-bold text-[#5e1924]">Direct UPI Checkout</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Border, pallu, and fabric details are kept clear and true to the piece.
+              Pay ₹{PRICE_PER_SAREE} via UPI app or copy UPI ID right inside the order box.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
