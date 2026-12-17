@@ -118,10 +118,10 @@ export default function HomePage() {
       </div>
 
       {/* Top Header */}
-      <header className="sticky top-0 z-20 border-b border-[#e8dccb] bg-[#fffdf9]/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-[#e5d4b7] bg-[#fffdf9]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9a6224]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a6224]">
               shrishardasaree.com
             </p>
             <h1 className="text-xl font-bold tracking-tight text-[#241715] sm:text-2xl">
@@ -154,12 +154,12 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
-        <div className="rounded-2xl border border-[#e6d8c5] bg-gradient-to-br from-[#ffffff] via-[#fffdf9] to-[#f8efe3] p-6 shadow-sm sm:p-10">
+        <div className="rounded-3xl border border-[#e3cfa8] bg-gradient-to-br from-[#ffffff] via-[#fffdf9] to-[#f7ecdc] p-6 shadow-sm sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-block rounded-full border border-[#e3cfa8] bg-[#fdf5e6] px-3.5 py-1 text-xs font-semibold text-[#7c4d16]">
+            <span className="inline-block rounded-full border border-[#dec392] bg-[#fdf5e6] px-3.5 py-1 text-xs font-semibold text-[#7c4d16]">
               Shri Sharda Saree • Curated Boutique Edit
             </span>
-            <span className="rounded-full bg-[#5e1924] px-4 py-1 text-xs font-bold tracking-wide text-[#fff8ee] shadow-xs">
+            <span className="rounded-full border border-[#9a6224]/30 bg-[#5e1924] px-4 py-1 text-xs font-bold tracking-wide text-[#fdf5e6] shadow-xs">
               Flat Price: ₹{PRICE_PER_SAREE} / Saree
             </span>
           </div>
@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#collections"
-              className="rounded-lg bg-[#5e1924] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#46111a]"
+              className="rounded-lg bg-[#5e1924] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#46111a]"
             >
               Shop Collections
             </a>
@@ -184,7 +184,7 @@ export default function HomePage() {
               href={generalWhatsAppLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-[#d6c2a8] bg-white px-5 py-3 text-sm font-semibold text-[#241715] transition hover:bg-[#f6efe5]"
+              className="rounded-lg border border-[#d6be9b] bg-white px-5 py-3 text-sm font-semibold text-[#241715] transition hover:bg-[#f6efe5]"
             >
               Ask on WhatsApp
             </a>
@@ -194,9 +194,9 @@ export default function HomePage() {
 
       {/* Collections Section */}
       <section id="collections" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e6d8c5] pb-5 lg:flex-row lg:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e5d4b7] pb-5 lg:flex-row lg:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9a6224]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9a6224]">
               Boutique Showcase
             </p>
             <h3 className="mt-1 text-2xl font-bold text-[#241715]">Featured Saree Collections</h3>
@@ -217,7 +217,7 @@ export default function HomePage() {
                   className={
                     active
                       ? "rounded-full bg-[#5e1924] px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition"
-                      : "rounded-full border border-[#dccab3] bg-white px-4 py-1.5 text-xs font-semibold text-[#4e3832] transition hover:border-[#5e1924]/40 hover:bg-[#f8f1e7]"
+                      : "rounded-full border border-[#dcc5a5] bg-white px-4 py-1.5 text-xs font-semibold text-[#4e3832] transition hover:border-[#9a6224] hover:bg-[#fdf6ea]"
                   }
                 >
                   {filterLabels[option]}
@@ -231,7 +231,7 @@ export default function HomePage() {
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e6d8c5] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#d2bc9e] hover:shadow-md"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e3cfa8] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#9a6224] hover:shadow-md"
             >
               <div>
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4ece0]">
@@ -240,10 +240,10 @@ export default function HomePage() {
                     alt={item.title}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 rounded-full border border-[#eadcc6] bg-[#fffdf9]/95 px-3 py-1 text-[11px] font-semibold text-[#241715] shadow-xs">
+                  <span className="absolute top-3 left-3 rounded-full border border-[#e3cfa8] bg-[#fffdf9]/95 px-3 py-1 text-[11px] font-semibold text-[#241715] shadow-xs">
                     {item.badge}
                   </span>
-                  <span className="absolute right-3 bottom-3 rounded-md bg-[#241715]/90 px-2.5 py-1 text-xs font-bold text-[#fdf5e6]">
+                  <span className="absolute right-3 bottom-3 rounded-md border border-[#9a6224]/40 bg-[#241715]/90 px-2.5 py-1 text-xs font-bold text-[#fdf5e6]">
                     ₹{item.price}
                   </span>
                 </div>
@@ -253,7 +253,7 @@ export default function HomePage() {
                     <h4 className="text-base font-bold leading-snug text-[#241715]">
                       {item.title}
                     </h4>
-                    <span className="shrink-0 rounded bg-[#fdf5e6] px-2 py-0.5 text-sm font-bold text-[#5e1924]">
+                    <span className="shrink-0 rounded-md border border-[#e3cfa8] bg-[#fdf5e6] px-2 py-0.5 text-sm font-bold text-[#5e1924]">
                       ₹{item.price}
                     </span>
                   </div>
@@ -269,7 +269,7 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="border-t border-[#efe4d6] bg-[#fffdf9] p-4">
+              <div className="border-t border-[#efe2ce] bg-[#fffdf9] p-4">
                 <a
                   href={getWhatsAppLink(item.title, item.price)}
                   target="_blank"
@@ -286,27 +286,27 @@ export default function HomePage() {
 
       {/* Store Highlights Section */}
       <section id="highlights" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e6d8c5] bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#241715]">Clear Flat Pricing</p>
+        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e3cfa8] bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#5e1924]">Clear Flat Pricing</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Every featured saree is listed at a straightforward ₹{PRICE_PER_SAREE}.
             </p>
           </div>
-          <div className="rounded-xl bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#241715]">Accurate Weave Notes</p>
+          <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#5e1924]">Accurate Weave Notes</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Border, pallu, and fabric details are kept clear and true to the piece.
             </p>
           </div>
-          <div className="rounded-xl bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#241715]">Instant WhatsApp Desk</p>
+          <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#5e1924]">Instant WhatsApp Desk</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Tap any saree to start a direct chat with pre-filled item details.
             </p>
           </div>
-          <div className="rounded-xl bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#241715]">Versatile Edit</p>
+          <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#5e1924]">Versatile Edit</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Balanced selection for daily wear, festive occasions, and gifting.
             </p>
@@ -315,7 +315,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer id="footer-info" className="border-t border-[#e6d8c5] bg-[#fffdf9]">
+      <footer id="footer-info" className="border-t border-[#e3cfa8] bg-[#fffdf9]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-sm text-[#58423b] sm:grid-cols-3 sm:px-6">
           <div>
             <p className="text-base font-bold text-[#241715]">Shri Sharda Saree</p>
