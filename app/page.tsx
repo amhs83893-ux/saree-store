@@ -1,8 +1,8 @@
- "use client";
+"use client";
 
 import React, { useState } from "react";
 
-const WHATSAPP_NUMBER = "919236760688"; // अपना 10 अंकों का WhatsApp नंबर (91 के साथ) डालें
+const WHATSAPP_NUMBER = "919236760668"; // Replace with your WhatsApp number including country code (e.g. 91...)
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
@@ -21,45 +21,45 @@ const collections: SareeItem[] = [
   {
     id: "powerloom-saree",
     category: "Powerloom",
-    badge: "पावरलूम",
-    title: "पावरलूम साड़ी (Powerloom Saree)",
+    badge: "Powerloom",
+    title: "Powerloom Saree",
     price: PRICE_PER_SAREE,
-    fabric: "टिकाऊ पावरलूम बुनाई",
-    borderInfo: "स्पष्ट बॉर्डर व संतुलित पल्लू पैटर्न",
-    note: "दैनिक उपयोग और थोक/खुदरा दोनों के लिए उपयुक्त",
+    fabric: "Durable powerloom weave",
+    borderInfo: "Defined border and balanced pallu pattern",
+    note: "Reliable choice for daily wear and regular boutique stock",
     image: "/images/powerloom-saree.jpg",
   },
   {
     id: "kashmiri-linen-saree",
     category: "Kashmiri Linen",
-    badge: "कश्मीरी लिनेन",
-    title: "कश्मीरी लिनेन साड़ी (Kashmiri Linen Saree)",
+    badge: "Kashmiri Linen",
+    title: "Kashmiri Linen Saree",
     price: PRICE_PER_SAREE,
-    fabric: "हल्का व आरामदायक लिनेन टेक्सचर",
-    borderInfo: "साफ़ बॉर्डर और पारंपरिक पल्लू धारियाँ",
-    note: "हर मौसम में पहनने के लिए मुलायम और आकर्षक",
+    fabric: "Lightweight and comfortable linen texture",
+    borderInfo: "Clean border and classic pallu stripes",
+    note: "Soft feel suited for year-round comfort and easy styling",
     image: "/images/kashmiri-linen-saree.jpg",
   },
   {
     id: "banarasi-silk-saree",
     category: "Banarasi Silk",
-    badge: "बनारसी सिल्क",
-    title: "बनारसी सिल्क साड़ी (Banarasi Silk Saree)",
+    badge: "Banarasi Silk",
+    title: "Banarasi Silk Saree",
     price: PRICE_PER_SAREE,
-    fabric: "समृद्ध बनारसी सिल्क बुनाई",
-    borderInfo: "पारंपरिक बॉर्डर और आकर्षक पल्लू डिज़ाइन",
-    note: "त्योहार, समारोह और खास मौकों के लिए शानदार विकल्प",
+    fabric: "Rich Banarasi silk weave",
+    borderInfo: "Traditional border and ornate pallu motif",
+    note: "Classic pick for festive gatherings and special occasions",
     image: "/images/banarasi-silk-saree.jpg",
   },
   {
     id: "cotton-silk-saree",
     category: "Cotton Silk",
-    badge: "कॉटन सिल्क",
-    title: "कॉटन सिल्क साड़ी (Cotton Silk Saree)",
+    badge: "Cotton Silk",
+    title: "Cotton Silk Saree",
     price: PRICE_PER_SAREE,
-    fabric: "मुलायम कॉटन सिल्क मिश्रित बुनाई",
-    borderInfo: "साफ़ बॉर्डर और संतुलित पल्लू फिनिश",
-    note: "आसान ड्रेप, हल्की चमक और रोज़मर्रा के लिए भरोसेमंद",
+    fabric: "Soft cotton-silk blended weave",
+    borderInfo: "Neat border and refined pallu finish",
+    note: "Easy drape with subtle sheen for everyday elegance",
     image: "/images/cotton-silk-saree.jpg",
   },
 ];
@@ -73,24 +73,24 @@ const filterOptions: Array<"All" | SareeItem["category"]> = [
 ];
 
 const filterLabels: Record<"All" | SareeItem["category"], string> = {
-  All: "सभी साड़ियाँ",
-  Powerloom: "पावरलूम साड़ी",
-  "Kashmiri Linen": "कश्मीरी लिनेन",
-  "Banarasi Silk": "बनारसी सिल्क",
-  "Cotton Silk": "कॉटन सिल्क साड़ी",
+  All: "All Sarees",
+  Powerloom: "Powerloom",
+  "Kashmiri Linen": "Kashmiri Linen",
+  "Banarasi Silk": "Banarasi Silk",
+  "Cotton Silk": "Cotton Silk",
 };
 
 function getWhatsAppLink(itemTitle: string, price?: number) {
   const message =
     price !== undefined
-      ? "नमस्ते श्री शारदा साड़ी, मुझे " +
+      ? "Hello Shri Sharda Saree, I would like details and availability for " +
         itemTitle +
-        " (दाम: ₹" +
+        " (Price: ₹" +
         price +
-        ") के बारे में जानकारी और उपलब्धता जाननी है।"
-      : "नमस्ते श्री शारदा साड़ी, मुझे " +
+        ")."
+      : "Hello Shri Sharda Saree, I would like details and availability for " +
         itemTitle +
-        " के बारे में जानकारी और उपलब्धता जाननी है।";
+        ".";
   return (
     "https://wa.me/" +
     WHATSAPP_NUMBER +
@@ -100,20 +100,21 @@ function getWhatsAppLink(itemTitle: string, price?: number) {
 }
 
 export default function HomePage() {
-  const [selectedCategory, setSelectedCategory] = useState<"All" | SareeItem["category"]>("All");
+  const [selectedCategory, setSelectedCategory] =
+    useState<"All" | SareeItem["category"]>("All");
 
   const visibleItems =
     selectedCategory === "All"
       ? collections
       : collections.filter((item) => item.category === selectedCategory);
 
-  const generalWhatsAppLink = getWhatsAppLink("साड़ी कलेक्शन");
+  const generalWhatsAppLink = getWhatsAppLink("Saree Collection");
 
   return (
     <main className="min-h-screen bg-[#faf7f2] text-[#231914]">
       {/* Top Announcement Bar */}
       <div className="bg-[#231914] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#f7efe4]">
-        श्री शारदा साड़ी • हर साड़ी ₹{PRICE_PER_SAREE} • सीधे WhatsApp पर आसान पूछताछ व ऑर्डर
+        Shri Sharda Saree • Flat ₹{PRICE_PER_SAREE} Per Saree • Direct WhatsApp Inquiry & Ordering
       </div>
 
       {/* Top Header */}
@@ -130,13 +131,13 @@ export default function HomePage() {
 
           <nav className="hidden items-center gap-6 text-sm font-medium text-[#4a3b33] md:flex">
             <a href="#collections" className="transition hover:text-[#8a4b26]">
-              कलेक्शन
+              Collections
             </a>
             <a href="#highlights" className="transition hover:text-[#8a4b26]">
-              विशेषताएँ
+              Highlights
             </a>
             <a href="#footer-info" className="transition hover:text-[#8a4b26]">
-              संपर्क
+              Contact
             </a>
           </nav>
 
@@ -146,7 +147,7 @@ export default function HomePage() {
             rel="noopener noreferrer"
             className="rounded-lg bg-[#1f7a4c] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#175e3a]"
           >
-            WhatsApp पर संपर्क करें
+            Chat on WhatsApp
           </a>
         </div>
       </header>
@@ -156,20 +157,20 @@ export default function HomePage() {
         <div className="rounded-2xl border border-[#e6ddd0] bg-white p-6 shadow-sm sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-block rounded-full bg-[#f6ece3] px-3.5 py-1 text-xs font-semibold text-[#8a4b26]">
-              श्री शारदा साड़ी • आधिकारिक कलेक्शन
+              Shri Sharda Saree • Curated Boutique Edit
             </span>
             <span className="rounded-full border border-[#e6ddd0] bg-[#faf7f2] px-3.5 py-1 text-xs font-bold text-[#231914]">
-              विशेष रेट: ₹{PRICE_PER_SAREE} प्रति साड़ी
+              Flat Price: ₹{PRICE_PER_SAREE} / Saree
             </span>
           </div>
 
           <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-[#231914] sm:text-4xl">
-            असली बुनाई, सही रंग और भरोसेमंद साड़ी कलेक्शन
+            Authentic Weaves, True Shades, and Everyday Saree Craft
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#57473e]">
-            यहाँ आपको हमारी चुनिंदा साड़ियों की श्रेणियाँ मिलेंगी—पावरलूम साड़ी, कश्मीरी लिनेन साड़ी,
-            बनारसी सिल्क साड़ी और कॉटन सिल्क साड़ी। हर साड़ी का रेट ₹{PRICE_PER_SAREE} है और
-            उपलब्धता व रंग की जानकारी के लिए सीधे WhatsApp पर संदेश भेजें।
+            Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
+            Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—message us directly on
+            WhatsApp for color options, fabric details, and stock availability.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -177,7 +178,7 @@ export default function HomePage() {
               href="#collections"
               className="rounded-lg bg-[#8a4b26] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6e3a1c]"
             >
-              कलेक्शन देखें
+              Shop Collections
             </a>
             <a
               href={generalWhatsAppLink}
@@ -185,7 +186,7 @@ export default function HomePage() {
               rel="noopener noreferrer"
               className="rounded-lg border border-[#d6c7b5] bg-[#fffdf9] px-5 py-3 text-sm font-semibold text-[#231914] transition hover:bg-[#f5eee6]"
             >
-              WhatsApp से पूछें
+              Ask on WhatsApp
             </a>
           </div>
         </div>
@@ -195,9 +196,9 @@ export default function HomePage() {
       <section id="collections" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e6ddd0] pb-5 lg:flex-row lg:items-end">
           <div>
-            <h3 className="text-2xl font-bold text-[#231914]">प्रमुख साड़ी कलेक्शन</h3>
+            <h3 className="text-2xl font-bold text-[#231914]">Featured Saree Collections</h3>
             <p className="mt-1 text-sm text-[#57473e]">
-              फ़ोटो, बॉर्डर और पल्लू का विवरण असल साड़ी के अनुसार ही रखा गया है।
+              Border, pallu, and weave notes match the actual saree details clearly.
             </p>
           </div>
 
@@ -210,11 +211,11 @@ export default function HomePage() {
                   key={option}
                   type="button"
                   onClick={() => setSelectedCategory(option)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                  className={
                     active
-                      ? "bg-[#231914] text-white"
-                      : "border border-[#dfd3c3] bg-white text-[#4a3b33] hover:bg-[#f5eee6]"
-                  }`}
+                      ? "rounded-full bg-[#231914] px-3.5 py-1.5 text-xs font-semibold text-white transition"
+                      : "rounded-full border border-[#dfd3c3] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4a3b33] transition hover:bg-[#f5eee6]"
+                  }
                 >
                   {filterLabels[option]}
                 </button>
@@ -255,10 +256,10 @@ export default function HomePage() {
                   </div>
 
                   <p className="mt-2.5 text-sm text-[#4a3b33]">
-                    <strong className="font-semibold">कपड़ा/बुनाई:</strong> {item.fabric}
+                    <strong className="font-semibold">Weave:</strong> {item.fabric}
                   </p>
                   <p className="mt-1 text-sm text-[#4a3b33]">
-                    <strong className="font-semibold">बॉर्डर व पल्लू:</strong> {item.borderInfo}
+                    <strong className="font-semibold">Border &amp; Pallu:</strong> {item.borderInfo}
                   </p>
                   <p className="mt-2 text-xs leading-relaxed text-[#6b594f]">{item.note}</p>
                 </div>
@@ -271,7 +272,7 @@ export default function HomePage() {
                   rel="noopener noreferrer"
                   className="block w-full rounded-lg bg-[#1f7a4c] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#175e3a]"
                 >
-                  WhatsApp पर पूछताछ करें • ₹{item.price}
+                  Order on WhatsApp • ₹{item.price}
                 </a>
               </div>
             </article>
@@ -283,27 +284,27 @@ export default function HomePage() {
       <section id="highlights" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e6ddd0] bg-white p-6 sm:grid-cols-2 lg:grid-cols-4">
           <div>
-            <p className="text-sm font-bold text-[#231914]">स्पष्ट व पारदर्शी रेट</p>
+            <p className="text-sm font-bold text-[#231914]">Clear Flat Pricing</p>
             <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
-              कलेक्शन की हर साड़ी ₹{PRICE_PER_SAREE} के स्पष्ट दाम पर उपलब्ध।
+              Every featured saree is listed at a straightforward ₹{PRICE_PER_SAREE}.
             </p>
           </div>
           <div>
-            <p className="text-sm font-bold text-[#231914]">सही बॉर्डर व पल्लू विवरण</p>
+            <p className="text-sm font-bold text-[#231914]">Accurate Weave Notes</p>
             <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
-              बुनाई, बॉर्डर और पल्लू की जानकारी बिना बढ़ा-चढ़ाए साफ लिखी गई है।
+              Border, pallu, and fabric details are kept clear and true to the piece.
             </p>
           </div>
           <div>
-            <p className="text-sm font-bold text-[#231914]">सीधा WhatsApp संपर्क</p>
+            <p className="text-sm font-bold text-[#231914]">Instant WhatsApp Desk</p>
             <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
-              पसंदीदा साड़ी चुनें और एक क्लिक में सीधे WhatsApp पर बात करें।
+              Tap any saree to start a direct chat with pre-filled item details.
             </p>
           </div>
           <div>
-            <p className="text-sm font-bold text-[#231914]">खुदरा व नियमित कलेक्शन</p>
+            <p className="text-sm font-bold text-[#231914]">Versatile Edit</p>
             <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
-              रोज़मर्रा से लेकर खास अवसरों तक के लिए उपयोगी साड़ी विकल्प।
+              Balanced selection for daily wear, festive occasions, and gifting.
             </p>
           </div>
         </div>
@@ -313,27 +314,28 @@ export default function HomePage() {
       <footer id="footer-info" className="border-t border-[#e6ddd0] bg-[#fffdf9]">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-sm text-[#57473e] sm:grid-cols-3 sm:px-6">
           <div>
-            <p className="text-base font-bold text-[#231914]">Shri Sharda Saree (श्री शारदा साड़ी)</p>
+            <p className="text-base font-bold text-[#231914]">Shri Sharda Saree</p>
             <p className="mt-1.5 text-xs leading-relaxed">
-              खैराबाद बाजार, मोहंदाबाद गोहना, मऊ
+              Khairabad Bazar, Mohamdabad Gohna, Mau
             </p>
             <p className="mt-1 text-xs text-[#736056]">
-              वेबसाइट: shrishardasaree.com
+              Website: shrishardasaree.com
             </p>
           </div>
 
           <div>
-            <p className="font-semibold text-[#231914]">कलेक्शन श्रेणियाँ</p>
+            <p className="font-semibold text-[#231914]">Collections</p>
             <ul className="mt-2 space-y-1.5 text-xs">
-              <li>पावरलूम साड़ी (Powerloom Saree) — ₹{PRICE_PER_SAREE}</li>
-              <li>कश्मीरी लिनेन साड़ी (Kashmiri Linen Saree) — ₹{PRICE_PER_SAREE}</li>
-              <li>बनारसी सिल्क साड़ी (Banarasi Silk Saree) — ₹{PRICE_PER_SAREE}</li>
-              <li>कॉटन सिल्क साड़ी (Cotton Silk Saree) — ₹{PRICE_PER_SAREE}</li>
+              <li>Powerloom Saree — ₹{PRICE_PER_SAREE}</li>
+              <li>Kashmiri Linen Saree — ₹{PRICE_PER_SAREE}</li>
+              <li>Banarasi Silk Saree — ₹{PRICE_PER_SAREE}</li>
+              <li>Cotton Silk Saree — ₹{PRICE_PER_SAREE}</li>
             </ul>
           </div>
-<div className="sm:text-right">
-            <p className="font-semibold text-[#231914]">सीधी सहायता</p>
-            <p className="mt-1.5 text-xs">रंग, स्टॉक या ऑर्डर के लिए संदेश भेजें।</p>
+
+          <div className="sm:text-right">
+            <p className="font-semibold text-[#231914]">Direct Support</p>
+            <p className="mt-1.5 text-xs">Reach out for shades, availability, or orders.</p>
             <div className="mt-3 sm:flex sm:justify-end">
               <a
                 href={generalWhatsAppLink}
@@ -341,11 +343,11 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="inline-block rounded-lg border border-[#1f7a4c] px-3.5 py-2 text-xs font-semibold text-[#1f7a4c] transition hover:bg-[#1f7a4c] hover:text-white"
               >
-                WhatsApp पर चैट करें
+                Message on WhatsApp
               </a>
             </div>
             <p className="mt-4 text-xs text-[#736056]">
-              © 2026 Shri Sharda Saree. सर्वाधिकार सुरक्षित।
+              © 2026 Shri Sharda Saree. All rights reserved.
             </p>
           </div>
         </div>
