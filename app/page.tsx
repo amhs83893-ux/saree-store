@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const WHATSAPP_NUMBER = "919236760668"; // Replace with your WhatsApp number including country code (e.g. 91...)
+const WHATSAPP_NUMBER = "919236760668"; // अपना असली WhatsApp नंबर (91 के साथ) डालें
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
@@ -17,6 +17,7 @@ type SareeItem = {
   image: string;
 };
 
+// नीचे image: के आगे public/ के अंदर का सही पाथ डालें (जैसे "/saree/powerloom.jpg")
 const collections: SareeItem[] = [
   {
     id: "powerloom-saree",
@@ -27,7 +28,7 @@ const collections: SareeItem[] = [
     fabric: "Durable powerloom weave",
     borderInfo: "Defined border and balanced pallu pattern",
     note: "Reliable choice for daily wear and regular boutique stock",
-    image: "/images/powerloom-saree.jpg",
+    image: "/saree/powerloom-saree.jpg",
   },
   {
     id: "kashmiri-linen-saree",
@@ -38,7 +39,7 @@ const collections: SareeItem[] = [
     fabric: "Lightweight and comfortable linen texture",
     borderInfo: "Clean border and classic pallu stripes",
     note: "Soft feel suited for year-round comfort and easy styling",
-    image: "/images/kashmiri-linen-saree.jpg",
+    image: "/saree/kashmiri-linen-saree.jpg",
   },
   {
     id: "banarasi-silk-saree",
@@ -49,7 +50,7 @@ const collections: SareeItem[] = [
     fabric: "Rich Banarasi silk weave",
     borderInfo: "Traditional border and ornate pallu motif",
     note: "Classic pick for festive gatherings and special occasions",
-    image: "/images/banarasi-silk-saree.jpg",
+    image: "/saree/banarasi-silk-saree.jpg",
   },
   {
     id: "cotton-silk-saree",
@@ -60,7 +61,7 @@ const collections: SareeItem[] = [
     fabric: "Soft cotton-silk blended weave",
     borderInfo: "Neat border and refined pallu finish",
     note: "Easy drape with subtle sheen for everyday elegance",
-    image: "/images/cotton-silk-saree.jpg",
+    image: "/saree/cotton-silk-saree.jpg",
   },
 ];
 
@@ -114,7 +115,7 @@ export default function HomePage() {
     <main className="min-h-screen bg-[#faf7f2] text-[#231914]">
       {/* Top Announcement Bar */}
       <div className="bg-[#231914] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#f7efe4]">
-        Shri Sharda Saree • Flat ₹{PRICE_PER_SAREE} Per Saree • Direct WhatsApp Inquiry & Ordering
+        Shri Sharda Saree • Flat ₹{PRICE_PER_SAREE} Per Saree • Direct WhatsApp Inquiry &amp; Ordering
       </div>
 
       {/* Top Header */}
