@@ -81,10 +81,22 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
 };
 
 function getWhatsAppLink(itemTitle: string, price?: number) {
-  const message = price
-    ? नमस्ते श्री शारदा साड़ी, मुझे "${itemTitle}" (दाम: ₹${price}) के बारे में जानकारी और उपलब्धता जाननी है।
-    : नमस्ते श्री शारदा साड़ी, मुझे "${itemTitle}" के बारे में जानकारी और उपलब्धता जाननी है।;
-  return https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)};
+  const message =
+    price !== undefined
+      ? "नमस्ते श्री शारदा साड़ी, मुझे " +
+        itemTitle +
+        " (दाम: ₹" +
+        price +
+        ") के बारे में जानकारी और उपलब्धता जाननी है।"
+      : "नमस्ते श्री शारदा साड़ी, मुझे " +
+        itemTitle +
+        " के बारे में जानकारी और उपलब्धता जाननी है।";
+  return (
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(message)
+  );
 }
 
 export default function HomePage() {
