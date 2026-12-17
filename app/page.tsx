@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const WHATSAPP_NUMBER = "919236760668"; // अपना असली WhatsApp नंबर (91 के साथ) डालें
+const WHATSAPP_NUMBER = "919999999999"; // अपना असली WhatsApp नंबर (91 के साथ) डालें
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
@@ -17,7 +17,6 @@ type SareeItem = {
   image: string;
 };
 
-// नीचे image: के आगे public/ के अंदर का सही पाथ डालें (जैसे "/saree/powerloom.jpg")
 const collections: SareeItem[] = [
   {
     id: "powerloom-saree",
@@ -28,7 +27,7 @@ const collections: SareeItem[] = [
     fabric: "Durable powerloom weave",
     borderInfo: "Defined border and balanced pallu pattern",
     note: "Reliable choice for daily wear and regular boutique stock",
-    image: "/saree/powerloom-saree.jpg",
+    image: "/saree/power-loom-1.jpeg",
   },
   {
     id: "kashmiri-linen-saree",
@@ -39,7 +38,7 @@ const collections: SareeItem[] = [
     fabric: "Lightweight and comfortable linen texture",
     borderInfo: "Clean border and classic pallu stripes",
     note: "Soft feel suited for year-round comfort and easy styling",
-    image: "/saree/kashmiri-linen-saree.jpg",
+    image: "/saree/kashmiri-linen.jpeg",
   },
   {
     id: "banarasi-silk-saree",
@@ -50,7 +49,7 @@ const collections: SareeItem[] = [
     fabric: "Rich Banarasi silk weave",
     borderInfo: "Traditional border and ornate pallu motif",
     note: "Classic pick for festive gatherings and special occasions",
-    image: "/saree/banarasi-silk-saree.jpg",
+    image: "/saree/Maroon_Silk_Saree.jpg",
   },
   {
     id: "cotton-silk-saree",
@@ -61,7 +60,7 @@ const collections: SareeItem[] = [
     fabric: "Soft cotton-silk blended weave",
     borderInfo: "Neat border and refined pallu finish",
     note: "Easy drape with subtle sheen for everyday elegance",
-    image: "/saree/cotton-silk-saree.jpg",
+    image: "/saree/Silk-saree.jpeg",
   },
 ];
 
