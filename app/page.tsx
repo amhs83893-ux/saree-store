@@ -121,8 +121,7 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
           "Area Pincode :",
           "Calling No. :",
           "Alternative Mo. No. :",
-          "Size / Colour :",
-        ];
+            ];
 
   return (
     "https://wa.me/" +
@@ -392,3 +391,4 @@ export default function HomePage() {
     </main>
   );
 }
+      
