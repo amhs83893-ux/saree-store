@@ -345,8 +345,8 @@ export default function HomePage() {
                 WhatsApp पर चैट करें
               </a>
             </div>
-            <p className="mt-4 text-xs text-[#736056]">
-              © {new Date().getFullYear()} Shri Sharda Saree. सर्वाधिकार सुरक्षित।
+          
+             © 2026 Shri Sharda Saree. सर्वाधिकार सुरक्षित।
             </p>
           </div>
         </div>
