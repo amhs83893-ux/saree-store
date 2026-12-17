@@ -331,8 +331,7 @@ export default function HomePage() {
               <li>कॉटन सिल्क साड़ी (Cotton Silk Saree) — ₹{PRICE_PER_SAREE}</li>
             </ul>
           </div>
-
-          <div className="sm:text-right">
+<div className="sm:text-right">
             <p className="font-semibold text-[#231914]">सीधी सहायता</p>
             <p className="mt-1.5 text-xs">रंग, स्टॉक या ऑर्डर के लिए संदेश भेजें।</p>
             <div className="mt-3 sm:flex sm:justify-end">
@@ -345,8 +344,8 @@ export default function HomePage() {
                 WhatsApp पर चैट करें
               </a>
             </div>
-          
-             © 2026 Shri Sharda Saree. सर्वाधिकार सुरक्षित।
+            <p className="mt-4 text-xs text-[#736056]">
+              © 2026 Shri Sharda Saree. सर्वाधिकार सुरक्षित।
             </p>
           </div>
         </div>
