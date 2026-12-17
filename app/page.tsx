@@ -91,23 +91,27 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
           "Price: ₹" + price,
           ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
           "",
-          "Online payment available | Cash on delivery (COD) details on confirmation",
+          "• Please make sure calling is available on the mobile number you send",
+          "• Cash On Delivery Not Available ❌",
+          "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
           "Delivery in 3 to 5 days via courier",
           "",
           "*Shipping Details:*",
-          "Full Name :",
-          "Full Address :",
-          "Landmark :",
-          "Area Pincode :",
-          "Calling No. :",
-          "Alternative Mo. No. :",
-          "Color / Shade Note :",
+          "Full Name :---------",
+          "Full Address :---------",
+          "Landmark :-------",
+          "Area Pincode :--------",
+          "Calling No. :---------",
+          "Alternative Mo. No. :--------",
+          "Size / Colour :-----------",
         ]
       : [
           "*Shri Sharda Saree*",
           "Inquiry For: " + itemTitle + " (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
           "",
-          "Online payment available | Cash on delivery (COD) details on confirmation",
+          "• Please make sure calling is available on the mobile number you send",
+          "• Cash On Delivery Not Available ❌",
+          "• कैश ऑन डिलीवरी उपलब्ध नहीं है ❌",
           "Delivery in 3 to 5 days via courier",
           "",
           "*Shipping Details:*",
@@ -117,7 +121,7 @@ function getWhatsAppLink(itemTitle: string, price?: number, imagePath?: string) 
           "Area Pincode :",
           "Calling No. :",
           "Alternative Mo. No. :",
-          "Color / Shade Note :",
+          "Size / Colour :",
         ];
 
   return (
@@ -331,7 +335,7 @@ export default function HomePage() {
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
             <p className="text-sm font-bold text-[#5e1924]">Step-by-Step Order Form</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Pre-filled WhatsApp format with photo link and shipping fields.
+              Pre-filled WhatsApp format with photo link, COD note, and shipping fields.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
