@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 
-const WHATSAPP_NUMBER = "919236760668"; // अपना असली WhatsApp नंबर (91 के साथ) डालें
+const WHATSAPP_NUMBER = "919236760668";
 const PRICE_PER_SAREE = 699;
 
 type SareeItem = {
@@ -111,32 +111,32 @@ export default function HomePage() {
   const generalWhatsAppLink = getWhatsAppLink("Saree Collection");
 
   return (
-    <main className="min-h-screen bg-[#faf7f2] text-[#231914]">
+    <main className="min-h-screen bg-[#fbf8f3] text-[#241715]">
       {/* Top Announcement Bar */}
-      <div className="bg-[#231914] px-4 py-2 text-center text-xs font-medium tracking-wide text-[#f7efe4]">
+      <div className="bg-[#241715] px-4 py-2.5 text-center text-xs font-medium tracking-wider text-[#f6ead9]">
         Shri Sharda Saree • Flat ₹{PRICE_PER_SAREE} Per Saree • Direct WhatsApp Inquiry &amp; Ordering
       </div>
 
       {/* Top Header */}
-      <header className="sticky top-0 z-20 border-b border-[#e6ddd0] bg-[#fffdf9]/95 backdrop-blur">
+      <header className="sticky top-0 z-20 border-b border-[#e8dccb] bg-[#fffdf9]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a4b26]">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9a6224]">
               shrishardasaree.com
             </p>
-            <h1 className="text-xl font-bold tracking-tight text-[#231914] sm:text-2xl">
+            <h1 className="text-xl font-bold tracking-tight text-[#241715] sm:text-2xl">
               Shri Sharda Saree
             </h1>
           </div>
 
-          <nav className="hidden items-center gap-6 text-sm font-medium text-[#4a3b33] md:flex">
-            <a href="#collections" className="transition hover:text-[#8a4b26]">
+          <nav className="hidden items-center gap-7 text-sm font-medium text-[#4e3832] md:flex">
+            <a href="#collections" className="transition hover:text-[#5e1924]">
               Collections
             </a>
-            <a href="#highlights" className="transition hover:text-[#8a4b26]">
+            <a href="#highlights" className="transition hover:text-[#5e1924]">
               Highlights
             </a>
-            <a href="#footer-info" className="transition hover:text-[#8a4b26]">
+            <a href="#footer-info" className="transition hover:text-[#5e1924]">
               Contact
             </a>
           </nav>
@@ -145,7 +145,7 @@ export default function HomePage() {
             href={generalWhatsAppLink}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-lg bg-[#1f7a4c] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#175e3a]"
+            className="rounded-lg bg-[#1b7a4b] px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#145e39]"
           >
             Chat on WhatsApp
           </a>
@@ -154,20 +154,20 @@ export default function HomePage() {
 
       {/* Hero Section */}
       <section className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
-        <div className="rounded-2xl border border-[#e6ddd0] bg-white p-6 shadow-sm sm:p-10">
+        <div className="rounded-2xl border border-[#e6d8c5] bg-gradient-to-br from-[#ffffff] via-[#fffdf9] to-[#f8efe3] p-6 shadow-sm sm:p-10">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-block rounded-full bg-[#f6ece3] px-3.5 py-1 text-xs font-semibold text-[#8a4b26]">
+            <span className="inline-block rounded-full border border-[#e3cfa8] bg-[#fdf5e6] px-3.5 py-1 text-xs font-semibold text-[#7c4d16]">
               Shri Sharda Saree • Curated Boutique Edit
             </span>
-            <span className="rounded-full border border-[#e6ddd0] bg-[#faf7f2] px-3.5 py-1 text-xs font-bold text-[#231914]">
+            <span className="rounded-full bg-[#5e1924] px-4 py-1 text-xs font-bold tracking-wide text-[#fff8ee] shadow-xs">
               Flat Price: ₹{PRICE_PER_SAREE} / Saree
             </span>
           </div>
 
-          <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight text-[#231914] sm:text-4xl">
+          <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-[#241715] sm:text-4xl">
             Authentic Weaves, True Shades, and Everyday Saree Craft
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#57473e]">
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
             Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
             Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—message us directly on
             WhatsApp for color options, fabric details, and stock availability.
@@ -176,7 +176,7 @@ export default function HomePage() {
           <div className="mt-6 flex flex-wrap gap-3">
             <a
               href="#collections"
-              className="rounded-lg bg-[#8a4b26] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#6e3a1c]"
+              className="rounded-lg bg-[#5e1924] px-5 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-[#46111a]"
             >
               Shop Collections
             </a>
@@ -184,7 +184,7 @@ export default function HomePage() {
               href={generalWhatsAppLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-lg border border-[#d6c7b5] bg-[#fffdf9] px-5 py-3 text-sm font-semibold text-[#231914] transition hover:bg-[#f5eee6]"
+              className="rounded-lg border border-[#d6c2a8] bg-white px-5 py-3 text-sm font-semibold text-[#241715] transition hover:bg-[#f6efe5]"
             >
               Ask on WhatsApp
             </a>
@@ -194,10 +194,13 @@ export default function HomePage() {
 
       {/* Collections Section */}
       <section id="collections" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e6ddd0] pb-5 lg:flex-row lg:items-end">
+        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e6d8c5] pb-5 lg:flex-row lg:items-end">
           <div>
-            <h3 className="text-2xl font-bold text-[#231914]">Featured Saree Collections</h3>
-            <p className="mt-1 text-sm text-[#57473e]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#9a6224]">
+              Boutique Showcase
+            </p>
+            <h3 className="mt-1 text-2xl font-bold text-[#241715]">Featured Saree Collections</h3>
+            <p className="mt-1 text-sm text-[#58423b]">
               Border, pallu, and weave notes match the actual saree details clearly.
             </p>
           </div>
@@ -213,8 +216,8 @@ export default function HomePage() {
                   onClick={() => setSelectedCategory(option)}
                   className={
                     active
-                      ? "rounded-full bg-[#231914] px-3.5 py-1.5 text-xs font-semibold text-white transition"
-                      : "rounded-full border border-[#dfd3c3] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#4a3b33] transition hover:bg-[#f5eee6]"
+                      ? "rounded-full bg-[#5e1924] px-4 py-1.5 text-xs font-semibold text-white shadow-xs transition"
+                      : "rounded-full border border-[#dccab3] bg-white px-4 py-1.5 text-xs font-semibold text-[#4e3832] transition hover:border-[#5e1924]/40 hover:bg-[#f8f1e7]"
                   }
                 >
                   {filterLabels[option]}
@@ -228,49 +231,50 @@ export default function HomePage() {
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-xl border border-[#e6ddd0] bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e6d8c5] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#d2bc9e] hover:shadow-md"
             >
               <div>
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f3ede4]">
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4ece0]">
                   <img
                     src={item.image}
                     alt={item.title}
                     className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#231914] shadow-sm">
+                  <span className="absolute top-3 left-3 rounded-full border border-[#eadcc6] bg-[#fffdf9]/95 px-3 py-1 text-[11px] font-semibold text-[#241715] shadow-xs">
                     {item.badge}
                   </span>
-                  <span className="absolute right-3 bottom-3 rounded-md bg-[#231914]/90 px-2.5 py-1 text-xs font-bold text-white">
+                  <span className="absolute right-3 bottom-3 rounded-md bg-[#241715]/90 px-2.5 py-1 text-xs font-bold text-[#fdf5e6]">
                     ₹{item.price}
                   </span>
                 </div>
 
                 <div className="p-4">
                   <div className="flex items-start justify-between gap-2">
-                    <h4 className="text-base font-bold leading-snug text-[#231914]">
+                    <h4 className="text-base font-bold leading-snug text-[#241715]">
                       {item.title}
                     </h4>
-                    <span className="shrink-0 text-base font-bold text-[#8a4b26]">
+                    <span className="shrink-0 rounded bg-[#fdf5e6] px-2 py-0.5 text-sm font-bold text-[#5e1924]">
                       ₹{item.price}
                     </span>
                   </div>
 
-                  <p className="mt-2.5 text-sm text-[#4a3b33]">
-                    <strong className="font-semibold">Weave:</strong> {item.fabric}
+                  <p className="mt-2.5 text-sm text-[#4e3832]">
+                    <strong className="font-semibold text-[#241715]">Weave:</strong> {item.fabric}
                   </p>
-                  <p className="mt-1 text-sm text-[#4a3b33]">
-                    <strong className="font-semibold">Border &amp; Pallu:</strong> {item.borderInfo}
+                  <p className="mt-1 text-sm text-[#4e3832]">
+                    <strong className="font-semibold text-[#241715]">Border &amp; Pallu:</strong>{" "}
+                    {item.borderInfo}
                   </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[#6b594f]">{item.note}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#6b554d]">{item.note}</p>
                 </div>
               </div>
 
-              <div className="border-t border-[#efe7dc] bg-[#fffdf9] p-4">
+              <div className="border-t border-[#efe4d6] bg-[#fffdf9] p-4">
                 <a
                   href={getWhatsAppLink(item.title, item.price)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-full rounded-lg bg-[#1f7a4c] px-4 py-2.5 text-center text-sm font-semibold text-white transition hover:bg-[#175e3a]"
+                  className="block w-full rounded-lg bg-[#1b7a4b] px-4 py-2.5 text-center text-sm font-semibold text-white shadow-xs transition hover:bg-[#145e39]"
                 >
                   Order on WhatsApp • ₹{item.price}
                 </a>
@@ -282,28 +286,28 @@ export default function HomePage() {
 
       {/* Store Highlights Section */}
       <section id="highlights" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
-        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e6ddd0] bg-white p-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div>
-            <p className="text-sm font-bold text-[#231914]">Clear Flat Pricing</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
+        <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e6d8c5] bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4">
+          <div className="rounded-xl bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#241715]">Clear Flat Pricing</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Every featured saree is listed at a straightforward ₹{PRICE_PER_SAREE}.
             </p>
           </div>
-          <div>
-            <p className="text-sm font-bold text-[#231914]">Accurate Weave Notes</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
+          <div className="rounded-xl bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#241715]">Accurate Weave Notes</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Border, pallu, and fabric details are kept clear and true to the piece.
             </p>
           </div>
-          <div>
-            <p className="text-sm font-bold text-[#231914]">Instant WhatsApp Desk</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
+          <div className="rounded-xl bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#241715]">Instant WhatsApp Desk</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Tap any saree to start a direct chat with pre-filled item details.
             </p>
           </div>
-          <div>
-            <p className="text-sm font-bold text-[#231914]">Versatile Edit</p>
-            <p className="mt-1 text-xs leading-relaxed text-[#57473e]">
+          <div className="rounded-xl bg-[#fbf8f3] p-4">
+            <p className="text-sm font-bold text-[#241715]">Versatile Edit</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
               Balanced selection for daily wear, festive occasions, and gifting.
             </p>
           </div>
@@ -311,20 +315,20 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer id="footer-info" className="border-t border-[#e6ddd0] bg-[#fffdf9]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-sm text-[#57473e] sm:grid-cols-3 sm:px-6">
+      <footer id="footer-info" className="border-t border-[#e6d8c5] bg-[#fffdf9]">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-sm text-[#58423b] sm:grid-cols-3 sm:px-6">
           <div>
-            <p className="text-base font-bold text-[#231914]">Shri Sharda Saree</p>
+            <p className="text-base font-bold text-[#241715]">Shri Sharda Saree</p>
             <p className="mt-1.5 text-xs leading-relaxed">
               Khairabad Bazar, Mohamdabad Gohna, Mau
             </p>
-            <p className="mt-1 text-xs text-[#736056]">
+            <p className="mt-1 text-xs text-[#786157]">
               Website: shrishardasaree.com
             </p>
           </div>
 
           <div>
-            <p className="font-semibold text-[#231914]">Collections</p>
+            <p className="font-semibold text-[#241715]">Collections</p>
             <ul className="mt-2 space-y-1.5 text-xs">
               <li>Powerloom Saree — ₹{PRICE_PER_SAREE}</li>
               <li>Kashmiri Linen Saree — ₹{PRICE_PER_SAREE}</li>
@@ -334,19 +338,19 @@ export default function HomePage() {
           </div>
 
           <div className="sm:text-right">
-            <p className="font-semibold text-[#231914]">Direct Support</p>
+            <p className="font-semibold text-[#241715]">Direct Support</p>
             <p className="mt-1.5 text-xs">Reach out for shades, availability, or orders.</p>
             <div className="mt-3 sm:flex sm:justify-end">
               <a
                 href={generalWhatsAppLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block rounded-lg border border-[#1f7a4c] px-3.5 py-2 text-xs font-semibold text-[#1f7a4c] transition hover:bg-[#1f7a4c] hover:text-white"
+                className="inline-block rounded-lg border border-[#1b7a4b] px-3.5 py-2 text-xs font-semibold text-[#1b7a4b] transition hover:bg-[#1b7a4b] hover:text-white"
               >
                 Message on WhatsApp
               </a>
             </div>
-            <p className="mt-4 text-xs text-[#736056]">
+            <p className="mt-4 text-xs text-[#786157]">
               © 2026 Shri Sharda Saree. All rights reserved.
             </p>
           </div>
