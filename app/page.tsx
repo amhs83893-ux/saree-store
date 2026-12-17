@@ -83,14 +83,14 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
 function getWhatsAppLink(itemTitle: string, price?: number) {
   const message =
     price !== undefined
-      ? "Hello Shri Sharda Saree, I would like details and availability for " +
+      ? "Hello Shri Sharda Saree, I would like to order / check details for " +
         itemTitle +
         " (Price: ₹" +
         price +
-        ")."
+        "). Pincode & City: "
       : "Hello Shri Sharda Saree, I would like details and availability for " +
         itemTitle +
-        ".";
+        ". Pincode & City: ";
   return (
     "https://wa.me/" +
     WHATSAPP_NUMBER +
@@ -170,7 +170,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
             Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
             Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—message us directly on
-            WhatsApp for color options, fabric details, and stock availability.
+            WhatsApp with your pincode and city for availability and delivery details.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -302,13 +302,13 @@ export default function HomePage() {
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
             <p className="text-sm font-bold text-[#5e1924]">Instant WhatsApp Desk</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Tap any saree to start a direct chat with pre-filled item details.
+              Tap any saree to start a direct chat with item and pincode prompt.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#5e1924]">Versatile Edit</p>
+            <p className="text-sm font-bold text-[#5e1924]">Single-Piece Dispatch</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Balanced selection for daily wear, festive occasions, and gifting.
+              Individual saree orders coordinated cleanly via courier shipping.
             </p>
           </div>
         </div>
@@ -339,7 +339,7 @@ export default function HomePage() {
 
           <div className="sm:text-right">
             <p className="font-semibold text-[#241715]">Direct Support</p>
-            <p className="mt-1.5 text-xs">Reach out for shades, availability, or orders.</p>
+            <p className="mt-1.5 text-xs">Reach out for shades, pincode check, or orders.</p>
             <div className="mt-3 sm:flex sm:justify-end">
               <a
                 href={generalWhatsAppLink}
