@@ -81,21 +81,47 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
 };
 
 function getWhatsAppLink(itemTitle: string, price?: number) {
-  const message =
+  const lines =
     price !== undefined
-      ? "Hello Shri Sharda Saree, I would like to order / check details for " +
-        itemTitle +
-        " (Price: ₹" +
-        price +
-        "). Pincode & City: "
-      : "Hello Shri Sharda Saree, I would like details and availability for " +
-        itemTitle +
-        ". Pincode & City: ";
+      ? [
+          "*Shri Sharda Saree*",
+          "Selected Saree: " + itemTitle,
+          "Price: ₹" + price,
+          "",
+          "Online payment available | Cash on delivery (COD) details on confirmation",
+          "Delivery in 3 to 5 days via courier",
+          "",
+          "*Shipping Details:*",
+          "Full Name :",
+          "Full Address :",
+          "Landmark :",
+          "Area Pincode :",
+          "Calling No. :",
+          "Alternative Mo. No. :",
+          "Color / Shade Note :",
+        ]
+      : [
+          "*Shri Sharda Saree*",
+          "Inquiry For: " + itemTitle + " (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
+          "",
+          "Online payment available | Cash on delivery (COD) details on confirmation",
+          "Delivery in 3 to 5 days via courier",
+          "",
+          "*Shipping Details:*",
+          "Full Name :",
+          "Full Address :",
+          "Landmark :",
+          "Area Pincode :",
+          "Calling No. :",
+          "Alternative Mo. No. :",
+          "Color / Shade Note :",
+        ];
+
   return (
     "https://wa.me/" +
     WHATSAPP_NUMBER +
     "?text=" +
-    encodeURIComponent(message)
+    encodeURIComponent(lines.join("\n"))
   );
 }
 
@@ -170,7 +196,7 @@ export default function HomePage() {
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
             Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
             Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—message us directly on
-            WhatsApp with your pincode and city for availability and delivery details.
+            WhatsApp with your shipping details for availability and courier dispatch.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
@@ -300,9 +326,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
-            <p className="text-sm font-bold text-[#5e1924]">Instant WhatsApp Desk</p>
+            <p className="text-sm font-bold text-[#5e1924]">Step-by-Step Order Form</p>
             <p className="mt-1 text-xs leading-relaxed text-[#58423b]">
-              Tap any saree to start a direct chat with item and pincode prompt.
+              Pre-filled WhatsApp format for name, address, pincode, and calling number.
             </p>
           </div>
           <div className="rounded-xl border border-[#efe2ce] bg-[#fbf8f3] p-4">
