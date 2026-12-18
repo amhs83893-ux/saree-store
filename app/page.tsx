@@ -30,6 +30,8 @@ type CustomerOrderForm = {
   utrNumber: string;
 };
 
+type PolicyKey = "privacy" | "shipping" | "terms" | null;
+
 const emptyOrderForm: CustomerOrderForm = {
   fullName: "",
   fullAddress: "",
@@ -103,6 +105,34 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
   "Cotton Silk": "Cotton Silk",
 };
 
+const policyContent: Record<
+  Exclude<PolicyKey, null>,
+  { title: string; points: string[] }
+> = {
+  privacy: {
+    title: "Privacy Policy",
+    points: [
+      "Customer name, address, pincode, and phone numbers are used strictly for order confirmation and courier dispatch.",
+      "We do not sell or rent customer contact details to third-party marketers.",
+    ],
+  },
+  shipping: {
+    title: "Shipping Policy",
+    points: [
+      "Orders are dispatched via courier within 3 to 5 days after payment verification.",
+      "Please share an active calling number and 6-digit pincode for single-piece delivery.",
+      "Cash on delivery is not available; prepaid UPI orders are processed on confirmation.",
+    ],
+  },
+  terms: {
+    title: "Terms of Service",
+    points: [
+      "All featured sarees carry a flat price of ₹699 unless stated otherwise on WhatsApp.",
+      "Minor shade variations can occur due to lighting and screen calibration.",
+    ],
+  },
+};
+
 function buildUpiIntentUrl(amount: number, noteText: string) {
   return (
     "upi://pay?pa=" +
@@ -133,7 +163,8 @@ function buildWhatsAppUrl(
         "Price: ₹" + orderPrice,
         ...(fullPhotoUrl ? ["Saree Photo: " + fullPhotoUrl] : []),
         "UPI ID: " + UPI_ID,
-        "UTR / Payment Ref : " + (f.utrNumber.trim() || "(Will share screenshot)"),
+        "UTR / Payment Ref : " +
+          (f.utrNumber.trim() || "(Will share screenshot)"),
         "",
         "• Please make sure calling is available on the mobile number you send",
         "• Cash On Delivery Not Available ❌",
@@ -150,7 +181,9 @@ function buildWhatsAppUrl(
       ]
     : [
         "*Shri Sharda Saree*",
-        "Inquiry For: Saree Collection (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
+        "Inquiry For: Saree Collection (Flat ₹" +
+          PRICE_PER_SAREE +
+          " / Saree)",
         "UPI ID: " + UPI_ID,
         "",
         "• Please make sure calling is available on the mobile number you send",
@@ -183,6 +216,7 @@ export default function HomePage() {
   );
   const [orderForm, setOrderForm] = useState<CustomerOrderForm>(emptyOrderForm);
   const [copiedUpi, setCopiedUpi] = useState(false);
+  const [openPolicy, setOpenPolicy] = useState<PolicyKey>(null);
 
   const visibleItems =
     selectedCategory === "All"
@@ -624,6 +658,35 @@ export default function HomePage() {
         </div>
       )}
 
+      {/* Policy Info Modal */}
+      {openPolicy && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#241715]/65 p-4 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-md rounded-2xl border border-[#4a3733] bg-[#1d1413] p-6 text-[#f6ead9] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#3a2a27] pb-3">
+              <h4 className="text-base font-bold text-[#e7cfa3]">
+                {policyContent[openPolicy].title}
+              </h4>
+              <button
+                type="button"
+                onClick={() => setOpenPolicy(null)}
+                className="rounded-lg border border-[#4a3733] px-2.5 py-1 text-xs text-[#e7cfa3] hover:bg-[#2c1f1d]"
+              >
+                ✕
+              </button>
+            </div>
+            <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#d9c8b4]">
+              {policyContent[openPolicy].points.map((pt, idx) => (
+                <li key={idx}>• {pt}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
       {/* Store Highlights Section */}
       <section id="highlights" className="mx-auto max-w-6xl px-4 pb-14 sm:px-6">
         <div className="grid grid-cols-1 gap-4 rounded-2xl border border-[#e3cfa8] bg-white p-6 shadow-xs sm:grid-cols-2 lg:grid-cols-4">
@@ -654,48 +717,154 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <footer id="footer-info" className="border-t border-[#e3cfa8] bg-[#fffdf9]">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 gap-8 px-4 py-10 text-sm text-[#58423b] sm:grid-cols-3 sm:px-6">
-          <div>
-            <p className="text-base font-bold text-[#241715]">Shri Sharda Saree</p>
-            <p className="mt-1.5 text-xs leading-relaxed">
-              Khairabad Bazar, Mohamdabad Gohna, Mau
-            </p>
-            <p className="mt-1 text-xs text-[#786157]">
-              Website: shrishardasaree.com
-            </p>
-          </div>
-
-          <div>
-            <p className="font-semibold text-[#241715]">Collections</p>
-            <ul className="mt-2 space-y-1.5 text-xs">
-              <li>Powerloom Saree — ₹{PRICE_PER_SAREE}</li>
-              <li>Kashmiri Linen Saree — ₹{PRICE_PER_SAREE}</li>
-              <li>Banarasi Silk Saree — ₹{PRICE_PER_SAREE}</li>
-              <li>Cotton Silk Saree — ₹{PRICE_PER_SAREE}</li>
-            </ul>
-          </div>
-
-          <div className="sm:text-right">
-            <p className="font-semibold text-[#241715]">Direct Support</p>
-            <p className="mt-1.5 text-xs">Reach out for shades, pincode check, or orders.</p>
-            <div className="mt-3 sm:flex sm:justify-end">
-              <a
-                href={generalWhatsAppLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block rounded-lg border border-[#1b7a4b] px-3.5 py-2 text-xs font-semibold text-[#1b7a4b] transition hover:bg-[#1b7a4b] hover:text-white"
-              >
-                Message on WhatsApp
-              </a>
+      {/* Dark Boutique Footer (SEERAT-inspired layout, India ₹ INR) */}
+      <footer
+        id="footer-info"
+        className="border-t border-[#3b2926] bg-[#160f0e] text-[#e7d9c6]"
+      >
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+          <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+            {/* Brand Column */}
+            <div className="md:col-span-5">
+              <p className="text-2xl font-bold tracking-[0.22em] text-[#f5e7d0]">
+                SHRI SHARDA
+              </p>
+              <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#b9a695]">
+                Considered sarees, curated weaves, and single-piece dispatch from
+                Khairabad Bazar, Mohamdabad Gohna, Mau.
+              </p>
+              <p className="mt-3 font-mono text-[11px] text-[#d6b174]">
+                UPI: {UPI_ID}
+              </p>
             </div>
-            <p className="mt-4 text-xs text-[#786157]">
-              © 2026 Shri Sharda Saree. All rights reserved.
-            </p>
+
+            {/* SHOP Column */}
+            <div className="md:col-span-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
+                Shop
+              </p>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#dfd0be]">
+                <li>
+                  <a href="#collections" className="transition hover:text-[#e7cfa3]">
+                    All Sarees
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory("Powerloom");
+                      document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="transition hover:text-[#e7cfa3]"
+                  >
+                    Powerloom
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCategory("Banarasi Silk");
+                      document.getElementById("collections")?.scrollIntoView({ behavior: "smooth" });
+                    }}
+                    className="transition hover:text-[#e7cfa3]"
+                  >
+                    Banarasi Silk
+                  </button>
+                </li>
+                <li>
+                  <a href="#highlights" className="transition hover:text-[#e7cfa3]">
+                    Highlights
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            {/* HELP Column */}
+            <div className="md:col-span-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
+                Help
+              </p>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#dfd0be]">
+                <li>
+                  <a href={generalWhatsAppLink} target="_blank" rel="noopener noreferrer" className="transition hover:text-[#e7cfa3]">
+                    Contact Information
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("privacy")}
+                    className="transition hover:text-[#e7cfa3]"
+                  >
+                    Privacy Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("shipping")}
+                    className="transition hover:text-[#e7cfa3]"
+                  >
+                    Shipping Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("terms")}
+                    className="transition hover:text-[#e7cfa3]"
+                  >
+                    Terms of Service
+                  </button>
+                </li>
+              </ul>
+            </div>
+
+            {/* CONTACT Column */}
+            <div className="md:col-span-3">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
+                Contact
+              </p>
+              <ul className="mt-4 space-y-2.5 text-xs text-[#dfd0be]">
+                <li>Khairabad Bazar, Mau, UP</li>
+                <li>WhatsApp: +91 92367 60668</li>
+                <li>shrishardasaree.com</li>
+                <li>Flat ₹{PRICE_PER_SAREE} / Saree</li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Bottom Bar */}
+          <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2f211e] pt-6 text-xs text-[#9c8978] sm:flex-row sm:items-center">
+            <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
+
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="rounded border border-[#4a3733] bg-[#221715] px-3 py-1.5 text-[11px] font-medium text-[#f5e7d0]">
+                India | ₹ INR
+              </span>
+              <span className="rounded border border-[#4a3733] bg-[#221715] px-2.5 py-1.5 text-[11px] font-semibold text-[#e7cfa3]">
+                UPI
+              </span>
+              <span className="rounded border border-[#4a3733] bg-[#221715] px-2.5 py-1.5 text-[11px] font-semibold text-[#e7cfa3]">
+                DELHIVERY
+              </span>
+            </div>
           </div>
         </div>
       </footer>
+
+      {/* Floating WhatsApp Chat Button (Bottom-Right) */}
+      <a
+        href={generalWhatsAppLink}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with us on WhatsApp"
+        className="fixed right-5 bottom-5 z-30 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-[#0b2414] shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d]"
+      >
+        <span>Chat with us</span>
+      </a>
     </main>
   );
 }
