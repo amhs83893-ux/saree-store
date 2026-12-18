@@ -349,11 +349,11 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Editorial Hero Banner (SEERAT-inspired full-bleed banner) */}
+      {/* Editorial Hero Banner */}
       <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
           <img
-            src="/saree/Maroon_Silk_Saree.jpg"
+            src="/saree/banner-new.png"
             alt="Shri Sharda Saree Editorial Banner"
             className="h-[430px] w-full object-cover object-center sm:h-[520px]"
           />
