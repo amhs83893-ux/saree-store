@@ -727,11 +727,11 @@ export default function HomePage() {
             {/* Brand Column */}
             <div className="md:col-span-5">
               <p className="text-2xl font-bold tracking-[0.22em] text-[#f5e7d0]">
-                SHRI SHARDA
+                SHRI SHARDA SAREE
               </p>
               <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#b9a695]">
                 Considered sarees, curated weaves, and single-piece dispatch from
-                Khairabad Bazar, Mohamdabad Gohna, Mau.
+                Khairabad Bazar, Mohammadabad Gohna, Mau.
               </p>
               <p className="mt-3 font-mono text-[11px] text-[#d6b174]">
                 UPI: {UPI_ID}
