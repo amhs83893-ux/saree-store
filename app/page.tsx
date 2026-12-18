@@ -116,7 +116,7 @@ const policyContent: Record<
       {
         heading: "Overview",
         points: [
-          "Shri Sharda Saree (shrishardasaree.com) operates this storefront and order inquiry flow from Khairabad Bazar, Mohamdabad Gohna, Mau.",
+          "Shri Sharda Saree (shrishardasaree.com) operates this storefront and order inquiry flow from Khairabad Bazar, Mau, UP.",
           "This Privacy Policy explains how we collect and use details shared during browsing, UPI payment confirmation, and WhatsApp ordering.",
         ],
       },
@@ -310,19 +310,19 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#fbf8f3] text-[#241715]">
       {/* Top Announcement Bar */}
-      <div className="bg-[#241715] px-4 py-2.5 text-center text-xs font-medium tracking-wider text-[#f6ead9]">
-        Shri Sharda Saree • Flat ₹{PRICE_PER_SAREE} Per Saree • Direct WhatsApp Inquiry &amp; Ordering
+      <div className="bg-[#241715] px-4 py-2 text-center text-[11px] font-medium tracking-[0.14em] text-[#f6ead9]">
+        FLAT ₹{PRICE_PER_SAREE} PER SAREE &nbsp;/&nbsp; SINGLE-PIECE COURIER DISPATCH &nbsp;/&nbsp; DIRECT WHATSAPP ORDERING
       </div>
 
       {/* Top Header */}
       <header className="sticky top-0 z-20 border-b border-[#e5d4b7] bg-[#fffdf9]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#9a6224]">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9a6224]">
               shrishardasaree.com
             </p>
-            <h1 className="text-xl font-bold tracking-tight text-[#241715] sm:text-2xl">
-              Shri Sharda Saree
+            <h1 className="text-xl font-bold tracking-[0.12em] text-[#241715] sm:text-2xl">
+              SHRI SHARDA SAREE
             </h1>
           </div>
 
@@ -349,42 +349,44 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section className="mx-auto max-w-6xl px-4 pt-10 pb-8 sm:px-6 sm:pt-14 sm:pb-10">
-        <div className="rounded-3xl border border-[#e3cfa8] bg-gradient-to-br from-[#ffffff] via-[#fffdf9] to-[#f7ecdc] p-6 shadow-sm sm:p-10">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <span className="inline-block rounded-full border border-[#dec392] bg-[#fdf5e6] px-3.5 py-1 text-xs font-semibold text-[#7c4d16]">
-              Shri Sharda Saree • Curated Boutique Edit
-            </span>
-            <span className="rounded-full border border-[#9a6224]/30 bg-[#5e1924] px-4 py-1 text-xs font-bold tracking-wide text-[#fdf5e6] shadow-xs">
-              Flat Price: ₹{PRICE_PER_SAREE} / Saree
-            </span>
-          </div>
+      {/* Editorial Hero Banner (SEERAT-inspired full-bleed banner) */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
+        <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
+          <img
+            src="/saree/Maroon_Silk_Saree.jpg"
+            alt="Shri Sharda Saree Editorial Banner"
+            className="h-[430px] w-full object-cover object-center sm:h-[520px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/92 via-[#160e0d]/65 to-transparent" />
 
-          <h2 className="mt-4 max-w-3xl text-3xl font-bold leading-tight tracking-tight text-[#241715] sm:text-4xl">
-            Authentic Weaves, True Shades, and Everyday Saree Craft
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#58423b]">
-            Explore our core saree edit across Powerloom, Kashmiri Linen, Banarasi Silk, and
-            Cotton Silk. Every saree is priced at ₹{PRICE_PER_SAREE}—select a saree to fill
-            your shipping details, pay via UPI, and send your order on WhatsApp.
-          </p>
+          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:justify-center sm:p-12">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#e7cfa3]">
+              FLAT ₹{PRICE_PER_SAREE} EDIT &nbsp;•&nbsp; MADE WITH CARE
+            </p>
+            <h2 className="mt-3 max-w-xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+              Down to the last weave
+            </h2>
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#f2e6d5] sm:text-base">
+              Powerloom, Kashmiri Linen, Banarasi Silk, and Cotton Silk sarees at ₹
+              {PRICE_PER_SAREE}. True shades, clear border details, and direct WhatsApp ordering.
+            </p>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href="#collections"
-              className="rounded-lg bg-[#5e1924] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#46111a]"
-            >
-              Shop Collections
-            </a>
-            <a
-              href={generalWhatsAppLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-lg border border-[#d6be9b] bg-white px-5 py-3 text-sm font-semibold text-[#241715] transition hover:bg-[#f6efe5]"
-            >
-              Ask on WhatsApp
-            </a>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <a
+                href="#collections"
+                className="rounded-md bg-[#5e1924] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#46111a]"
+              >
+                Shop new arrivals
+              </a>
+              <a
+                href={generalWhatsAppLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-white/75 bg-white/10 px-5 py-3 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
+              >
+                Ask on WhatsApp
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -396,9 +398,9 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#9a6224]">
               Boutique Showcase
             </p>
-            <h3 className="mt-1 text-2xl font-bold text-[#241715]">Featured Saree Collections</h3>
+            <h3 className="mt-1 text-2xl font-bold text-[#241715]">Shop by category</h3>
             <p className="mt-1 text-sm text-[#58423b]">
-              Border, pallu, and weave notes match the actual saree details clearly.
+              Every saree is priced at flat ₹{PRICE_PER_SAREE} with border and pallu details clearly noted.
             </p>
           </div>
 
@@ -786,12 +788,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
             <div className="md:col-span-5">
-              <p className="text-2xl font-bold tracking-[0.22em] text-[#f5e7d0]">
+              <p className="text-2xl font-bold tracking-[0.18em] text-[#f5e7d0]">
                 SHRI SHARDA SAREE
               </p>
               <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#b9a695]">
                 Considered sarees, curated weaves, and single-piece dispatch from
-                Khairabad Bazar, Mohammadabad Gohna, Mau.
+                Khairabad Bazar, Mau, UP.
               </p>
               <p className="mt-3 font-mono text-[11px] text-[#d6b174]">
                 UPI: {UPI_ID}
