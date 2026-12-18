@@ -107,28 +107,76 @@ const filterLabels: Record<"All" | SareeItem["category"], string> = {
 
 const policyContent: Record<
   Exclude<PolicyKey, null>,
-  { title: string; points: string[] }
+  { title: string; updated: string; sections: Array<{ heading: string; points: string[] }> }
 > = {
   privacy: {
     title: "Privacy Policy",
-    points: [
-      "Customer name, address, pincode, and phone numbers are used strictly for order confirmation and courier dispatch.",
-      "We do not sell or rent customer contact details to third-party marketers.",
+    updated: "Last updated: December 18, 2026",
+    sections: [
+      {
+        heading: "Overview",
+        points: [
+          "Shri Sharda Saree (shrishardasaree.com) operates this storefront and order inquiry flow from Khairabad Bazar, Mohamdabad Gohna, Mau.",
+          "This Privacy Policy explains how we collect and use details shared during browsing, UPI payment confirmation, and WhatsApp ordering.",
+        ],
+      },
+      {
+        heading: "Personal Information We Collect",
+        points: [
+          "Contact & Shipping Details: Full name, full address, landmark, 6-digit area pincode, calling number, and alternative mobile number.",
+          "Payment Reference Data: UPI ID used (9236069089.ibz@icici), UTR / transaction reference, or payment proof shared on WhatsApp.",
+          "Order & Communication Data: Selected saree, ₹699 pricing context, and messages sent to our WhatsApp desk (+91 92367 60668).",
+          "Device & Usage Data: Basic browser/network signals needed to load pages and open WhatsApp links.",
+        ],
+      },
+      {
+        heading: "How We Use Information",
+        points: [
+          "To verify pincode serviceability, confirm UPI payments, dispatch single-piece orders via courier, and share tracking updates.",
+          "To respond to shade, weave, and support inquiries and prevent fraud or misuse.",
+        ],
+      },
+      {
+        heading: "Sharing & Third Parties",
+        points: [
+          "Shipping details are shared only with courier/logistics partners (such as Delhivery / Shiprocket) to deliver your order.",
+          "We do not sell customer contact details to third-party data brokers.",
+        ],
+      },
+      {
+        heading: "Children's Data & Contact",
+        points: [
+          "Our storefront is not intended for children to place orders independently.",
+          "For privacy questions, contact us on WhatsApp at +91 92367 60668.",
+        ],
+      },
     ],
   },
   shipping: {
     title: "Shipping Policy",
-    points: [
-      "Orders are dispatched via courier within 3 to 5 days after payment verification.",
-      "Please share an active calling number and 6-digit pincode for single-piece delivery.",
-      "Cash on delivery is not available; prepaid UPI orders are processed on confirmation.",
+    updated: "Last updated: December 18, 2026",
+    sections: [
+      {
+        heading: "Dispatch & Delivery",
+        points: [
+          "Orders are dispatched via courier within 3 to 5 days after UPI payment verification.",
+          "Please provide an active calling number and accurate 6-digit pincode for single-piece delivery.",
+          "Cash on delivery is not available; prepaid UPI orders are processed on confirmation.",
+        ],
+      },
     ],
   },
   terms: {
     title: "Terms of Service",
-    points: [
-      "All featured sarees carry a flat price of ₹699 unless stated otherwise on WhatsApp.",
-      "Minor shade variations can occur due to lighting and screen calibration.",
+    updated: "Last updated: December 18, 2026",
+    sections: [
+      {
+        heading: "Pricing & Shades",
+        points: [
+          "Featured sarees carry a flat price of ₹699 unless stated otherwise on WhatsApp.",
+          "Minor shade variations can occur due to lighting, weave batch, and screen calibration.",
+        ],
+      },
     ],
   },
 };
@@ -354,7 +402,6 @@ export default function HomePage() {
             </p>
           </div>
 
-          {/* Category Filter Tabs */}
           <div className="flex flex-wrap gap-2">
             {filterOptions.map((option) => {
               const active = selectedCategory === option;
@@ -474,7 +521,6 @@ export default function HomePage() {
               </button>
             </div>
 
-            {/* UPI Payment Box */}
             <div className="mt-3 rounded-xl border border-[#dec392] bg-[#fdf5e6] p-3.5 text-xs text-[#241715]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -665,11 +711,16 @@ export default function HomePage() {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-2xl border border-[#4a3733] bg-[#1d1413] p-6 text-[#f6ead9] shadow-2xl">
-            <div className="flex items-center justify-between border-b border-[#3a2a27] pb-3">
-              <h4 className="text-base font-bold text-[#e7cfa3]">
-                {policyContent[openPolicy].title}
-              </h4>
+          <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#4a3733] bg-[#1d1413] p-6 text-[#f6ead9] shadow-2xl">
+            <div className="flex items-start justify-between gap-4 border-b border-[#3a2a27] pb-3">
+              <div>
+                <h4 className="text-lg font-bold text-[#e7cfa3]">
+                  {policyContent[openPolicy].title}
+                </h4>
+                <p className="mt-0.5 text-[11px] text-[#a79382]">
+                  {policyContent[openPolicy].updated}
+                </p>
+              </div>
               <button
                 type="button"
                 onClick={() => setOpenPolicy(null)}
@@ -678,11 +729,21 @@ export default function HomePage() {
                 ✕
               </button>
             </div>
-            <ul className="mt-4 space-y-2.5 text-xs leading-relaxed text-[#d9c8b4]">
-              {policyContent[openPolicy].points.map((pt, idx) => (
-                <li key={idx}>• {pt}</li>
+
+            <div className="mt-4 space-y-4">
+              {policyContent[openPolicy].sections.map((sec) => (
+                <div key={sec.heading}>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#e7cfa3]">
+                    {sec.heading}
+                  </p>
+                  <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-[#d9c8b4]">
+                    {sec.points.map((pt, idx) => (
+                      <li key={idx}>• {pt}</li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
         </div>
       )}
@@ -717,28 +778,26 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Dark Boutique Footer (SEERAT-inspired layout, India ₹ INR) */}
+      {/* Dark Boutique Footer */}
       <footer
         id="footer-info"
         className="border-t border-[#3b2926] bg-[#160f0e] text-[#e7d9c6]"
       >
         <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
-            {/* Brand Column */}
             <div className="md:col-span-5">
               <p className="text-2xl font-bold tracking-[0.22em] text-[#f5e7d0]">
-                SHRI SHARDA SAREE
+                SHRI SHARDA
               </p>
               <p className="mt-3 max-w-sm text-xs leading-relaxed text-[#b9a695]">
                 Considered sarees, curated weaves, and single-piece dispatch from
-                Khairabad Bazar, Mohammadabad Gohna, Mau.
+                Khairabad Bazar, Mohamdabad Gohna, Mau.
               </p>
               <p className="mt-3 font-mono text-[11px] text-[#d6b174]">
                 UPI: {UPI_ID}
               </p>
             </div>
 
-            {/* SHOP Column */}
             <div className="md:col-span-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
                 Shop
@@ -781,7 +840,6 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* HELP Column */}
             <div className="md:col-span-2">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
                 Help
@@ -822,7 +880,6 @@ export default function HomePage() {
               </ul>
             </div>
 
-            {/* CONTACT Column */}
             <div className="md:col-span-3">
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#a79382]">
                 Contact
@@ -836,7 +893,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Bottom Bar */}
           <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#2f211e] pt-6 text-xs text-[#9c8978] sm:flex-row sm:items-center">
             <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
 
@@ -855,7 +911,7 @@ export default function HomePage() {
         </div>
       </footer>
 
-      {/* Floating WhatsApp Chat Button (Bottom-Right) */}
+      {/* Floating WhatsApp Chat Button */}
       <a
         href={generalWhatsAppLink}
         target="_blank"
