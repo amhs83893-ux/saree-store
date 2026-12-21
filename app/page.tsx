@@ -1180,18 +1180,6 @@ export default function HomePage() {
             </div>
           </div>
         </div>
-      </footer>
-
-      {/* Floating WhatsApp Button */}
-      <a
-        href={generalWhatsAppLink}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Chat with us on WhatsApp"
-        className="fixed right-5 bottom-5 z-30 flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-3 text-sm font-semibold text-[#0b2414] shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d]"
-      >
-        <span>Chat with us</span>
-      </a>
     </main>
   );
 }
