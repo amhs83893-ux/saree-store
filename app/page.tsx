@@ -14,17 +14,17 @@ const heroBanners = [
   {
     src: "/saree/banner-new.png",
     alt: "Shri Sharda Saree Power Loom & Boutique Banner",
-    kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MOHAMDABAD GOHNA (MAU)",
-    title: `Retail ₹${PRICE_PER_SAREE} & Wholesale Sarees`,
-    subtitle: `Buy single pieces at flat ₹${PRICE_PER_SAREE} with instant UPI checkout, or order sets and bulk quantities directly from our loom for boutiques and traders.`,
+    kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
+    title: "Quiet luxury, woven in Mau",
+    subtitle: `Discover signature powerloom sarees at flat ₹${PRICE_PER_SAREE} with instant UPI checkout, or order sets and bulk lots directly from our loom.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
     alt: "Tissue Cotton Saree Collection — 6 Colors Available",
-    kicker: "NEW LOOM ARRIVAL • 6 COLORS AVAILABLE",
+    kicker: "NEW LOOM ARRIVAL • 6 SHADES AVAILABLE",
     title: "Tissue Cotton & Boutique Sets",
     subtitle:
-      "Fresh powerloom shades ready for retail dispatch and B2B wholesale set orders.",
+      "Fresh powerloom weaves crafted for everyday grace, retail dispatch, and B2B wholesale set orders.",
   },
 ];
 
@@ -320,7 +320,7 @@ export default function HomePage() {
     if (pauseBanner || heroBanners.length <= 1) return;
     const timer = window.setInterval(() => {
       setActiveBanner((prev) => (prev + 1) % heroBanners.length);
-    }, 4500);
+    }, 5000);
     return () => window.clearInterval(timer);
   }, [pauseBanner]);
 
@@ -372,24 +372,15 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
       {/* Announcement Bar */}
-      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[11px] font-medium tracking-[0.16em] text-[#ede3d8]">
-        RETAIL ₹{PRICE_PER_SAREE} / SAREE &nbsp;/&nbsp; WHOLESALE &amp; B2B
-        LOOM DISPATCH &nbsp;/&nbsp; KHAIRABAD BAZAR, MAU
+      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[11px] font-medium tracking-[0.2em] text-[#f5e6d3]">
+        DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
+        WHOLESALE &amp; B2B DISPATCH &nbsp;•&nbsp; MAU, UP
       </div>
 
-      {/* Header */}
-      <header className="sticky top-0 z-20 border-b border-[#e5dfd3] bg-[#f7f5f0]/95 backdrop-blur">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <div>
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#7c5c4b]">
-              shrishardasaree.com • B2C &amp; B2B
-            </p>
-            <h1 className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.08em] text-[#2b1d16] sm:text-2xl">
-              SHRI SHARDA SAREE
-            </h1>
-          </div>
-
-          <nav className="hidden items-center gap-7 text-sm font-medium text-[#4a3429] md:flex">
+      {/* Centered Boutique Header */}
+      <header className="sticky top-0 z-20 border-b border-[#e5dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-4 sm:px-8">
+          <nav className="hidden items-center gap-6 text-[13px] font-medium tracking-wide text-[#4a3429] md:flex">
             <a href="#collections" className="transition hover:text-[#2b1d16]">
               Collections
             </a>
@@ -397,27 +388,41 @@ export default function HomePage() {
               href="#wholesale-b2b"
               className="transition hover:text-[#2b1d16]"
             >
-              Wholesale / B2B
+              Wholesale
             </a>
-            <a href="#footer-info" className="transition hover:text-[#2b1d16]">
-              Contact
+            <a href="#our-craft" className="transition hover:text-[#2b1d16]">
+              Our Loom
             </a>
           </nav>
 
-          <button
-            type="button"
-            onClick={() => openWholesaleModal("ALL")}
-            className="rounded-lg bg-[#2b1d16] px-4 py-2.5 text-sm font-semibold text-[#f5e6d3] shadow-sm transition hover:bg-[#3d291f]"
-          >
-            B2B Quote
-          </button>
+          <div className="col-span-2 md:col-span-1 md:text-center">
+            <a
+              href="#"
+              className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.14em] text-[#2b1d16] sm:text-2xl"
+            >
+              SHRI SHARDA
+            </a>
+            <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-[#7c5c4b]">
+              Saree Atelier • Mau
+            </p>
+          </div>
+
+          <div className="flex items-center justify-end gap-3">
+            <button
+              type="button"
+              onClick={() => openWholesaleModal("ALL")}
+              className="rounded-sm bg-[#2b1d16] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#f5e6d3] transition hover:bg-[#3d291f]"
+            >
+              B2B Quote
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Auto-Scrolling Hero Banner */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
+      {/* Full-Width Quiet Luxury Hero Banner */}
+      <section className="relative w-full overflow-hidden bg-[#2b1d16]">
         <div
-          className="relative overflow-hidden rounded-3xl border border-[#dfd5c5] bg-[#2b1d16] shadow-md"
+          className="relative w-full"
           onMouseEnter={() => setPauseBanner(true)}
           onMouseLeave={() => setPauseBanner(false)}
         >
@@ -428,7 +433,7 @@ export default function HomePage() {
             {heroBanners.map((banner) => (
               <div
                 key={banner.src}
-                className="relative h-[440px] w-full shrink-0 sm:h-[520px]"
+                className="relative h-[470px] w-full shrink-0 sm:h-[560px] lg:h-[600px]"
               >
                 <img
                   src={banner.src}
@@ -440,59 +445,36 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-6 sm:justify-center sm:p-12">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f5e6d3]">
+          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-12 sm:pb-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f5e6d3]">
               {currentBanner.kicker}
             </p>
-            <h2 className="mt-3 max-w-2xl font-[family-name:var(--font-playfair)] text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
+            <h1 className="mt-3 max-w-xl font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] text-white sm:text-6xl">
               {currentBanner.title}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#ede3d8] sm:text-base">
+            </h1>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#ede3d8] sm:text-base">
               {currentBanner.subtitle}
             </p>
 
-            <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
+            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
               <a
                 href="#collections"
-                className="rounded-md bg-[#f5e6d3] px-5 py-3 text-sm font-semibold text-[#2b1d16] shadow-sm transition hover:bg-[#e8d3b9]"
+                className="rounded-sm bg-[#f5e6d3] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#2b1d16] transition hover:bg-[#e8d3b9]"
               >
                 Shop Retail • ₹{PRICE_PER_SAREE}
               </a>
               <button
                 type="button"
                 onClick={() => openWholesaleModal("ALL")}
-                className="rounded-md border border-[#f5e6d3]/75 bg-[#2b1d16]/60 px-5 py-3 text-sm font-semibold text-[#f5e6d3] backdrop-blur-xs transition hover:bg-[#3d291f]"
+                className="rounded-sm border border-[#f5e6d3]/80 bg-[#2b1d16]/50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] backdrop-blur-xs transition hover:bg-[#3d291f]"
               >
-                Wholesale / B2B Inquiry
+                Wholesale / B2B
               </button>
             </div>
           </div>
 
-          {/* Prev / Next & Dots */}
-          <button
-            type="button"
-            onClick={() =>
-              setActiveBanner(
-                (prev) => (prev - 1 + heroBanners.length) % heroBanners.length
-              )
-            }
-            aria-label="Previous banner"
-            className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-[#2b1d16]/65 px-3 py-1.5 text-sm font-bold text-[#f5e6d3] hover:bg-[#2b1d16]"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              setActiveBanner((prev) => (prev + 1) % heroBanners.length)
-            }
-            aria-label="Next banner"
-            className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-[#2b1d16]/65 px-3 py-1.5 text-sm font-bold text-[#f5e6d3] hover:bg-[#2b1d16]"
-          >
-            ›
-          </button>
-
-          <div className="absolute right-0 bottom-4 left-0 z-10 flex items-center justify-center gap-2">
+          {/* Subtle Carousel Dots */}
+          <div className="absolute right-0 bottom-5 left-0 z-10 flex items-center justify-center gap-2.5">
             {heroBanners.map((banner, index) => (
               <button
                 key={banner.src}
@@ -501,8 +483,8 @@ export default function HomePage() {
                 aria-label={`Banner ${index + 1}`}
                 className={
                   index === activeBanner
-                    ? "h-2.5 w-7 rounded-full bg-[#f5e6d3] transition-all"
-                    : "h-2.5 w-2.5 rounded-full bg-[#f5e6d3]/45 transition-all hover:bg-[#f5e6d3]/80"
+                    ? "h-1.5 w-8 rounded-full bg-[#f5e6d3] transition-all"
+                    : "h-1.5 w-1.5 rounded-full bg-[#f5e6d3]/45 transition-all hover:bg-[#f5e6d3]/80"
                 }
               />
             ))}
@@ -510,23 +492,49 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Collections Section */}
+      {/* Boutique Trust Strip */}
+      <section className="border-b border-[#e5dfd3] bg-[#fbf9f5]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e5dfd3] sm:grid-cols-4">
+          <div className="px-4 py-5 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
+              Direct From Loom
+            </p>
+            <p className="mt-0.5 text-xs text-[#7c5c4b]">Khairabad Bazar, Mau</p>
+          </div>
+          <div className="px-4 py-5 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
+              Flat ₹{PRICE_PER_SAREE} Retail
+            </p>
+            <p className="mt-0.5 text-xs text-[#7c5c4b]">5.5m + Blouse Piece</p>
+          </div>
+          <div className="px-4 py-5 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
+              3–5 Day Dispatch
+            </p>
+            <p className="mt-0.5 text-xs text-[#7c5c4b]">Pan-India Courier</p>
+          </div>
+          <div className="px-4 py-5 text-center">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
+              B2B &amp; Wholesale
+            </p>
+            <p className="mt-0.5 text-xs text-[#7c5c4b]">Sets &amp; Custom Shades</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Curated Collections Section */}
       <section
         id="collections"
-        className="mx-auto max-w-6xl px-4 pb-14 sm:px-6"
+        className="mx-auto max-w-7xl px-4 py-14 sm:px-8"
       >
-        <div className="mb-6 flex flex-col justify-between gap-4 border-b border-[#e5dfd3] pb-5 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-5 border-b border-[#e5dfd3] pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7c5c4b]">
-              Hybrid Catalog • B2C &amp; B2B
+            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7c5c4b]">
+              Curated Selection
             </p>
-            <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#2b1d16]">
-              Shop by category
-            </h3>
-            <p className="mt-1 text-sm text-[#5c463b]">
-              Single-piece retail at ₹{PRICE_PER_SAREE} or set/bulk quotes on
-              WhatsApp.
-            </p>
+            <h2 className="mt-1 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-4xl">
+              Shop by weave
+            </h2>
           </div>
 
           <div className="flex flex-wrap gap-2">
@@ -539,8 +547,8 @@ export default function HomePage() {
                   onClick={() => setSelectedCategory(option)}
                   className={
                     active
-                      ? "rounded-full bg-[#2b1d16] px-4 py-1.5 text-xs font-semibold text-[#f5e6d3] shadow-xs transition"
-                      : "rounded-full border border-[#d6c9b8] bg-white px-4 py-1.5 text-xs font-semibold text-[#4a3429] transition hover:border-[#2b1d16] hover:bg-[#f4f1ea]"
+                      ? "rounded-sm bg-[#2b1d16] px-4 py-2 text-xs font-medium tracking-wide text-[#f5e6d3] transition"
+                      : "rounded-sm border border-[#d6c9b8] bg-transparent px-4 py-2 text-xs font-medium tracking-wide text-[#4a3429] transition hover:border-[#2b1d16]"
                   }
                 >
                   {filterLabels[option]}
@@ -550,72 +558,54 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#e5dfd3] bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#7c5c4b] hover:shadow-md"
+              className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e5dfd3] bg-white transition duration-300 hover:border-[#7c5c4b] hover:shadow-lg"
             >
               <div>
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#f4f1ea]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea]">
                   <img
                     src={item.image}
                     alt={item.title}
-                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                   />
-                  <span className="absolute top-3 left-3 rounded-full border border-[#e5dfd3] bg-[#f7f5f0]/95 px-3 py-1 text-[11px] font-semibold text-[#2b1d16] shadow-xs">
+                  <span className="absolute top-3 left-3 rounded-sm bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2b1d16]">
                     {item.badge}
-                  </span>
-                  <span className="absolute right-3 bottom-3 rounded-md bg-[#2b1d16]/90 px-2.5 py-1 text-xs font-bold text-[#f5e6d3]">
-                    ₹{item.price}
                   </span>
                 </div>
 
-                <div className="p-4">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <p className="font-mono text-[10px] text-[#7c5c4b]">
-                        {item.code}
-                      </p>
-                      <h4 className="text-base font-bold leading-snug text-[#2b1d16]">
-                        {item.title}
-                      </h4>
-                    </div>
-                    <span className="shrink-0 rounded-md border border-[#e5dfd3] bg-[#f7f5f0] px-2 py-0.5 text-sm font-bold text-[#2b1d16]">
+                <div className="p-5">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
+                      {item.title}
+                    </h3>
+                    <span className="shrink-0 text-sm font-semibold text-[#2b1d16]">
                       ₹{item.price}
                     </span>
                   </div>
-
-                  <p className="mt-2 text-xs font-medium text-[#5c463b]">
-                    Length: {item.lengthInfo} • Shades available
+                  <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#7c5c4b]">
+                    {item.code} • {item.lengthInfo}
                   </p>
-                  <p className="mt-1.5 text-xs text-[#4a3429]">
-                    <strong className="font-semibold text-[#2b1d16]">
-                      Weave:
-                    </strong>{" "}
-                    {item.fabric}
-                  </p>
-                  <p className="mt-1 text-xs text-[#4a3429]">
-                    <strong className="font-semibold text-[#2b1d16]">
-                      Border &amp; Pallu:
-                    </strong>{" "}
-                    {item.borderInfo}
+                  <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
+                    {item.fabric}. {item.borderInfo}.
                   </p>
                 </div>
               </div>
 
-              <div className="space-y-2 border-t border-[#ece6da] bg-[#fbf9f5] p-3.5">
+              <div className="space-y-2 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
                 <button
                   type="button"
                   onClick={() => openOrderModal(item)}
-                  className="block w-full rounded-lg bg-[#2b1d16] px-4 py-2.5 text-center text-xs font-semibold text-[#f5e6d3] shadow-xs transition hover:bg-[#3d291f]"
+                  className="block w-full rounded-sm bg-[#2b1d16] px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-[#f5e6d3] transition hover:bg-[#3d291f]"
                 >
                   Order on WhatsApp • ₹{item.price}
                 </button>
                 <button
                   type="button"
                   onClick={() => openWholesaleModal(item)}
-                  className="block w-full rounded-lg border border-[#4a3429] bg-white px-4 py-2 text-center text-xs font-semibold text-[#2b1d16] transition hover:bg-[#f4f1ea]"
+                  className="block w-full rounded-sm border border-[#4a3429] bg-transparent px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-wider text-[#2b1d16] transition hover:bg-[#f4f1ea]"
                 >
                   Ask Wholesale Rate (B2B)
                 </button>
@@ -625,67 +615,82 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Wholesale & Manufacturing Section */}
+      {/* Brand Story / Direct From Loom */}
       <section
-        id="wholesale-b2b"
-        className="mx-auto max-w-6xl px-4 pb-14 sm:px-6"
+        id="our-craft"
+        className="border-y border-[#e5dfd3] bg-[#2b1d16] text-[#ede3d8]"
       >
-        <div className="rounded-3xl border border-[#e5dfd3] bg-white p-6 shadow-sm sm:p-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#ece6da] pb-5 md:flex-row md:items-center">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#7c5c4b]">
-                Bulk &amp; Trader Desk
-              </p>
-              <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#2b1d16]">
-                Wholesale / B2B &amp; Power Loom Dispatch
-              </h3>
-              <p className="mt-1 text-sm text-[#5c463b]">
-                Direct loom supply from Khairabad Bazar, Mohamdabad Gohna, Mau.
-              </p>
+        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-16 lg:grid-cols-2 lg:px-8">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#cbb8a6]">
+              Heritage &amp; Loom
+            </p>
+            <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold leading-tight text-white sm:text-4xl">
+              Woven honestly at our powerloom unit in Mau
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed text-[#d9c8b4]">
+              Every saree is checked for border symmetry, pallu finish, and true
+              shade accuracy before it leaves Khairabad Bazar. Whether you buy a
+              single piece for your wardrobe or bulk sets for your boutique, you
+              receive direct loom pricing without middlemen.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => openWholesaleModal("ALL")}
+                className="rounded-sm bg-[#f5e6d3] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#2b1d16] transition hover:bg-[#e8d3b9]"
+              >
+                Request Bulk Rate Card
+              </button>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-sm border border-[#5a3f32] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] transition hover:bg-[#3d291f]"
+              >
+                WhatsApp Loom Desk
+              </a>
             </div>
-            <button
-              type="button"
-              onClick={() => openWholesaleModal("ALL")}
-              className="shrink-0 rounded-lg bg-[#2b1d16] px-5 py-3 text-sm font-semibold text-[#f5e6d3] transition hover:bg-[#3d291f]"
-            >
-              Request Bulk Rate Card
-            </button>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#ece6da] bg-[#f7f5f0] p-4">
-              <p className="text-sm font-bold text-[#2b1d16]">
+          <div
+            id="wholesale-b2b"
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
+          >
+            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
                 MOQ &amp; Set Options
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5c463b]">
+              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
                 Assorted color sets and volume slabs quoted on WhatsApp based on
                 quantity.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#ece6da] bg-[#f7f5f0] p-4">
-              <p className="text-sm font-bold text-[#2b1d16]">
+            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
                 Custom Shade Weaving
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5c463b]">
+              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
                 Border, pallu, and shade coordination for boutiques and repeat
                 B2B buyers.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#ece6da] bg-[#f7f5f0] p-4">
-              <p className="text-sm font-bold text-[#2b1d16]">
+            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
                 Transport &amp; Courier
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5c463b]">
+              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
                 Single-piece courier for retail; transport/parcel dispatch for
                 bulk orders.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#ece6da] bg-[#f7f5f0] p-4">
-              <p className="text-sm font-bold text-[#2b1d16]">
-                Retail ₹{PRICE_PER_SAREE} UPI Flow
+            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
+                Verified UPI Checkout
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#5c463b]">
-                Direct UPI checkout with optional QR code and UTR capture.
+              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
+                Direct UPI checkout with optional QR code, UTR capture, and
+                reseller billing.
               </p>
             </div>
           </div>
@@ -695,26 +700,26 @@ export default function HomePage() {
       {/* Retail Order + Optional QR + Reselling Checkout Modal */}
       {activeOrderSaree && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/65 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#dfd5c5] bg-[#f7f5f0] p-5 shadow-xl sm:p-6">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-5 shadow-2xl sm:p-6">
             <div className="flex items-start justify-between gap-4 border-b border-[#e5dfd3] pb-4">
               <div className="flex items-center gap-3.5">
                 <img
                   src={activeOrderSaree.image}
                   alt={activeOrderSaree.title}
-                  className="h-16 w-14 shrink-0 rounded-lg border border-[#dfd5c5] bg-white object-cover"
+                  className="h-16 w-14 shrink-0 rounded-sm border border-[#dfd5c5] bg-white object-cover"
                 />
                 <div>
-                  <span className="inline-block rounded-full bg-[#3d291f] px-2.5 py-0.5 text-[11px] font-semibold text-[#f5e6d3]">
+                  <span className="inline-block rounded-sm bg-[#2b1d16] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5e6d3]">
                     Retail • {activeOrderSaree.code}
                   </span>
-                  <h4 className="mt-1 text-base font-bold text-[#2b1d16]">
+                  <h4 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-bold text-[#2b1d16]">
                     {activeOrderSaree.title}
                   </h4>
-                  <p className="text-sm font-bold text-[#4a3429]">
+                  <p className="text-sm font-semibold text-[#4a3429]">
                     Order Total: ₹{activeOrderSaree.price}
                   </p>
                 </div>
@@ -722,14 +727,14 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setActiveOrderSaree(null)}
-                className="rounded-lg border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs font-semibold text-[#2b1d16]"
+                className="rounded-sm border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs font-semibold text-[#2b1d16]"
               >
                 ✕
               </button>
             </div>
 
             {/* Pay Online / UPI + Optional View QR Code Box */}
-            <div className="mt-4 rounded-xl border border-[#dfd5c5] bg-white p-4 text-xs text-[#2b1d16]">
+            <div className="mt-4 rounded-sm border border-[#dfd5c5] bg-white p-4 text-xs text-[#2b1d16]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-bold text-[#2b1d16]">
@@ -743,7 +748,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={handleCopyUpi}
-                    className="rounded-lg border border-[#4a3429] bg-[#f7f5f0] px-2.5 py-1.5 text-[11px] font-semibold text-[#2b1d16]"
+                    className="rounded-sm border border-[#4a3429] bg-[#f7f5f0] px-2.5 py-1.5 text-[11px] font-semibold text-[#2b1d16]"
                   >
                     {copiedUpi ? "Copied ✓" : "Copy UPI ID"}
                   </button>
@@ -752,19 +757,18 @@ export default function HomePage() {
                       activeOrderSaree.price,
                       activeOrderSaree.title
                     )}
-                    className="rounded-lg bg-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#f5e6d3]"
+                    className="rounded-sm bg-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#f5e6d3]"
                   >
                     Pay via UPI App
                   </a>
                 </div>
               </div>
 
-              {/* Optional Scan & Pay QR Toggle */}
               <div className="mt-3 border-t border-[#ece6da] pt-3">
                 <button
                   type="button"
                   onClick={() => setShowQr((prev) => !prev)}
-                  className="rounded-md bg-[#3d291f] px-3.5 py-1.5 text-[11px] font-semibold text-[#f5e6d3] shadow-xs transition hover:bg-[#2b1d16]"
+                  className="rounded-sm bg-[#3d291f] px-3.5 py-1.5 text-[11px] font-semibold text-[#f5e6d3] transition hover:bg-[#2b1d16]"
                 >
                   {showQr ? "Hide QR Code" : "View QR Code"}
                 </button>
@@ -773,11 +777,11 @@ export default function HomePage() {
                 </span>
 
                 {showQr && (
-                  <div className="mt-3 flex flex-col items-center rounded-xl border border-[#dfd5c5] bg-[#f7f5f0] p-3.5">
+                  <div className="mt-3 flex flex-col items-center rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-3.5">
                     <img
                       src={QR_IMAGE_PATH}
                       alt="ICICI Bank UPI QR Code — Shri Sharda Saree"
-                      className="h-52 w-52 rounded-lg object-contain"
+                      className="h-52 w-52 rounded-sm object-contain"
                     />
                     <p className="mt-2 text-center text-[11px] font-semibold text-[#2b1d16]">
                       SHRI SHARDA SAREE • Pay ₹{activeOrderSaree.price}
@@ -791,7 +795,7 @@ export default function HomePage() {
             </div>
 
             {/* Reselling Option */}
-            <div className="mt-3 rounded-xl border border-[#e5dfd3] bg-white p-3.5">
+            <div className="mt-3 rounded-sm border border-[#e5dfd3] bg-white p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-xs font-bold text-[#2b1d16]">
@@ -813,8 +817,8 @@ export default function HomePage() {
                     }
                     className={
                       !orderForm.isReselling
-                        ? "rounded-full bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
-                        : "rounded-full border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
+                        ? "rounded-sm bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
+                        : "rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
                     }
                   >
                     No
@@ -826,8 +830,8 @@ export default function HomePage() {
                     }
                     className={
                       orderForm.isReselling
-                        ? "rounded-full bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
-                        : "rounded-full border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
+                        ? "rounded-sm bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
+                        : "rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
                     }
                   >
                     Yes
@@ -845,7 +849,7 @@ export default function HomePage() {
                     })
                   }
                   placeholder="Enter Final Price to show on bill (e.g. 999)"
-                  className="mt-2.5 w-full rounded-lg border border-[#cbb8a6] bg-[#f7f5f0] px-3 py-2 text-xs text-[#2b1d16]"
+                  className="mt-2.5 w-full rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3 py-2 text-xs text-[#2b1d16]"
                 />
               )}
             </div>
@@ -859,7 +863,7 @@ export default function HomePage() {
                   setOrderForm({ ...orderForm, fullName: e.target.value })
                 }
                 placeholder="Full Name *"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <textarea
                 rows={2}
@@ -869,7 +873,7 @@ export default function HomePage() {
                   setOrderForm({ ...orderForm, fullAddress: e.target.value })
                 }
                 placeholder="Full Address (House, street, city, state) *"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
@@ -879,7 +883,7 @@ export default function HomePage() {
                     setOrderForm({ ...orderForm, landmark: e.target.value })
                   }
                   placeholder="Landmark"
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
                 <input
                   type="text"
@@ -889,7 +893,7 @@ export default function HomePage() {
                     setOrderForm({ ...orderForm, areaPincode: e.target.value })
                   }
                   placeholder="6-digit Pincode *"
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
               </div>
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -901,7 +905,7 @@ export default function HomePage() {
                     setOrderForm({ ...orderForm, callingNo: e.target.value })
                   }
                   placeholder="Calling No. *"
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
                 <input
                   type="tel"
@@ -913,7 +917,7 @@ export default function HomePage() {
                     })
                   }
                   placeholder="Alternative Mo. No."
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
               </div>
               <input
@@ -923,11 +927,11 @@ export default function HomePage() {
                   setOrderForm({ ...orderForm, utrNumber: e.target.value })
                 }
                 placeholder="UPI UTR / Transaction ID (Optional)"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#2b1d16] px-4 py-2.5 text-sm font-semibold text-[#f5e6d3] hover:bg-[#3d291f]"
+                className="w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] hover:bg-[#3d291f]"
               >
                 Place Order on WhatsApp • ₹{activeOrderSaree.price}
               </button>
@@ -939,26 +943,26 @@ export default function HomePage() {
       {/* Wholesale / B2B Modal */}
       {wholesaleItem && (
         <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/65 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-[#dfd5c5] bg-[#f7f5f0] p-6 shadow-xl">
+          <div className="w-full max-w-lg rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-6 shadow-2xl">
             <div className="flex items-start justify-between border-b border-[#e5dfd3] pb-3">
               <div>
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7c5c4b]">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7c5c4b]">
                   B2B / Bulk Inquiry
                 </p>
-                <h4 className="text-lg font-bold text-[#2b1d16]">
+                <h4 className="mt-0.5 font-[family-name:var(--font-playfair)] text-xl font-bold text-[#2b1d16]">
                   {wholesaleItem === "ALL"
-                    ? "All Loom Categories — Wholesale Rate"
+                    ? "All Loom Categories — Wholesale"
                     : `${wholesaleItem.title} (${wholesaleItem.code})`}
                 </h4>
               </div>
               <button
                 type="button"
                 onClick={() => setWholesaleItem(null)}
-                className="rounded-lg border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs text-[#2b1d16]"
+                className="rounded-sm border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs text-[#2b1d16]"
               >
                 ✕
               </button>
@@ -976,7 +980,7 @@ export default function HomePage() {
                   })
                 }
                 placeholder="Your Name *"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <input
                 type="text"
@@ -989,7 +993,7 @@ export default function HomePage() {
                   })
                 }
                 placeholder="Shop / Boutique / Firm Name *"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <input
@@ -1003,7 +1007,7 @@ export default function HomePage() {
                     })
                   }
                   placeholder="City & Pincode *"
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
                 <input
                   type="tel"
@@ -1013,7 +1017,7 @@ export default function HomePage() {
                     setWholesaleForm({ ...wholesaleForm, phone: e.target.value })
                   }
                   placeholder="WhatsApp / Calling No. *"
-                  className="rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
                 />
               </div>
               <input
@@ -1027,7 +1031,7 @@ export default function HomePage() {
                   })
                 }
                 placeholder="Quantity / Sets (e.g. 25 sarees)"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <textarea
                 rows={2}
@@ -1036,11 +1040,11 @@ export default function HomePage() {
                   setWholesaleForm({ ...wholesaleForm, notes: e.target.value })
                 }
                 placeholder="Preferred shades, custom border/pallu, or transport note"
-                className="w-full rounded-lg border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <button
                 type="submit"
-                className="w-full rounded-lg bg-[#2b1d16] px-4 py-2.5 text-sm font-semibold text-[#f5e6d3] hover:bg-[#3d291f]"
+                className="w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] hover:bg-[#3d291f]"
               >
                 Send Wholesale Inquiry on WhatsApp
               </button>
@@ -1052,14 +1056,14 @@ export default function HomePage() {
       {/* Policy Modal */}
       {openPolicy && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1d16]/75 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
         >
-          <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#4a3429] bg-[#2b1d16] p-6 text-[#ede3d8] shadow-2xl">
+          <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-sm border border-[#4a3429] bg-[#2b1d16] p-6 text-[#ede3d8] shadow-2xl">
             <div className="flex items-start justify-between border-b border-[#4a3429] pb-3">
               <div>
-                <h4 className="text-lg font-bold text-[#f5e6d3]">
+                <h4 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-[#f5e6d3]">
                   {policyContent[openPolicy].title}
                 </h4>
                 <p className="text-[11px] text-[#cbb8a6]">
@@ -1069,7 +1073,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => setOpenPolicy(null)}
-                className="rounded-lg border border-[#5a3f32] px-2.5 py-1 text-xs text-[#f5e6d3]"
+                className="rounded-sm border border-[#5a3f32] px-2.5 py-1 text-xs text-[#f5e6d3]"
               >
                 ✕
               </button>
