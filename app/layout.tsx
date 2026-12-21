@@ -24,6 +24,22 @@ export const metadata: Metadata = {
     "Powerloom sarees, retail ₹699, and B2B wholesale dispatch from Khairabad Bazar, Mau, UP.",
 };
 
+const WHATSAPP_BOUTIQUE_MESSAGE = encodeURIComponent(
+  [
+    "✨ *SHRI SHARDA SAREE — Mau* ✨",
+    "_Direct Power Loom • Quiet Luxury_",
+    "",
+    "नमस्ते! मुझे आपके कलेक्शन की जानकारी चाहिए:",
+    "• *Retail (₹699):* Powerloom, Kashmiri Linen, Banarasi & Cotton Silk",
+    "• *Wholesale / B2B:* सेट रेट्स, MOQ व कलर चार्ट",
+    "• *Dispatch:* 3–5 दिन कोरियर व UPI / Razorpay पेमेंट",
+    "",
+    "कृपया कैटलॉग और उपलब्ध शेड्स शेयर करें।",
+  ].join("\n")
+);
+
+const WHATSAPP_HREF = `https://wa.me/919236760668?text=${WHATSAPP_BOUTIQUE_MESSAGE}`;
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -38,7 +54,7 @@ export default function RootLayout({
 
         {/* Floating WhatsApp Button */}
         <a
-          href="https://wa.me/919236760668?text=Namaste%20Shri%20Sharda%20Saree%2C%20mujhe%20saree%20ki%20jankari%20chahiye."
+          href={WHATSAPP_HREF}
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with us on WhatsApp"
@@ -60,7 +76,7 @@ export default function RootLayout({
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://wa.me/919236760668"
+                  href={WHATSAPP_HREF}
                   target="_blank"
                   rel="noreferrer"
                   className="px-4 py-2 rounded-md bg-emerald-600 text-white text-sm font-medium"
