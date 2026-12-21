@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,9 +12,16 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+});
+
 export const metadata: Metadata = {
   title: "Shri Sharda Saree",
-  description: "Powerloom sarees, retail ₹699, and B2B wholesale dispatch from Khairabad Bazar, Mau, UP.",
+  description:
+    "Powerloom sarees, retail ₹699, and B2B wholesale dispatch from Khairabad Bazar, Mau, UP.",
 };
 
 export default function RootLayout({
@@ -25,9 +32,21 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased min-h-screen flex flex-col bg-[#f7f5f0] text-[#1f2937]`}
+        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased min-h-screen flex flex-col bg-[#f7f5f0] text-[#1f2937]`}
       >
         <div className="flex-1">{children}</div>
+
+        {/* Floating WhatsApp Button */}
+        <a
+          href="https://wa.me/919236760668?text=Namaste%20Shri%20Sharda%20Saree%2C%20mujhe%20saree%20ki%20jankari%20chahiye."
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat with us on WhatsApp"
+          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-emerald-700"
+        >
+          <span>Chat with us</span>
+        </a>
+
         <footer className="bg-[#2b1d16] text-[#ede3d8] border-t border-[#4a3429]">
           <div className="max-w-6xl mx-auto px-4 py-10 space-y-8">
             <div className="rounded-xl bg-[#3d291f] border border-[#5a3f32] p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
