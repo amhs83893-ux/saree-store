@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
 const WHATSAPP_NUMBER = "919236760668";
 const SITE_URL = "https://shrishardasaree.com";
@@ -9,8 +9,24 @@ const UPI_ID = "9236069089.ibz@icici";
 const PAYEE_NAME = "Shri Sharda Saree";
 const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.jpg";
-const BANNER_1_PATH = "/saree/banner-new.png";
-const BANNER_2_PATH = "/saree/banner_New -1.jpg";
+
+const heroBanners = [
+  {
+    src: "/saree/banner-new.png",
+    alt: "Shri Sharda Saree Power Loom & Boutique Banner",
+    kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MOHAMDABAD GOHNA (MAU)",
+    title: `Retail ₹${PRICE_PER_SAREE} & Wholesale Sarees`,
+    subtitle: `Buy single pieces at flat ₹${PRICE_PER_SAREE} with instant UPI checkout, or order sets and bulk quantities directly from our loom for boutiques and traders.`,
+  },
+  {
+    src: "/saree/banner_New -1.jpg",
+    alt: "Tissue Cotton Saree Collection — 6 Colors Available",
+    kicker: "NEW LOOM ARRIVAL • 6 COLORS AVAILABLE",
+    title: "Tissue Cotton & Boutique Sets",
+    subtitle:
+      "Fresh powerloom shades ready for retail dispatch and B2B wholesale set orders.",
+  },
+];
 
 type SareeItem = {
   id: string;
@@ -286,6 +302,9 @@ function buildWholesaleWhatsAppUrl(
 }
 
 export default function HomePage() {
+  const [activeBanner, setActiveBanner] = useState(0);
+  const [pauseBanner, setPauseBanner] = useState(false);
+
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | SareeItem["category"]>("All");
   const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
@@ -302,6 +321,14 @@ export default function HomePage() {
     useState<WholesaleForm>(emptyWholesaleForm);
 
   const [openPolicy, setOpenPolicy] = useState<PolicyKey>(null);
+
+  useEffect(() => {
+    if (pauseBanner || heroBanners.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setActiveBanner((prev) => (prev + 1) % heroBanners.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [pauseBanner]);
 
   const visibleItems =
     selectedCategory === "All"
@@ -348,6 +375,8 @@ export default function HomePage() {
     setWholesaleItem(null);
   }
 
+  const currentBanner = heroBanners[activeBanner];
+
   return (
     <main className="min-h-screen bg-[#fbf8f3] text-[#241715]">
       {/* Announcement Bar */}
@@ -389,29 +418,44 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Dual Banner Stack (Same Section) */}
-      <section className="mx-auto max-w-6xl space-y-4 px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
-          <img
-            src={BANNER_1_PATH}
-            alt="Shri Sharda Saree Power Loom & Boutique Banner"
-            className="h-[420px] w-full object-cover object-center sm:h-[500px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/92 via-[#160e0d]/68 to-transparent" />
+      {/* Auto-Scrolling Hero Banner */}
+      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
+        <div
+          className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md"
+          onMouseEnter={() => setPauseBanner(true)}
+          onMouseLeave={() => setPauseBanner(false)}
+        >
+          <div
+            className="flex transition-transform duration-700 ease-in-out"
+            style={{ transform: `translateX(-${activeBanner * 100}%)` }}
+          >
+            {heroBanners.map((banner) => (
+              <div
+                key={banner.src}
+                className="relative h-[440px] w-full shrink-0 sm:h-[520px]"
+              >
+                <img
+                  src={banner.src}
+                  alt={banner.alt}
+                  className="h-full w-full object-cover object-center"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/92 via-[#160e0d]/65 to-transparent" />
+              </div>
+            ))}
+          </div>
 
-          <div className="absolute inset-0 flex flex-col justify-end p-6 sm:justify-center sm:p-12">
+          <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-6 sm:justify-center sm:p-12">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#e7cfa3]">
-              DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MOHAMDABAD GOHNA (MAU)
+              {currentBanner.kicker}
             </p>
             <h2 className="mt-3 max-w-2xl text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
-              Retail ₹{PRICE_PER_SAREE} &amp; Wholesale Sarees
+              {currentBanner.title}
             </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#f2e6d5] sm:text-base">
-              Buy single pieces at flat ₹{PRICE_PER_SAREE} with instant UPI checkout, or order
-              sets and bulk quantities directly from our loom for boutiques and traders.
+              {currentBanner.subtitle}
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
               <a
                 href="#collections"
                 className="rounded-md bg-[#1b7a4b] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#145e39]"
@@ -427,15 +471,46 @@ export default function HomePage() {
               </button>
             </div>
           </div>
-        </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
-          <img
-            src={BANNER_2_PATH}
-            alt="Shri Sharda Saree Second Banner"
-            className="h-[260px] w-full object-cover object-center sm:h-[360px]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/80 via-[#160e0d]/40 to-transparent" />
+          {/* Prev / Next & Dots */}
+          <button
+            type="button"
+            onClick={() =>
+              setActiveBanner(
+                (prev) => (prev - 1 + heroBanners.length) % heroBanners.length
+              )
+            }
+            aria-label="Previous banner"
+            className="absolute top-1/2 left-3 z-10 -translate-y-1/2 rounded-full bg-black/45 px-3 py-1.5 text-sm font-bold text-white hover:bg-black/70"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            onClick={() =>
+              setActiveBanner((prev) => (prev + 1) % heroBanners.length)
+            }
+            aria-label="Next banner"
+            className="absolute top-1/2 right-3 z-10 -translate-y-1/2 rounded-full bg-black/45 px-3 py-1.5 text-sm font-bold text-white hover:bg-black/70"
+          >
+            ›
+          </button>
+
+          <div className="absolute right-0 bottom-4 left-0 z-10 flex items-center justify-center gap-2">
+            {heroBanners.map((banner, index) => (
+              <button
+                key={banner.src}
+                type="button"
+                onClick={() => setActiveBanner(index)}
+                aria-label={`Banner ${index + 1}`}
+                className={
+                  index === activeBanner
+                    ? "h-2.5 w-7 rounded-full bg-[#e7cfa3] transition-all"
+                    : "h-2.5 w-2.5 rounded-full bg-white/50 transition-all hover:bg-white/80"
+                }
+              />
+            ))}
+          </div>
         </div>
       </section>
 
