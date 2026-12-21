@@ -8,7 +8,7 @@ const PRICE_PER_SAREE = 699;
 const UPI_ID = "9236069089.ibz@icici";
 const PAYEE_NAME = "Shri Sharda Saree";
 const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
-const QR_IMAGE_PATH = "/saree/qr.jpg";
+const QR_IMAGE_PATH = "/saree/qr.png";
 
 const heroBanners = [
   {
