@@ -2,6 +2,14 @@
 
 import React, { useEffect, useState } from "react";
 
+declare global {
+  interface Window {
+    Razorpay?: new (options: Record<string, unknown>) => {
+      open: () => void;
+    };
+  }
+}
+
 const WHATSAPP_NUMBER = "919236760668";
 const SITE_URL = "https://shrishardasaree.com";
 const PRICE_PER_SAREE = 699;
@@ -16,7 +24,7 @@ const heroBanners = [
     alt: "Shri Sharda Saree Power Loom & Boutique Banner",
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
-    subtitle: `Discover signature powerloom sarees at flat ₹${PRICE_PER_SAREE} with instant UPI checkout, or order sets and bulk lots directly from our loom.`,
+    subtitle: `Discover signature powerloom sarees at flat ₹${PRICE_PER_SAREE} with instant UPI or Razorpay checkout, or order sets and bulk lots directly from our loom.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
@@ -173,7 +181,7 @@ const policyContent: Record<
         heading: "Overview",
         points: [
           "Shri Sharda Saree (shrishardasaree.com) operates retail and wholesale inquiries from Khairabad Bazar, Mau, UP.",
-          "Details shared for UPI verification, courier dispatch, or B2B quotes are used only to fulfill your request.",
+          "Details shared for UPI/Razorpay verification, courier dispatch, or B2B quotes are used only to fulfill your request.",
         ],
       },
       {
@@ -189,7 +197,7 @@ const policyContent: Record<
       {
         heading: "Retail & Bulk Dispatch",
         points: [
-          "Single-piece retail orders dispatch via courier in 3 to 5 days after UPI confirmation (COD not available).",
+          "Single-piece retail orders dispatch via courier in 3 to 5 days after payment confirmation (COD not available).",
           "Wholesale/B2B orders dispatch via courier or transport based on set quantity and destination.",
         ],
       },
@@ -307,6 +315,7 @@ export default function HomePage() {
   const [orderForm, setOrderForm] = useState<CustomerOrderForm>(emptyOrderForm);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [showQr, setShowQr] = useState(false);
+  const [razorpayLoading, setRazorpayLoading] = useState(false);
 
   const [wholesaleItem, setWholesaleItem] = useState<SareeItem | null | "ALL">(
     null
@@ -334,6 +343,7 @@ export default function HomePage() {
     setOrderForm(emptyOrderForm);
     setCopiedUpi(false);
     setShowQr(false);
+    setRazorpayLoading(false);
   }
 
   function openWholesaleModal(item: SareeItem | "ALL") {
@@ -348,6 +358,74 @@ export default function HomePage() {
       setTimeout(() => setCopiedUpi(false), 2000);
     } catch {
       setCopiedUpi(false);
+    }
+  }
+
+  async function handleRazorpayPayment(item: SareeItem) {
+    const keyId = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+    if (!keyId) {
+      alert("Razorpay Key ID set nahi hai. Vercel mein Redeploy karein.");
+      return;
+    }
+
+    try {
+      setRazorpayLoading(true);
+
+      if (!window.Razorpay) {
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement("script");
+          script.src = "https://checkout.razorpay.com/v1/checkout.js";
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error("Razorpay script failed"));
+          document.body.appendChild(script);
+        });
+      }
+
+      const res = await fetch("/api/razorpay/order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          amount: item.price,
+          sareeTitle: item.title,
+          sareeCode: item.code,
+        }),
+      });
+
+      const orderData = await res.json();
+      if (!res.ok || !orderData?.id) {
+        alert(orderData?.error || "Razorpay order nahi ban paya.");
+        return;
+      }
+
+      const rzp = new window.Razorpay!({
+        key: keyId,
+        amount: orderData.amount,
+        currency: "INR",
+        name: PAYEE_NAME,
+        description: `${item.title} (${item.code})`,
+        order_id: orderData.id,
+        prefill: {
+          name: orderForm.fullName,
+          contact: orderForm.callingNo,
+        },
+        theme: { color: "#2b1d16" },
+        handler: (response: { razorpay_payment_id?: string }) => {
+          const updatedForm = {
+            ...orderForm,
+            utrNumber: response.razorpay_payment_id || orderForm.utrNumber,
+          };
+          setOrderForm(updatedForm);
+          const url = buildRetailWhatsAppUrl(item, updatedForm);
+          window.open(url, "_blank", "noopener,noreferrer");
+          setActiveOrderSaree(null);
+        },
+      });
+
+      rzp.open();
+    } catch {
+      alert("Razorpay checkout open karne mein dikkat aayi.");
+    } finally {
+      setRazorpayLoading(false);
     }
   }
 
@@ -517,7 +595,9 @@ export default function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
               B2B &amp; Wholesale
             </p>
-            <p className="mt-0.5 text-xs text-[#7c5c4b]">Sets &amp; Custom Shades</p>
+            <p className="mt-0.5 text-xs text-[#7c5c4b]">
+              Sets &amp; Custom Shades
+            </p>
           </div>
         </div>
       </section>
@@ -686,10 +766,10 @@ export default function HomePage() {
             </div>
             <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                Verified UPI Checkout
+                Verified UPI &amp; Razorpay
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
-                Direct UPI checkout with optional QR code, UTR capture, and
+                Direct UPI checkout, Razorpay popup, optional QR code, and
                 reseller billing.
               </p>
             </div>
@@ -697,9 +777,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Retail Order + Optional QR + Reselling Checkout Modal */}
+      {/* Retail Order + Razorpay + Optional QR + Reselling Checkout Modal */}
       {activeOrderSaree && (
         <div
+          id="checkout"
           className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
           role="dialog"
           aria-modal="true"
@@ -733,18 +814,26 @@ export default function HomePage() {
               </button>
             </div>
 
-            {/* Pay Online / UPI + Optional View QR Code Box */}
+            {/* Pay Online / Razorpay + UPI + Optional QR Box */}
             <div className="mt-4 rounded-sm border border-[#dfd5c5] bg-white p-4 text-xs text-[#2b1d16]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-bold text-[#2b1d16]">
-                    Pay Online — UPI (₹{activeOrderSaree.price})
+                    Pay Online — Razorpay &amp; UPI (₹{activeOrderSaree.price})
                   </p>
                   <p className="mt-0.5 font-mono text-xs font-semibold text-[#4a3429]">
                     UPI ID: {UPI_ID}
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleRazorpayPayment(activeOrderSaree)}
+                    disabled={razorpayLoading}
+                    className="rounded-sm bg-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#f5e6d3] hover:bg-[#3d291f] disabled:opacity-60"
+                  >
+                    {razorpayLoading ? "Opening..." : "Pay with Razorpay"}
+                  </button>
                   <button
                     type="button"
                     onClick={handleCopyUpi}
@@ -757,7 +846,7 @@ export default function HomePage() {
                       activeOrderSaree.price,
                       activeOrderSaree.title
                     )}
-                    className="rounded-sm bg-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#f5e6d3]"
+                    className="rounded-sm border border-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#2b1d16]"
                   >
                     Pay via UPI App
                   </a>
@@ -926,7 +1015,7 @@ export default function HomePage() {
                 onChange={(e) =>
                   setOrderForm({ ...orderForm, utrNumber: e.target.value })
                 }
-                placeholder="UPI UTR / Transaction ID (Optional)"
+                placeholder="UPI UTR / Razorpay Payment ID (Optional)"
                 className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
               />
               <button
