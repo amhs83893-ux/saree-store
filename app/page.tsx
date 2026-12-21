@@ -8,7 +8,9 @@ const PRICE_PER_SAREE = 699;
 const UPI_ID = "9236069089.ibz@icici";
 const PAYEE_NAME = "Shri Sharda Saree";
 const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
-const QR_IMAGE_PATH = "/saree/qr.png";
+const QR_IMAGE_PATH = "/saree/qr.jpg";
+const BANNER_1_PATH = "/saree/banner-new.png";
+const BANNER_2_PATH = "/saree/banner_New -1.jpg";
 
 type SareeItem = {
   id: string;
@@ -76,7 +78,7 @@ const collections: SareeItem[] = [
     badge: "Powerloom",
     title: "Powerloom Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "6.1m + Blouse Piece",
+    lengthInfo: "5.5m + Blouse Piece",
     fabric: "Durable powerloom weave",
     borderInfo: "Defined border and balanced pallu pattern",
     note: "Reliable choice for daily wear and regular boutique stock",
@@ -89,7 +91,7 @@ const collections: SareeItem[] = [
     badge: "Kashmiri Linen",
     title: "Kashmiri Linen Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "6.1m + Blouse Piece",
+    lengthInfo: "5.5m + Blouse Piece",
     fabric: "Lightweight and comfortable linen texture",
     borderInfo: "Clean border and classic pallu stripes",
     note: "Soft feel suited for year-round comfort and easy styling",
@@ -102,7 +104,7 @@ const collections: SareeItem[] = [
     badge: "Banarasi Silk",
     title: "Banarasi Silk Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "6.1m + Blouse Piece",
+    lengthInfo: "5.5m + Blouse Piece",
     fabric: "Rich Banarasi silk weave",
     borderInfo: "Traditional border and ornate pallu motif",
     note: "Classic pick for festive gatherings and special occasions",
@@ -115,7 +117,7 @@ const collections: SareeItem[] = [
     badge: "Cotton Silk",
     title: "Cotton Silk Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "6.1m + Blouse Piece",
+    lengthInfo: "5.5m + Blouse Piece",
     fabric: "Soft cotton-silk blended weave",
     borderInfo: "Neat border and refined pallu finish",
     note: "Easy drape with subtle sheen for everyday elegance",
@@ -149,7 +151,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 20, 2026",
+    updated: "Last updated: December 21, 2026",
     sections: [
       {
         heading: "Overview",
@@ -169,7 +171,7 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 20, 2026",
+    updated: "Last updated: December 21, 2026",
     sections: [
       {
         heading: "Retail & Bulk Dispatch",
@@ -182,7 +184,7 @@ const policyContent: Record<
   },
   terms: {
     title: "Terms of Service",
-    updated: "Last updated: December 20, 2026",
+    updated: "Last updated: December 21, 2026",
     sections: [
       {
         heading: "Pricing & Shades",
@@ -387,14 +389,13 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Hybrid Hero Banner */}
-      <section className="mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
+      {/* Dual Banner Stack (Same Section) */}
+      <section className="mx-auto max-w-6xl space-y-4 px-4 pt-6 pb-10 sm:px-6 sm:pt-8">
         <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
           <img
-            src="/saree/banner-new.png"
-            src="/saree/banner_New -1.png"
+            src={BANNER_1_PATH}
             alt="Shri Sharda Saree Power Loom & Boutique Banner"
-            className="h-[440px] w-full object-cover object-center sm:h-[520px]"
+            className="h-[420px] w-full object-cover object-center sm:h-[500px]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/92 via-[#160e0d]/68 to-transparent" />
 
@@ -426,6 +427,15 @@ export default function HomePage() {
               </button>
             </div>
           </div>
+        </div>
+
+        <div className="relative overflow-hidden rounded-3xl border border-[#e3cfa8] bg-[#241715] shadow-md">
+          <img
+            src={BANNER_2_PATH}
+            alt="Shri Sharda Saree Second Banner"
+            className="h-[260px] w-full object-cover object-center sm:h-[360px]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#160e0d]/80 via-[#160e0d]/40 to-transparent" />
         </div>
       </section>
 
