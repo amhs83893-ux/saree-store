@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP_BOUTIQUE_MESSAGE = encodeURIComponent(
-  "You're welcome, Shri Sharda Saree ✨ For any inquiry — catalog, shades, price & dispatch — please guide"
+  "You're welcome, Shri Sharda Saree ✨ 💐  For any inquiry — catalog, shades, price & dispatch — please guide"
 );
 
 const WHATSAPP_HREF = `https://wa.me/919236760668?text=${WHATSAPP_BOUTIQUE_MESSAGE}`;
