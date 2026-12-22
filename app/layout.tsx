@@ -25,17 +25,7 @@ export const metadata: Metadata = {
 };
 
 const WHATSAPP_BOUTIQUE_MESSAGE = encodeURIComponent(
-  [
-    "✨ *SHRI SHARDA SAREE — Mau* ✨",
-    "_Direct Power Loom • Quiet Luxury_",
-    "",
-    "नमस्ते! मुझे आपके कलेक्शन की जानकारी चाहिए:",
-    "• *Retail (₹699):* Powerloom, Kashmiri Linen, Banarasi & Cotton Silk",
-    "• *Wholesale / B2B:* सेट रेट्स, MOQ व कलर चार्ट",
-    "• *Dispatch:* 3–5 दिन कोरियर व UPI / Razorpay पेमेंट",
-    "",
-    "कृपया कैटलॉग और उपलब्ध शेड्स शेयर करें।",
-  ].join("\n")
+  "You're welcome, Shri Sharda Saree ✨ For any inquiry — catalog, shades, price & dispatch — please guide"
 );
 
 const WHATSAPP_HREF = `https://wa.me/919236760668?text=${WHATSAPP_BOUTIQUE_MESSAGE}`;
