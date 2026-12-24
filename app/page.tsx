@@ -196,12 +196,12 @@ const sku1133Variants: SareeVariant[] = [
 ];
 
 const sku1261Variants: SareeVariant[] = [
-  { code: "1261-A", label: "Lavender & Teal", image: "/images/sarees/saree-lavender-teal.jpg" },
-  { code: "1261-B", label: "Rose Pink & Teal", image: "/images/sarees/saree-rose-teal.jpg" },
-  { code: "1261-C", label: "Dusty Rose & Purple", image: "/images/sarees/saree-dusty-rose-purple.jpg" },
-  { code: "1261-D", label: "Pistachio Green & Purple", image: "/images/sarees/saree-pista-purple.jpg" },
-  { code: "1261-E", label: "Royal Blue & Purple", image: "/images/sarees/saree-royal-blue-purple.jpg" },
-  { code: "1261-F", label: "Mustard & Purple", image: "/images/sarees/saree-mustard-purple.jpg" },
+  { code: "1261-A", label: "Lavender & Teal", image: "/saree/saree-lavender-teal.jpg" },
+  { code: "1261-B", label: "Rose Pink & Teal", image: "/saree/saree-rose-teal.jpg" },
+  { code: "1261-C", label: "Dusty Rose & Purple", image: "/saree/saree-dusty-rose-purple.jpg" },
+  { code: "1261-D", label: "Pistachio Green & Purple", image: "/saree/saree-pista-purple.jpg" },
+  { code: "1261-E", label: "Royal Blue & Purple", image: "/saree/saree-royal-blue-purple.jpg" },
+  { code: "1261-F", label: "Mustard & Purple", image: "/saree/saree-mustard-purple.jpg" },
 ];
 
 const collections: SareeItem[] = [
