@@ -21,18 +21,64 @@ const QR_IMAGE_PATH = "/saree/qr.png";
 const heroBanners = [
   {
     src: "/saree/banner-new.png",
-    alt: "Shri Sharda Saree Power Loom & Boutique Banner",
+    alt: "Layer 1 — Shri Sharda Saree Power Loom & Boutique Banner",
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
-    subtitle: `Discover signature powerloom sarees at flat ₹${PRICE_PER_SAREE} with instant UPI or Razorpay checkout, or order sets and bulk lots directly from our loom.`,
+    subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (shipping charges apply) with Razorpay & UPI, plus bulk B2B dispatch.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
-    alt: "Tissue Cotton Saree Collection — 6 Colors Available",
+    alt: "Layer 2 — Tissue Cotton Saree Collection",
     kicker: "NEW LOOM ARRIVAL • 6 SHADES AVAILABLE",
     title: "Tissue Cotton & Boutique Sets",
     subtitle:
-      "Fresh powerloom weaves crafted for everyday grace, retail dispatch, and B2B wholesale set orders.",
+      "Fresh powerloom weaves crafted for everyday grace, prepaid dispatch, and B2B wholesale sets.",
+  },
+  {
+    src: "/saree/power-loom-1.jpeg",
+    alt: "Layer 3 — Powerloom Daily Wear",
+    kicker: "POWERLOOM EDIT",
+    title: "Everyday Loom Classics",
+    subtitle:
+      "Balanced border symmetry and comfortable 5.5m drape with blouse piece.",
+  },
+  {
+    src: "/saree/kashmiri-linen.jpeg",
+    alt: "Layer 4 — Kashmiri Linen Saree",
+    kicker: "KASHMIRI LINEN",
+    title: "Soft Linen, Clean Lines",
+    subtitle:
+      "Lightweight texture suited for year-round wear and boutique shelves.",
+  },
+  {
+    src: "/saree/Maroon_Silk_Saree.jpg",
+    alt: "Layer 5 — Banarasi Silk Saree",
+    kicker: "BANARASI SILK",
+    title: "Festive Weaves & Pallu",
+    subtitle:
+      "Traditional motifs for gatherings, celebrations, and reseller catalogs.",
+  },
+  {
+    src: "/saree/Silk-saree.jpeg",
+    alt: "Layer 6 — Cotton Silk Saree",
+    kicker: "COTTON SILK",
+    title: "Subtle Sheen, Easy Drape",
+    subtitle: "Blended weave that holds pleats neatly from morning to evening.",
+  },
+  {
+    src: "/saree/banner-new.png",
+    alt: "Layer 7 — Wholesale & B2B Sets",
+    kicker: "WHOLESALE / B2B",
+    title: "Direct Lot & Shade Quotes",
+    subtitle: "Assorted sets and transport/courier dispatch straight from Mau.",
+  },
+  {
+    src: "/saree/banner_New -1.jpg",
+    alt: "Layer 8 — Prepaid Checkout",
+    kicker: "PREPAID ONLY",
+    title: "Razorpay, UPI & QR Ready",
+    subtitle:
+      "No COD; shipping charges apply as per location and parcel weight.",
   },
 ];
 
@@ -175,7 +221,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 21, 2026",
+    updated: "Last updated: December 22, 2026",
     sections: [
       {
         heading: "Overview",
@@ -192,25 +238,26 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 21, 2026",
+    updated: "Last updated: December 22, 2026",
     sections: [
       {
-        heading: "Retail & Bulk Dispatch",
+        heading: "Prepaid Dispatch & Shipping Charges",
         points: [
-          "Single-piece retail orders dispatch via courier in 3 to 5 days after payment confirmation (COD not available).",
-          "Wholesale/B2B orders dispatch via courier or transport based on set quantity and destination.",
+          "Only prepaid orders are accepted (Cash On Delivery is not available).",
+          "Shipping charges apply based on delivery location and parcel weight.",
+          "Single-piece retail orders dispatch via courier in 3 to 5 days after payment confirmation.",
         ],
       },
     ],
   },
   terms: {
     title: "Terms of Service",
-    updated: "Last updated: December 21, 2026",
+    updated: "Last updated: December 22, 2026",
     sections: [
       {
         heading: "Pricing & Shades",
         points: [
-          "Retail sarees are listed at flat ₹699 per saree.",
+          "Retail sarees are listed at flat ₹699 per saree (shipping charges extra).",
           "Wholesale rates are quoted on WhatsApp based on quantity, design code, and shade availability.",
         ],
       },
@@ -238,7 +285,7 @@ function buildRetailWhatsAppUrl(item?: SareeItem, form?: CustomerOrderForm) {
         "*Shri Sharda Saree — Retail Order*",
         "Selected Saree: " + item.title + " (" + item.code + ")",
         "Length: " + item.lengthInfo,
-        "Price: ₹" + item.price,
+        "Price: ₹" + item.price + " (Shipping Charges Extra)",
         "Saree Photo: " + SITE_URL + item.image,
         "UPI ID: " + UPI_ID,
         "UTR / Payment Ref : " +
@@ -251,7 +298,8 @@ function buildRetailWhatsAppUrl(item?: SareeItem, form?: CustomerOrderForm) {
             ]
           : []),
         "",
-        "• Cash On Delivery Not Available ❌",
+        "• Prepaid Only — Cash On Delivery Not Available ❌",
+        "• Shipping charges apply as per location",
         "Delivery in 3 to 5 days via courier",
         "",
         "*Shipping Details:*",
@@ -263,8 +311,10 @@ function buildRetailWhatsAppUrl(item?: SareeItem, form?: CustomerOrderForm) {
         "Alternative Mo. No. : " + f.alternativeNo.trim(),
       ]
     : [
-        "*Shri Sharda Saree*",
-        "Inquiry For: Saree Collection (Flat ₹" + PRICE_PER_SAREE + " / Saree)",
+        "*Shri Sharda Saree Atelier*",
+        "Inquiry For: Saree Collection (Flat ₹" +
+          PRICE_PER_SAREE +
+          " / Saree, Shipping Extra)",
         "Email: " + SUPPORT_EMAIL,
         "UPI ID: " + UPI_ID,
       ];
@@ -493,8 +543,8 @@ export default function HomePage() {
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#7c5c4b]">
-              LEGEND MAU
+            <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-[#7c5c4b]">
+              SAREE ATELIER • MAU
             </p>
           </div>
 
@@ -510,7 +560,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Full-Width Quiet Luxury Hero Banner */}
+      {/* Full-Width 8-Layer Quiet Luxury Hero Banner */}
       <section className="relative w-full overflow-hidden bg-[#2b1d16]">
         <div
           className="relative w-full"
@@ -521,9 +571,9 @@ export default function HomePage() {
             className="flex transition-transform duration-700 ease-in-out"
             style={{ transform: `translateX(-${activeBanner * 100}%)` }}
           >
-            {heroBanners.map((banner) => (
+            {heroBanners.map((banner, i) => (
               <div
-                key={banner.src}
+                key={`${banner.src}-${i}`}
                 className="relative h-[470px] w-full shrink-0 sm:h-[560px] lg:h-[600px]"
               >
                 <img
@@ -564,11 +614,11 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Subtle Carousel Dots */}
-          <div className="absolute right-0 bottom-5 left-0 z-10 flex items-center justify-center gap-2.5">
+          {/* 8 Carousel Dots */}
+          <div className="absolute right-0 bottom-5 left-0 z-10 flex items-center justify-center gap-2">
             {heroBanners.map((banner, index) => (
               <button
-                key={banner.src}
+                key={`${banner.src}-dot-${index}`}
                 type="button"
                 onClick={() => setActiveBanner(index)}
                 aria-label={`Banner ${index + 1}`}
@@ -583,42 +633,133 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Boutique Trust Strip */}
+      {/* Trust Strip — Prepaid Only & Shipping Charges */}
       <section className="border-b border-[#e5dfd3] bg-[#fbf9f5]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e5dfd3] sm:grid-cols-4">
-          <div className="px-4 py-5 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
-              Direct From Loom
+          <div className="flex flex-col items-center px-4 py-6 text-center">
+            <svg
+              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
+              Prepaid only
             </p>
-            <p className="mt-0.5 text-xs text-[#7c5c4b]">Khairabad Bazar, Mau</p>
-          </div>
-          <div className="px-4 py-5 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
-              Flat ₹{PRICE_PER_SAREE} Retail
-            </p>
-            <p className="mt-0.5 text-xs text-[#7c5c4b]">5.5m + Blouse Piece</p>
-          </div>
-          <div className="px-4 py-5 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
-              3–5 Day Dispatch
-            </p>
-            <p className="mt-0.5 text-xs text-[#7c5c4b]">Pan-India Courier</p>
-          </div>
-          <div className="px-4 py-5 text-center">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#2b1d16]">
-              B2B &amp; Wholesale
-            </p>
-            <p className="mt-0.5 text-xs text-[#7c5c4b]">
-              Sets &amp; Custom Shades
+            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
+              Razorpay, UPI &amp; QR checkout
             </p>
           </div>
+
+          <div className="flex flex-col items-center px-4 py-6 text-center">
+            <svg
+              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="M3 7h13v10H3z" />
+              <path d="M16 10h3l2 3v4h-5z" />
+              <circle cx="7.5" cy="17.5" r="1.5" />
+              <circle cx="18.5" cy="17.5" r="1.5" />
+            </svg>
+            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
+              Shipping charges apply
+            </p>
+            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
+              Courier / parcel extra by location
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center px-4 py-6 text-center">
+            <svg
+              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+              <path d="M21 3v6h-6" />
+            </svg>
+            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
+              Loom QC verified
+            </p>
+            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
+              Border, pallu &amp; shade checked
+            </p>
+          </div>
+
+          <div className="flex flex-col items-center px-4 py-6 text-center">
+            <svg
+              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
+            </svg>
+            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
+              100% Authentic loom
+            </p>
+            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
+              Direct from Khairabad Bazar, Mau
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Editorial Intro — "The Edit" */}
+      <section className="mx-auto max-w-4xl px-6 pt-14 pb-6 text-center">
+        <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#7c5c4b]">
+          — The Edit —
+        </p>
+        <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-5xl">
+          Dressed for every moment
+        </h2>
+        <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#5c463b]">
+          From everyday powerloom drapes to festive silk weaves — curated pieces
+          at flat ₹{PRICE_PER_SAREE} with prepaid dispatch and bulk B2B sets.
+        </p>
+      </section>
+
+      {/* 3-Card Lookbook Strip */}
+      <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-8">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {[
+            { label: "Powerloom Daily", src: "/saree/power-loom-1.jpeg" },
+            { label: "Banarasi Silk Edit", src: "/saree/Maroon_Silk_Saree.jpg" },
+            { label: "Kashmiri Linen", src: "/saree/kashmiri-linen.jpeg" },
+          ].map((card) => (
+            <a
+              key={card.label}
+              href="#collections"
+              className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#e5dfd3] bg-white"
+            >
+              <img
+                src={card.src}
+                alt={card.label}
+                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#2b1d16]/75 via-transparent to-transparent" />
+              <span className="absolute bottom-3 left-4 font-[family-name:var(--font-playfair)] text-base font-medium text-[#f5e6d3]">
+                {card.label}
+              </span>
+            </a>
+          ))}
         </div>
       </section>
 
       {/* Curated Collections Section */}
       <section
         id="collections"
-        className="mx-auto max-w-7xl px-4 py-14 sm:px-8"
+        className="mx-auto max-w-7xl px-4 py-12 sm:px-8"
       >
         <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e5dfd3] pb-6 md:flex-row md:items-end">
           <div>
@@ -662,7 +803,8 @@ export default function HomePage() {
 
         {visibleItems.length === 0 ? (
           <div className="rounded-sm border border-[#e5dfd3] bg-white p-10 text-center text-sm text-[#5c463b]">
-            No sarees matched &ldquo;{searchQuery}&rdquo;. Try another keyword or click{" "}
+            No sarees matched &ldquo;{searchQuery}&rdquo;. Try another keyword
+            or click{" "}
             <button
               type="button"
               onClick={() => {
@@ -808,12 +950,12 @@ export default function HomePage() {
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
                 Single-piece courier for retail; transport/parcel dispatch for
-                bulk orders.
+                bulk orders (shipping charges apply).
               </p>
             </div>
             <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                Verified UPI &amp; Razorpay
+                Prepaid UPI &amp; Razorpay
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
                 Direct UPI checkout, Razorpay popup, optional QR code, and
@@ -863,7 +1005,7 @@ export default function HomePage() {
                 <p className="mt-3 text-xl font-bold text-[#2b1d16]">
                   ₹{quickViewSaree.price}{" "}
                   <span className="text-xs font-normal text-[#7c5c4b]">
-                    (Flat Retail)
+                    (Prepaid • Shipping Extra)
                   </span>
                 </p>
 
@@ -923,13 +1065,13 @@ export default function HomePage() {
                 />
                 <div>
                   <span className="inline-block rounded-sm bg-[#2b1d16] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                    Retail • {activeOrderSaree.code}
+                    Prepaid Retail • {activeOrderSaree.code}
                   </span>
                   <h4 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-bold text-[#2b1d16]">
                     {activeOrderSaree.title}
                   </h4>
                   <p className="text-sm font-semibold text-[#4a3429]">
-                    Order Total: ₹{activeOrderSaree.price}
+                    Price: ₹{activeOrderSaree.price} (Shipping charges apply)
                   </p>
                 </div>
               </div>
@@ -951,6 +1093,9 @@ export default function HomePage() {
                   </p>
                   <p className="mt-0.5 font-mono text-xs font-semibold text-[#4a3429]">
                     UPI ID: {UPI_ID}
+                  </p>
+                  <p className="mt-1 text-[11px] text-[#7c5c4b]">
+                    Prepaid Only (No COD) • Shipping charges extra by location
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
