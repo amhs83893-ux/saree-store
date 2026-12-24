@@ -124,8 +124,6 @@ export default function RootLayout({
                 <span className="px-2.5 py-1 rounded bg-[#3d291f] border border-[#5a3f32] text-[#ede3d8]">VISA</span>
                 <span className="px-2.5 py-1 rounded bg-[#3d291f] border border-[#5a3f32] text-[#ede3d8]">GPay</span>
               </div>
-            </div>
-          </div>
       </body>
     </html>
   );
