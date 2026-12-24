@@ -17,6 +17,7 @@ const UPI_ID = "9236069089.ibz@icici";
 const PAYEE_NAME = "Shri Sharda Saree";
 const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
+const PICKUP_PINCODE = "276403";
 
 const heroBanners = [
   {
@@ -61,7 +62,7 @@ const heroBanners = [
   {
     src: "/saree/Silk-saree.jpeg",
     alt: "Layer 6 — Cotton Silk Saree",
-    kicker: "COTTON SILK • SKU 1133",
+    kicker: "COTTON SILK • SKU 1133 & 1261",
     title: "Subtle Sheen, Easy Drape",
     subtitle: "Blended weave that holds pleats neatly from morning to evening.",
   },
@@ -82,6 +83,12 @@ const heroBanners = [
   },
 ];
 
+type SareeVariant = {
+  code: string;
+  label: string;
+  image: string;
+};
+
 type SareeItem = {
   id: string;
   code: string;
@@ -94,6 +101,7 @@ type SareeItem = {
   borderInfo: string;
   note: string;
   image: string;
+  variants?: SareeVariant[];
 };
 
 type CustomerOrderForm = {
@@ -142,11 +150,11 @@ const emptyWholesaleForm: WholesaleForm = {
 
 const cardAccent: Record<string, { badge: string; button: string }> = {
   "1133-E": {
-    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#3b4d34]",
+    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
     button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
   "1133-F": {
-    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#663142]",
+    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
     button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
 };
@@ -155,27 +163,45 @@ const b2bFeatureCards = [
   {
     title: "MOQ & Set Options",
     desc: "Assorted color sets and volume slabs quoted on WhatsApp based on quantity.",
-    boxClass: "border-[#5d4738] bg-[#36251c]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Custom Shade Weaving",
     desc: "Border, pallu, and shade coordination for boutiques and repeat B2B buyers.",
-    boxClass: "border-[#735943] bg-[#463022]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Transport & Courier",
     desc: "Single-piece courier for retail; transport/parcel dispatch for bulk orders (shipping charges apply).",
-    boxClass: "border-[#694a53] bg-[#3f2930]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Prepaid UPI & Razorpay",
     desc: "Direct UPI checkout, Razorpay popup, optional QR code, and reseller billing.",
-    boxClass: "border-[#4e5f49] bg-[#2c3829]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
+];
+
+const sku1133Variants: SareeVariant[] = [
+  { code: "1133-A", label: "Rose & Peach", image: "/saree/cs-1133-rose-peach.jpg" },
+  { code: "1133-B", label: "Sky & Rust", image: "/saree/cs-1133-sky-rust.jpg" },
+  { code: "1133-C", label: "Mustard & Rose", image: "/saree/cs-1133-mustard-rose.jpg" },
+  { code: "1133-D", label: "Rust & Sky", image: "/saree/cs-1133-rust-sky.jpg" },
+  { code: "1133-E", label: "Pista & Rose", image: "/saree/cs-1133-pista-rose.jpg" },
+  { code: "1133-F", label: "Berry & Pista", image: "/saree/cs-1133-berry-pista.jpg" },
+];
+
+const sku1261Variants: SareeVariant[] = [
+  { code: "1261-A", label: "Lavender & Teal", image: "/saree/saree-lavender-teal.jpg" },
+  { code: "1261-B", label: "Rose Pink & Teal", image: "/saree/saree-rose-teal.jpg" },
+  { code: "1261-C", label: "Dusty Rose & Purple", image: "/saree/saree-dusty-rose-purple.jpg" },
+  { code: "1261-D", label: "Pistachio Green & Purple", image: "/saree/saree-pista-purple.jpg" },
+  { code: "1261-E", label: "Royal Blue & Purple", image: "/saree/saree-royal-blue-purple.jpg" },
+  { code: "1261-F", label: "Mustard & Purple", image: "/saree/saree-mustard-purple.jpg" },
 ];
 
 const collections: SareeItem[] = [
@@ -232,82 +258,32 @@ const collections: SareeItem[] = [
     image: "/saree/Silk-saree.jpeg",
   },
   {
-    id: "cs-1133-rose-peach",
+    id: "cs-1133-set",
     code: "1133-A",
     category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Rose & Peach",
+    badge: "SKU 1133 • 6 Shades",
+    title: "Cotton Silk — SKU 1133",
     price: PRICE_PER_SAREE,
     lengthInfo: "5.5m + Blouse Piece",
     fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with peach pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-rose-peach.jpg",
+    borderInfo: "Zari border with pallu & tassels",
+    note: "6 shades available inside — click to select your color before ordering",
+    image: sku1133Variants[0].image,
+    variants: sku1133Variants,
   },
   {
-    id: "cs-1133-sky-rust",
-    code: "1133-B",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Sky & Rust",
+    id: "cs-1261-set",
+    code: "1261-A",
+    category: "Powerloom",
+    badge: "SKU 1261 • 6 Shades",
+    title: "Zari Border Loom — SKU 1261",
     price: PRICE_PER_SAREE,
     lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rust pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-sky-rust.jpg",
-  },
-  {
-    id: "cs-1133-mustard-rose",
-    code: "1133-C",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Mustard & Rose",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rose pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-mustard-rose.jpg",
-  },
-  {
-    id: "cs-1133-rust-sky",
-    code: "1133-D",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Rust & Sky",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with sky pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-rust-sky.jpg",
-  },
-  {
-    id: "cs-1133-pista-rose",
-    code: "1133-E",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Pista & Rose",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rose pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-pista-rose.jpg",
-  },
-  {
-    id: "cs-1133-berry-pista",
-    code: "1133-F",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Berry & Pista",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with pista pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-berry-pista.jpg",
+    fabric: "Powerloom weave with contrast zari border",
+    borderInfo: "Woven pallu with tassels",
+    note: "6 shades available — click to choose color before ordering",
+    image: sku1261Variants[0].image,
+    variants: sku1261Variants,
   },
 ];
 
@@ -367,7 +343,7 @@ const policyContent: Record<
     ],
   },
   terms: {
-    title: "Terms of Service",
+    title: "Terms & Conditions",
     updated: "Last updated: December 24, 2026",
     sections: [
       {
@@ -394,7 +370,11 @@ function buildUpiIntentUrl(amount: number, noteText: string) {
   );
 }
 
-function buildRetailWhatsAppUrl(item?: SareeItem, form?: CustomerOrderForm) {
+function buildRetailWhatsAppUrl(
+  item?: SareeItem,
+  form?: CustomerOrderForm,
+  shippingInfo?: string
+) {
   const f = form ?? emptyOrderForm;
   const lines = item
     ? [
@@ -402,6 +382,7 @@ function buildRetailWhatsAppUrl(item?: SareeItem, form?: CustomerOrderForm) {
         "Selected Saree: " + item.title + " (" + item.code + ")",
         "Length: " + item.lengthInfo,
         "Price: ₹" + item.price + " (Shipping Charges Extra)",
+        ...(shippingInfo ? ["Courier Quote: " + shippingInfo] : []),
         "Saree Photo: " + SITE_URL + item.image,
         "UPI ID: " + UPI_ID,
         "UTR / Payment Ref : " +
@@ -477,6 +458,9 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [quickViewSaree, setQuickViewSaree] = useState<SareeItem | null>(null);
+  const [selectedVariantCode, setSelectedVariantCode] = useState<string | null>(
+    null
+  );
 
   const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
     null
@@ -485,6 +469,10 @@ export default function HomePage() {
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [showQr, setShowQr] = useState(false);
   const [razorpayLoading, setRazorpayLoading] = useState(false);
+
+  const [shippingQuote, setShippingQuote] = useState<string>("");
+  const [checkingShipping, setCheckingShipping] = useState(false);
+  const [bookingOrder, setBookingOrder] = useState(false);
 
   const [wholesaleItem, setWholesaleItem] = useState<SareeItem | null | "ALL">(
     null
@@ -506,27 +494,53 @@ export default function HomePage() {
     const matchesCategory =
       selectedCategory === "All" || item.category === selectedCategory;
     const q = searchQuery.trim().toLowerCase();
+    const matchesVariant = item.variants?.some(
+      (v) =>
+        v.code.toLowerCase().includes(q) || v.label.toLowerCase().includes(q)
+    );
     const matchesSearch =
       !q ||
       item.title.toLowerCase().includes(q) ||
       item.code.toLowerCase().includes(q) ||
       item.fabric.toLowerCase().includes(q) ||
-      item.category.toLowerCase().includes(q);
+      item.category.toLowerCase().includes(q) ||
+      Boolean(matchesVariant);
     return matchesCategory && matchesSearch;
   });
 
+  function openQuickView(item: SareeItem) {
+    setQuickViewSaree(item);
+    setSelectedVariantCode(item.variants?.[0]?.code ?? null);
+  }
+
+  function resolveItemWithVariant(item: SareeItem): SareeItem {
+    if (!item.variants?.length) return item;
+    const chosen =
+      item.variants.find((v) => v.code === selectedVariantCode) ??
+      item.variants[0];
+    return {
+      ...item,
+      code: chosen.code,
+      title: `${item.category} — ${chosen.label} (${chosen.code})`,
+      image: chosen.image,
+    };
+  }
+
   function openOrderModal(item: SareeItem) {
+    const finalItem = resolveItemWithVariant(item);
     setQuickViewSaree(null);
-    setActiveOrderSaree(item);
+    setActiveOrderSaree(finalItem);
     setOrderForm(emptyOrderForm);
+    setShippingQuote("");
     setCopiedUpi(false);
     setShowQr(false);
     setRazorpayLoading(false);
   }
 
   function openWholesaleModal(item: SareeItem | "ALL") {
+    const finalItem = item === "ALL" ? "ALL" : resolveItemWithVariant(item);
     setQuickViewSaree(null);
-    setWholesaleItem(item);
+    setWholesaleItem(finalItem);
     setWholesaleForm(emptyWholesaleForm);
   }
 
@@ -537,6 +551,101 @@ export default function HomePage() {
       setTimeout(() => setCopiedUpi(false), 2000);
     } catch {
       setCopiedUpi(false);
+    }
+  }
+
+  async function checkShiprocketServiceability() {
+    const pin = orderForm.areaPincode.trim();
+    if (!/^\d{6}$/.test(pin)) {
+      setShippingQuote("Enter valid 6-digit pincode");
+      return;
+    }
+    try {
+      setCheckingShipping(true);
+      const res = await fetch(
+        `/api/shipping?pincode=${encodeURIComponent(pin)}&weight=0.75&cod=0`
+      );
+      const data = await res.json();
+      const couriers = data?.data?.available_courier_companies || [];
+      if (res.ok && couriers.length > 0) {
+        const best = [...couriers].sort(
+          (a, b) =>
+            Number(a.rate ?? a.freight_charge ?? 999) -
+            Number(b.rate ?? b.freight_charge ?? 999)
+        )[0];
+        setShippingQuote(
+          `${best.courier_name} • ₹${best.rate ?? best.freight_charge} • ETD ${best.etd}`
+        );
+      } else {
+        setShippingQuote("Serviceability unavailable for this pincode");
+      }
+    } catch {
+      setShippingQuote("Could not check pincode right now");
+    } finally {
+      setCheckingShipping(false);
+    }
+  }
+
+  async function bookShiprocketOrder(item: SareeItem) {
+    if (
+      !orderForm.fullName.trim() ||
+      !/^\d{10}$/.test(orderForm.callingNo.trim()) ||
+      !orderForm.fullAddress.trim() ||
+      !/^\d{6}$/.test(orderForm.areaPincode.trim())
+    ) {
+      alert("Fill Full Name, 10-digit Calling No., Address, and 6-digit Pincode.");
+      return;
+    }
+
+    try {
+      setBookingOrder(true);
+      const payload = {
+        order_id: `SSS-${Date.now()}`,
+        order_date: new Date().toISOString().slice(0, 16).replace("T", " "),
+        pickup_location: "work",
+        billing_customer_name: orderForm.fullName.trim(),
+        billing_last_name: "",
+        billing_address: `${orderForm.fullAddress.trim()}${
+          orderForm.landmark ? `, ${orderForm.landmark.trim()}` : ""
+        }`,
+        billing_city: "Mau",
+        billing_pincode: orderForm.areaPincode.trim(),
+        billing_state: "Uttar Pradesh",
+        billing_country: "India",
+        billing_email: SUPPORT_EMAIL,
+        billing_phone: orderForm.callingNo.trim(),
+        shipping_is_billing: true,
+        order_items: [
+          {
+            name: item.title,
+            sku: item.code,
+            units: 1,
+            selling_price: item.price,
+          },
+        ],
+        payment_method: "Prepaid",
+        sub_total: item.price,
+        length: 35,
+        breadth: 28,
+        height: 5,
+        weight: 0.75,
+      };
+
+      const res = await fetch("/api/shipping", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (res.ok && data?.order_id) {
+        alert(`Shiprocket order created: #${data.order_id}`);
+      } else {
+        alert(data?.message || data?.error || "Shiprocket booking failed.");
+      }
+    } catch {
+      alert("Error connecting to Shiprocket API.");
+    } finally {
+      setBookingOrder(false);
     }
   }
 
@@ -594,7 +703,7 @@ export default function HomePage() {
             utrNumber: response.razorpay_payment_id || orderForm.utrNumber,
           };
           setOrderForm(updatedForm);
-          const url = buildRetailWhatsAppUrl(item, updatedForm);
+          const url = buildRetailWhatsAppUrl(item, updatedForm, shippingQuote);
           window.open(url, "_blank", "noopener,noreferrer");
           setActiveOrderSaree(null);
         },
@@ -611,7 +720,7 @@ export default function HomePage() {
   function handleRetailSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!activeOrderSaree) return;
-    const url = buildRetailWhatsAppUrl(activeOrderSaree, orderForm);
+    const url = buildRetailWhatsAppUrl(activeOrderSaree, orderForm, shippingQuote);
     window.open(url, "_blank", "noopener,noreferrer");
     setActiveOrderSaree(null);
   }
@@ -625,12 +734,16 @@ export default function HomePage() {
   }
 
   const currentBanner = heroBanners[activeBanner];
+  const activeQuickVariant =
+    quickViewSaree?.variants?.find((v) => v.code === selectedVariantCode) ??
+    quickViewSaree?.variants?.[0] ??
+    null;
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
       <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#ede3d8]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
-        PREPAID ONLY &nbsp;•&nbsp; MAU, UP
+        PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD BAZAR, MAU ({PICKUP_PINCODE})
       </div>
 
       <header className="sticky top-0 z-20 border-b border-[#e6dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
@@ -639,10 +752,7 @@ export default function HomePage() {
             <a href="#collections" className="transition hover:text-[#2b1d16]">
               Collections
             </a>
-            <a
-              href="#wholesale-b2b"
-              className="transition hover:text-[#2b1d16]"
-            >
+            <a href="#wholesale-b2b" className="transition hover:text-[#2b1d16]">
               Wholesale
             </a>
             <a href="#our-craft" className="transition hover:text-[#2b1d16]">
@@ -692,6 +802,9 @@ export default function HomePage() {
                 <img
                   src={banner.src}
                   alt={banner.alt}
+                  onError={(e) => {
+                    e.currentTarget.src = "/saree/banner-new.png";
+                  }}
                   className="h-full w-full object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-[#1f140f]/85 via-[#2b1d16]/45 to-transparent" />
@@ -760,7 +873,7 @@ export default function HomePage() {
               Shipping charges apply
             </p>
             <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
-              Courier / parcel extra by location
+              Shiprocket courier / parcel extra
             </p>
           </div>
           <div className="flex flex-col items-center px-4 py-6 text-center">
@@ -795,32 +908,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-8">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
-          {[
-            { label: "Powerloom Daily", src: "/saree/power-loom-1.jpeg" },
-            { label: "Cotton Silk 1133", src: "/saree/cs-1133-rose-peach.jpg" },
-            { label: "Kashmiri Linen", src: "/saree/kashmiri-linen.jpeg" },
-          ].map((card) => (
-            <a
-              key={card.label}
-              href="#collections"
-              className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition hover:border-[#b89f82]"
-            >
-              <img
-                src={card.src}
-                alt={card.label}
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1f140f]/75 via-transparent to-transparent" />
-              <span className="absolute bottom-3 left-4 font-[family-name:var(--font-playfair)] text-base font-medium text-[#f5e6d3]">
-                {card.label}
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
       <section
         id="collections"
         className="mx-auto max-w-7xl px-4 py-12 sm:px-8"
@@ -840,7 +927,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (e.g. 1133)..."
+              placeholder="Search saree or code (1133, 1261)..."
               className="rounded-sm border border-[#dfd5c5] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
@@ -865,150 +952,117 @@ export default function HomePage() {
           </div>
         </div>
 
-        {visibleItems.length === 0 ? (
-          <div className="rounded-sm border border-[#e6dfd3] bg-white p-10 text-center text-sm text-[#5c463b]">
-            No sarees matched &ldquo;{searchQuery}&rdquo;. Try another keyword
-            or click{" "}
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery("");
-                setSelectedCategory("All");
-              }}
-              className="font-semibold text-[#2b1d16] underline"
-            >
-              Show All
-            </button>
-            .
-          </div>
-        ) : (
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleItems.map((item) => {
-              const accent = cardAccent[item.code] ?? {
-                badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
-                button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
-              };
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {visibleItems.map((item) => {
+            const accent = cardAccent[item.code] ?? {
+              badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
+              button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
+            };
 
-              return (
-                <article
-                  key={item.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition duration-300 hover:border-[#b89f82]"
-                >
-                  <div>
-                    <button
-                      type="button"
-                      onClick={() => setQuickViewSaree(item)}
-                      className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea] text-left"
-                      aria-label={`Quick view ${item.title}`}
+            return (
+              <article
+                key={item.id}
+                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition duration-300 hover:border-[#b89f82]"
+              >
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => openQuickView(item)}
+                    className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea] text-left"
+                    aria-label={`Quick view ${item.title}`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.title}
+                      onError={(e) => {
+                        e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                      }}
+                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <span
+                      className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] ${accent.badge}`}
                     >
-                      <img
-                        src={item.image}
-                        alt={item.title}
-                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
-                      />
-                      <span
-                        className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] ${accent.badge}`}
-                      >
-                        {item.badge}
+                      {item.badge}
+                    </span>
+                    <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
+                      {item.variants?.length ? "6 Shades" : "Quick View"}
+                    </span>
+                  </button>
+
+                  <div className="p-5">
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8c7362]">
+                      {item.code} • {item.lengthInfo}
+                    </p>
+                    <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm font-semibold text-[#2b1d16]">
+                      ₹{item.price}{" "}
+                      <span className="text-xs font-normal text-[#7c5c4b]">
+                        + shipping
                       </span>
-                      <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
-                        Quick View
-                      </span>
-                    </button>
-
-                    <div className="p-5">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
-                          {item.title}
-                        </h3>
-                        <span className="shrink-0 text-sm font-semibold text-[#2b1d16]">
-                          ₹{item.price}
-                        </span>
-                      </div>
-                      <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#8c7362]">
-                        {item.code} • {item.lengthInfo}
-                      </p>
-                      <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
-                        {item.fabric}. {item.borderInfo}.
-                      </p>
-                    </div>
+                    </p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
+                      {item.note}
+                    </p>
                   </div>
+                </div>
 
-                  <div className="space-y-1.5 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
-                    <button
-                      type="button"
-                      onClick={() => openOrderModal(item)}
-                      className={`block w-full rounded-sm px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] transition ${accent.button}`}
-                    >
-                      Order on WhatsApp • ₹{item.price}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => openWholesaleModal(item)}
-                      className="block w-full px-2 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-[#6d5344] underline-offset-4 transition hover:text-[#2b1d16] hover:underline"
-                    >
-                      Ask Wholesale Rate (B2B)
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
+                <div className="grid grid-cols-2 gap-2 border-t border-[#efe9df] p-4">
+                  <button
+                    type="button"
+                    onClick={() => openOrderModal(item)}
+                    className={`rounded-sm px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${accent.button}`}
+                  >
+                    Order Now
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openWholesaleModal(item)}
+                    className="rounded-sm border border-[#dfd5c5] px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5c463b] transition hover:border-[#2b1d16] hover:text-[#2b1d16]"
+                  >
+                    Wholesale
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
       </section>
 
       <section
-        id="our-craft"
-        className="border-y border-[#e6dfd3] bg-[#2b1d16] text-[#ede3d8]"
+        id="wholesale-b2b"
+        className="bg-[#2b1d16] px-4 py-16 text-[#f5e6d3] sm:px-8"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-16 lg:grid-cols-2 lg:px-8">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#cbb8a6]">
-              Heritage &amp; Loom
-            </p>
-            <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              Woven honestly at our powerloom unit in Mau
-            </h2>
-            <p className="mt-4 text-sm leading-relaxed text-[#d9c8b4]">
-              Every saree is checked for border symmetry, pallu finish, and true
-              shade accuracy before it leaves Khairabad Bazar. Whether you buy a
-              single piece for your wardrobe or bulk sets for your boutique, you
-              receive direct loom pricing without middlemen.
-            </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => openWholesaleModal("ALL")}
-                className="rounded-sm bg-[#f7f5f0] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
-              >
-                Request Bulk Rate Card
-              </button>
-              <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-sm border border-[#cbb8a6]/50 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#3d291f]"
-              >
-                WhatsApp Loom Desk
-              </a>
+        <div className="mx-auto max-w-7xl">
+          <div className="flex flex-col justify-between gap-6 border-b border-[#5a3f32] pb-8 md:flex-row md:items-end">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e8d3b9]">
+                Direct Power Loom Supply
+              </p>
+              <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-3xl font-semibold sm:text-4xl">
+                Wholesale &amp; Boutique B2B
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => openWholesaleModal("ALL")}
+              className="w-fit rounded-sm bg-[#f7f5f0] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
+            >
+              Request Wholesale Quote
+            </button>
           </div>
 
-          <div
-            id="wholesale-b2b"
-            className="grid grid-cols-1 gap-4 sm:grid-cols-2"
-          >
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {b2bFeatureCards.map((card) => (
               <div
                 key={card.title}
                 className={`rounded-sm border p-5 ${card.boxClass}`}
               >
-                <p
-                  className={`text-xs font-semibold uppercase tracking-[0.14em] ${card.titleClass}`}
-                >
+                <h3 className={`font-semibold ${card.titleClass}`}>
                   {card.title}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#e6d7c6]">
+                </h3>
+                <p className="mt-2 text-xs leading-relaxed text-[#e3d2c1]">
                   {card.desc}
                 </p>
               </div>
@@ -1017,59 +1071,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      <footer className="border-t border-[#2a2523] bg-[#12100f] text-[#ede3d8]">
-        <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
-          <div className="flex flex-col justify-between gap-4 border-b border-[#2a2523] pb-6 sm:flex-row sm:items-center">
+      <footer
+        id="our-craft"
+        className="border-t border-[#1e241b] bg-[#0b0e09] text-[#d6d8d2]"
+      >
+        <div className="mx-auto max-w-7xl px-6 py-8 sm:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 border-b border-[#252b22] pb-7 sm:flex-row sm:items-center">
             <div>
-              <p className="text-sm font-semibold text-white">
+              <h3 className="text-base font-semibold text-white">
                 Need help choosing a saree or wholesale lot?
-              </p>
-              <p className="mt-1 text-xs text-[#b8a99a]">
+              </h3>
+              <p className="mt-1 text-xs text-[#a3a89f]">
                 Message us on WhatsApp or pay directly via Razorpay for instant
                 dispatch.
               </p>
             </div>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <a
-                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                href={buildRetailWhatsAppUrl()}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-sm bg-[#16a34a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#15803d]"
+                className="rounded-md bg-[#16a34a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#15803d]"
               >
                 Chat on WhatsApp
               </a>
-              <a
-                href="#collections"
-                className="rounded-sm bg-[#f7f5f0] px-4 py-2 text-xs font-semibold text-[#12100f] transition hover:bg-[#e8e2d7]"
+              <button
+                type="button"
+                onClick={() => openOrderModal(collections[0])}
+                className="rounded-md bg-white px-4 py-2 text-xs font-semibold text-[#0b0e09] transition hover:bg-[#e5e7eb]"
               >
                 Razorpay
-              </a>
+              </button>
             </div>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-8 text-xs sm:grid-cols-4">
-            <div>
-              <p className="font-semibold uppercase tracking-wider text-white">
+          <div className="grid grid-cols-1 gap-8 border-b border-[#252b22] py-9 text-xs sm:grid-cols-2 lg:grid-cols-4">
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
                 SHRI SHARDA SAREE
               </p>
-              <p className="mt-2 leading-relaxed text-[#b8a99a]">
+              <p className="leading-relaxed text-[#a3a89f]">
                 Powerloom sarees, retail ₹{PRICE_PER_SAREE}, and B2B wholesale
                 dispatch from Khairabad Bazar, Mau, UP.
               </p>
             </div>
-            <div>
-              <p className="font-semibold uppercase tracking-wider text-white">
-                Shop
+
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                SHOP
               </p>
-              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
+              <ul className="space-y-1.5 text-[#a3a89f]">
                 <li>
                   <a href="#collections" className="hover:text-white">
                     Retail ₹{PRICE_PER_SAREE}
-                  </a>
-                </li>
-                <li>
-                  <a href="#wholesale-b2b" className="hover:text-white">
-                    Wholesale / B2B
                   </a>
                 </li>
                 <li>
@@ -1078,16 +1132,22 @@ export default function HomePage() {
                     onClick={() => openWholesaleModal("ALL")}
                     className="hover:text-white"
                   >
-                    Bulk Rate Card
+                    Wholesale / B2B
                   </button>
+                </li>
+                <li>
+                  <a href="#wholesale-b2b" className="hover:text-white">
+                    Bulk Rate Card
+                  </a>
                 </li>
               </ul>
             </div>
-            <div>
-              <p className="font-semibold uppercase tracking-wider text-white">
-                Help
+
+            <div className="space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                HELP
               </p>
-              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
+              <ul className="space-y-1.5 text-[#a3a89f]">
                 <li>
                   <button
                     type="button"
@@ -1117,109 +1177,106 @@ export default function HomePage() {
                 </li>
               </ul>
             </div>
-            <div>
-              <p className="font-semibold uppercase tracking-wider text-white">
-                Contact
+
+            <div className="space-y-1.5 text-[#a3a89f]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white">
+                CONTACT
               </p>
-              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
-                <li>Khairabad Bazar, Mau, UP</li>
-                <li>WhatsApp: +91 92367 60668</li>
-                <li>{SUPPORT_EMAIL}</li>
-              </ul>
+              <p>Khairabad Bazar, Mau, UP</p>
+              <p>WhatsApp: +91 92367 60668</p>
+              <p className="break-all">{SUPPORT_EMAIL}</p>
             </div>
           </div>
 
-          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#2a2523] pt-6 text-[11px] text-[#9c8d7f] sm:flex-row">
+          <div className="flex flex-col items-start justify-between gap-4 pt-5 text-[11px] text-[#8f958c] sm:flex-row sm:items-center">
             <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
-            <div className="flex items-center gap-2">
-              <span className="uppercase tracking-wider">Secure Checkout</span>
-              <span className="rounded-sm bg-white px-2 py-0.5 font-semibold text-[#12100f]">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#a3a89f]">
+                SECURE CHECKOUT
+              </span>
+              <span className="rounded-sm bg-white px-2.5 py-0.5 text-[11px] font-bold text-[#0b0e09]">
                 Razorpay
               </span>
-              <span className="rounded-sm border border-[#3a3431] px-2 py-0.5 text-[#ede3d8]">
+              <span className="rounded-sm bg-[#1f261d] px-2.5 py-0.5 text-[11px] font-semibold text-white">
                 UPI
-              </span>
-              <span className="rounded-sm border border-[#3a3431] px-2 py-0.5 text-[#ede3d8]">
-                VISA
               </span>
             </div>
           </div>
         </div>
       </footer>
 
-      {quickViewSaree && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/75 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] shadow-2xl sm:grid-cols-2">
-            <div className="bg-[#f4f1ea]">
-              <img
-                src={quickViewSaree.image}
-                alt={quickViewSaree.title}
-                className="h-full max-h-[480px] w-full object-cover object-top"
-              />
-            </div>
-            <div className="flex flex-col justify-between p-6">
-              <div>
-                <div className="flex items-start justify-between gap-2">
-                  <span className="rounded-sm border border-[#b89f82] bg-[#f7f5f0] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
-                    {quickViewSaree.badge}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setQuickViewSaree(null)}
-                    className="rounded-sm border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs font-semibold text-[#2b1d16]"
-                  >
-                    ✕
-                  </button>
-                </div>
+      <a
+        href={buildRetailWhatsAppUrl()}
+        target="_blank"
+        rel="noreferrer"
+        className="fixed right-5 bottom-5 z-30 rounded-full bg-[#16a34a] px-5 py-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#15803d]"
+      >
+        Chat with us
+      </a>
 
-                <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#2b1d16]">
+      {quickViewSaree && (
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
+          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm bg-white p-6">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.2em] text-[#8c7362]">
+                  {quickViewSaree.category}
+                </p>
+                <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold">
                   {quickViewSaree.title}
                 </h3>
-                <p className="mt-1 font-mono text-xs text-[#7c5c4b]">
-                  {quickViewSaree.code} • {quickViewSaree.lengthInfo}
-                </p>
-                <p className="mt-3 text-xl font-bold text-[#2b1d16]">
-                  ₹{quickViewSaree.price}{" "}
-                  <span className="text-xs font-normal text-[#7c5c4b]">
-                    (Prepaid • Shipping Extra)
-                  </span>
-                </p>
-
-                <div className="mt-4 space-y-2 border-t border-[#e5dfd3] pt-4 text-xs leading-relaxed text-[#4a3429]">
-                  <p>
-                    <strong>Fabric:</strong> {quickViewSaree.fabric}
-                  </p>
-                  <p>
-                    <strong>Border &amp; Pallu:</strong>{" "}
-                    {quickViewSaree.borderInfo}
-                  </p>
-                  <p>
-                    <strong>Note:</strong> {quickViewSaree.note}
-                  </p>
-                  <p>
-                    <strong>Dispatch:</strong> 3–5 days pan-India via courier
-                  </p>
-                </div>
               </div>
+              <button
+                type="button"
+                onClick={() => setQuickViewSaree(null)}
+                className="text-sm font-semibold"
+              >
+                ✕
+              </button>
+            </div>
 
-              <div className="mt-6 space-y-2.5">
+            <div className="mt-5 grid gap-6 sm:grid-cols-2">
+              <img
+                src={activeQuickVariant?.image || quickViewSaree.image}
+                alt={quickViewSaree.title}
+                onError={(e) => {
+                  e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                }}
+                className="aspect-[3/4] w-full rounded-sm object-cover object-top"
+              />
+              <div className="space-y-4 text-sm">
+                <p className="font-semibold">₹{quickViewSaree.price} + shipping</p>
+                <p>{quickViewSaree.fabric}</p>
+                <p>{quickViewSaree.borderInfo}</p>
+
+                {quickViewSaree.variants && (
+                  <div className="space-y-2">
+                    <p className="text-xs font-semibold uppercase">Select Shade</p>
+                    <div className="flex flex-wrap gap-2">
+                      {quickViewSaree.variants.map((v) => (
+                        <button
+                          key={v.code}
+                          type="button"
+                          onClick={() => setSelectedVariantCode(v.code)}
+                          className={`rounded-sm border px-2.5 py-1.5 text-xs ${
+                            activeQuickVariant?.code === v.code
+                              ? "border-[#2b1d16] bg-[#2b1d16] text-[#f5e6d3]"
+                              : "border-[#dfd5c5]"
+                          }`}
+                        >
+                          {v.code} • {v.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="button"
                   onClick={() => openOrderModal(quickViewSaree)}
-                  className="block w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5e6d3] hover:bg-[#3d291f]"
+                  className="w-full rounded-sm bg-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#f5e6d3]"
                 >
-                  Buy Now / Razorpay • ₹{quickViewSaree.price}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => openWholesaleModal(quickViewSaree)}
-                  className="block w-full rounded-sm border border-[#4a3429] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] hover:bg-[#f4f1ea]"
-                >
-                  Ask Wholesale Rate (B2B)
+                  Proceed to Prepaid Order
                 </button>
               </div>
             </div>
@@ -1228,363 +1285,230 @@ export default function HomePage() {
       )}
 
       {activeOrderSaree && (
-        <div
-          id="checkout"
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-5 shadow-2xl sm:p-6">
-            <div className="flex items-start justify-between gap-4 border-b border-[#e5dfd3] pb-4">
-              <div className="flex items-center gap-3.5">
-                <img
-                  src={activeOrderSaree.image}
-                  alt={activeOrderSaree.title}
-                  className="h-16 w-14 shrink-0 rounded-sm border border-[#dfd5c5] bg-white object-cover object-top"
-                />
-                <div>
-                  <span className="inline-block rounded-sm bg-[#2b1d16] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                    Prepaid Retail • {activeOrderSaree.code}
-                  </span>
-                  <h4 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-bold text-[#2b1d16]">
-                    {activeOrderSaree.title}
-                  </h4>
-                  <p className="text-sm font-semibold text-[#4a3429]">
-                    Price: ₹{activeOrderSaree.price} (Shipping charges apply)
-                  </p>
-                </div>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-sm bg-white p-6">
+            <div className="flex items-start justify-between gap-4 border-b border-[#efe9df] pb-3">
+              <div>
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                  {activeOrderSaree.title}
+                </h3>
+                <p className="text-xs text-[#7c5c4b]">
+                  ₹{activeOrderSaree.price} • Prepaid Only • UPI: {UPI_ID}
+                </p>
               </div>
               <button
                 type="button"
                 onClick={() => setActiveOrderSaree(null)}
-                className="rounded-sm border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs font-semibold text-[#2b1d16]"
+                className="text-sm font-semibold"
               >
                 ✕
               </button>
             </div>
 
-            <div className="mt-4 rounded-sm border border-[#dfd5c5] bg-white p-4 text-xs text-[#2b1d16]">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="font-bold text-[#2b1d16]">
-                    Pay Online — Razorpay &amp; UPI (₹{activeOrderSaree.price})
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs font-semibold text-[#4a3429]">
-                    UPI ID: {UPI_ID}
-                  </p>
-                  <p className="mt-1 text-[11px] text-[#7c5c4b]">
-                    Prepaid Only (No COD) • Shipping charges extra by location
-                  </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleRazorpayPayment(activeOrderSaree)}
-                    disabled={razorpayLoading}
-                    className="rounded-sm bg-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#f5e6d3] hover:bg-[#3d291f] disabled:opacity-60"
-                  >
-                    {razorpayLoading ? "Opening..." : "Pay with Razorpay"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCopyUpi}
-                    className="rounded-sm border border-[#4a3429] bg-[#f7f5f0] px-2.5 py-1.5 text-[11px] font-semibold text-[#2b1d16]"
-                  >
-                    {copiedUpi ? "Copied ✓" : "Copy UPI ID"}
-                  </button>
-                  <a
-                    href={buildUpiIntentUrl(
-                      activeOrderSaree.price,
-                      activeOrderSaree.title
-                    )}
-                    className="rounded-sm border border-[#2b1d16] px-3 py-1.5 text-[11px] font-semibold text-[#2b1d16]"
-                  >
-                    Pay via UPI App
-                  </a>
-                </div>
-              </div>
-
-              <div className="mt-3 border-t border-[#ece6da] pt-3">
-                <button
-                  type="button"
-                  onClick={() => setShowQr((prev) => !prev)}
-                  className="rounded-sm bg-[#3d291f] px-3.5 py-1.5 text-[11px] font-semibold text-[#f5e6d3] transition hover:bg-[#2b1d16]"
-                >
-                  {showQr ? "Hide QR Code" : "View QR Code"}
-                </button>
-                <span className="ml-2 text-[11px] text-[#5c463b]">
-                  Optional — click to view &amp; scan with any UPI app
-                </span>
-
-                {showQr && (
-                  <div className="mt-3 flex flex-col items-center rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-3.5">
-                    <img
-                      src={QR_IMAGE_PATH}
-                      alt="ICICI Bank UPI QR Code — Shri Sharda Saree"
-                      className="h-52 w-52 rounded-sm object-contain"
-                    />
-                    <p className="mt-2 text-center text-[11px] font-semibold text-[#2b1d16]">
-                      SHRI SHARDA SAREE • Pay ₹{activeOrderSaree.price}
-                    </p>
-                    <p className="mt-0.5 text-center text-[10px] text-[#5c463b]">
-                      Scan using GPay, PhonePe, Paytm, or BHIM
-                    </p>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="mt-3 rounded-sm border border-[#e5dfd3] bg-white p-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <p className="text-xs font-bold text-[#2b1d16]">
-                    Reselling the order?
-                  </p>
-                  <p className="text-[11px] text-[#5c463b]">
-                    Click Yes to add Final Price for your customer
-                  </p>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOrderForm({
-                        ...orderForm,
-                        isReselling: false,
-                        resellFinalPrice: "",
-                      })
-                    }
-                    className={
-                      !orderForm.isReselling
-                        ? "rounded-sm bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
-                        : "rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
-                    }
-                  >
-                    No
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOrderForm({ ...orderForm, isReselling: true })
-                    }
-                    className={
-                      orderForm.isReselling
-                        ? "rounded-sm bg-[#2b1d16] px-3.5 py-1 text-xs font-semibold text-[#f5e6d3]"
-                        : "rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3.5 py-1 text-xs font-semibold text-[#4a3429]"
-                    }
-                  >
-                    Yes
-                  </button>
-                </div>
-              </div>
-              {orderForm.isReselling && (
+            <form onSubmit={handleRetailSubmit} className="mt-4 space-y-3 text-xs">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <input
-                  type="text"
-                  value={orderForm.resellFinalPrice}
+                  required
+                  placeholder="Full Name"
+                  value={orderForm.fullName}
+                  onChange={(e) => setOrderForm({ ...orderForm, fullName: e.target.value })}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2"
+                />
+                <input
+                  required
+                  placeholder="Calling No. (10 digits)"
+                  value={orderForm.callingNo}
                   onChange={(e) =>
                     setOrderForm({
                       ...orderForm,
-                      resellFinalPrice: e.target.value,
+                      callingNo: e.target.value.replace(/\D/g, "").slice(0, 10),
                     })
                   }
-                  placeholder="Enter Final Price to show on bill (e.g. 999)"
-                  className="mt-2.5 w-full rounded-sm border border-[#cbb8a6] bg-[#f7f5f0] px-3 py-2 text-xs text-[#2b1d16]"
-                />
-              )}
-            </div>
-
-            <form onSubmit={handleRetailSubmit} className="mt-4 space-y-3">
-              <input
-                type="text"
-                required
-                value={orderForm.fullName}
-                onChange={(e) =>
-                  setOrderForm({ ...orderForm, fullName: e.target.value })
-                }
-                placeholder="Full Name *"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
-              />
-              <textarea
-                rows={2}
-                required
-                value={orderForm.fullAddress}
-                onChange={(e) =>
-                  setOrderForm({ ...orderForm, fullAddress: e.target.value })
-                }
-                placeholder="Full Address (House, street, city, state) *"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
-              />
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  value={orderForm.landmark}
-                  onChange={(e) =>
-                    setOrderForm({ ...orderForm, landmark: e.target.value })
-                  }
-                  placeholder="Landmark"
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
-                />
-                <input
-                  type="text"
-                  required
-                  value={orderForm.areaPincode}
-                  onChange={(e) =>
-                    setOrderForm({ ...orderForm, areaPincode: e.target.value })
-                  }
-                  placeholder="6-digit Pincode *"
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2"
                 />
               </div>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+
+              <textarea
+                required
+                rows={2}
+                placeholder="Full Address"
+                value={orderForm.fullAddress}
+                onChange={(e) => setOrderForm({ ...orderForm, fullAddress: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+
+              <div className="grid gap-3 sm:grid-cols-3">
                 <input
-                  type="tel"
-                  required
-                  value={orderForm.callingNo}
-                  onChange={(e) =>
-                    setOrderForm({ ...orderForm, callingNo: e.target.value })
-                  }
-                  placeholder="Calling No. *"
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  placeholder="Landmark"
+                  value={orderForm.landmark}
+                  onChange={(e) => setOrderForm({ ...orderForm, landmark: e.target.value })}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2"
                 />
+                <div className="flex gap-1.5">
+                  <input
+                    required
+                    placeholder="Pincode"
+                    value={orderForm.areaPincode}
+                    onChange={(e) =>
+                      setOrderForm({
+                        ...orderForm,
+                        areaPincode: e.target.value.replace(/\D/g, "").slice(0, 6),
+                      })
+                    }
+                    className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+                  />
+                  <button
+                    type="button"
+                    onClick={checkShiprocketServiceability}
+                    disabled={checkingShipping}
+                    className="rounded-sm border border-[#2b1d16] px-2.5 font-semibold"
+                  >
+                    {checkingShipping ? "..." : "Check"}
+                  </button>
+                </div>
                 <input
-                  type="tel"
+                  placeholder="Alt Mobile"
                   value={orderForm.alternativeNo}
                   onChange={(e) =>
                     setOrderForm({
                       ...orderForm,
-                      alternativeNo: e.target.value,
+                      alternativeNo: e.target.value.replace(/\D/g, "").slice(0, 10),
                     })
                   }
-                  placeholder="Alternative Mo. No."
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2"
                 />
               </div>
+
+              {shippingQuote && (
+                <p className="rounded-sm bg-[#f7f5f0] px-3 py-2 text-[11px] font-medium text-[#2b1d16]">
+                  {shippingQuote}
+                </p>
+              )}
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleRazorpayPayment(activeOrderSaree)}
+                  disabled={razorpayLoading}
+                  className="rounded-sm bg-[#2b1d16] px-4 py-2.5 font-semibold text-[#f5e6d3]"
+                >
+                  {razorpayLoading ? "Opening..." : `Pay ₹${activeOrderSaree.price} (Razorpay)`}
+                </button>
+                <a
+                  href={buildUpiIntentUrl(activeOrderSaree.price, activeOrderSaree.code)}
+                  className="rounded-sm border border-[#2b1d16] px-4 py-2.5 font-semibold"
+                >
+                  Pay via UPI App
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
+                >
+                  {copiedUpi ? "UPI Copied" : "Copy UPI ID"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowQr((s) => !s)}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
+                >
+                  {showQr ? "Hide QR" : "Show QR"}
+                </button>
+              </div>
+
+              {showQr && (
+                <img
+                  src={QR_IMAGE_PATH}
+                  alt="UPI QR"
+                  className="h-40 w-40 rounded-sm border object-contain"
+                />
+              )}
+
               <input
-                type="text"
+                placeholder="UTR / Payment Reference (optional)"
                 value={orderForm.utrNumber}
-                onChange={(e) =>
-                  setOrderForm({ ...orderForm, utrNumber: e.target.value })
-                }
-                placeholder="UPI UTR / Razorpay Payment ID (Optional)"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                onChange={(e) => setOrderForm({ ...orderForm, utrNumber: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
               />
-              <button
-                type="submit"
-                className="w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] hover:bg-[#3d291f]"
-              >
-                Place Order on WhatsApp • ₹{activeOrderSaree.price}
-              </button>
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                <button
+                  type="submit"
+                  className="flex-1 rounded-sm bg-[#1f4d36] py-2.5 font-semibold text-white"
+                >
+                  Confirm on WhatsApp
+                </button>
+                <button
+                  type="button"
+                  disabled={bookingOrder}
+                  onClick={() => bookShiprocketOrder(activeOrderSaree)}
+                  className="rounded-sm border border-[#2b1d16] px-4 py-2.5 font-semibold"
+                >
+                  {bookingOrder ? "Booking..." : "Book Shiprocket"}
+                </button>
+              </div>
             </form>
           </div>
         </div>
       )}
 
       {wholesaleItem && (
-        <div
-          className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="w-full max-w-lg rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] p-6 shadow-2xl">
-            <div className="flex items-start justify-between border-b border-[#e5dfd3] pb-3">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#7c5c4b]">
-                  B2B / Bulk Inquiry
-                </p>
-                <h4 className="mt-0.5 font-[family-name:var(--font-playfair)] text-xl font-bold text-[#2b1d16]">
-                  {wholesaleItem === "ALL"
-                    ? "All Loom Categories — Wholesale"
-                    : `${wholesaleItem.title} (${wholesaleItem.code})`}
-                </h4>
-              </div>
-              <button
-                type="button"
-                onClick={() => setWholesaleItem(null)}
-                className="rounded-sm border border-[#cbb8a6] bg-white px-2.5 py-1 text-xs text-[#2b1d16]"
-              >
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="w-full max-w-md rounded-sm bg-white p-6">
+            <div className="flex items-start justify-between">
+              <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                Wholesale / B2B Quote
+              </h3>
+              <button type="button" onClick={() => setWholesaleItem(null)}>
                 ✕
               </button>
             </div>
-
-            <form onSubmit={handleWholesaleSubmit} className="mt-4 space-y-3">
+            <form onSubmit={handleWholesaleSubmit} className="mt-4 space-y-3 text-xs">
               <input
-                type="text"
                 required
+                placeholder="Buyer Name"
                 value={wholesaleForm.buyerName}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    buyerName: e.target.value,
-                  })
-                }
-                placeholder="Your Name *"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, buyerName: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
               />
               <input
-                type="text"
-                required
+                placeholder="Shop / Firm Name"
                 value={wholesaleForm.businessName}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    businessName: e.target.value,
-                  })
-                }
-                placeholder="Shop / Boutique / Firm Name *"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, businessName: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
               />
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                <input
-                  type="text"
-                  required
-                  value={wholesaleForm.cityPincode}
-                  onChange={(e) =>
-                    setWholesaleForm({
-                      ...wholesaleForm,
-                      cityPincode: e.target.value,
-                    })
-                  }
-                  placeholder="City & Pincode *"
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
-                />
-                <input
-                  type="tel"
-                  required
-                  value={wholesaleForm.phone}
-                  onChange={(e) =>
-                    setWholesaleForm({ ...wholesaleForm, phone: e.target.value })
-                  }
-                  placeholder="WhatsApp / Calling No. *"
-                  className="rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
-                />
-              </div>
               <input
-                type="text"
                 required
+                placeholder="City & Pincode"
+                value={wholesaleForm.cityPincode}
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, cityPincode: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                required
+                placeholder="Phone Number"
+                value={wholesaleForm.phone}
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, phone: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                placeholder="Quantity / Sets"
                 value={wholesaleForm.quantitySets}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    quantitySets: e.target.value,
-                  })
-                }
-                placeholder="Quantity / Sets (e.g. 25 sarees)"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, quantitySets: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
               />
               <textarea
                 rows={2}
+                placeholder="Notes / Shades"
                 value={wholesaleForm.notes}
-                onChange={(e) =>
-                  setWholesaleForm({ ...wholesaleForm, notes: e.target.value })
-                }
-                placeholder="Preferred shades, custom border/pallu, or transport note"
-                className="w-full rounded-sm border border-[#cbb8a6] bg-white px-3 py-2 text-sm text-[#2b1d16]"
+                onChange={(e) => setWholesaleForm({ ...wholesaleForm, notes: e.target.value })}
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
               />
               <button
                 type="submit"
-                className="w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] hover:bg-[#3d291f]"
+                className="w-full rounded-sm bg-[#2b1d16] py-2.5 font-semibold text-[#f5e6d3]"
               >
-                Send Wholesale Inquiry on WhatsApp
+                Send B2B Inquiry on WhatsApp
               </button>
             </form>
           </div>
@@ -1592,38 +1516,26 @@ export default function HomePage() {
       )}
 
       {openPolicy && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1d16]/75 p-4 backdrop-blur-[2px]"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="max-h-[85vh] w-full max-w-xl overflow-y-auto rounded-sm border border-[#4a3429] bg-[#2b1d16] p-6 text-[#ede3d8] shadow-2xl">
-            <div className="flex items-start justify-between border-b border-[#4a3429] pb-3">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="w-full max-w-lg rounded-sm bg-white p-6 text-xs">
+            <div className="flex items-start justify-between">
               <div>
-                <h4 className="font-[family-name:var(--font-playfair)] text-xl font-bold text-[#f5e6d3]">
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
                   {policyContent[openPolicy].title}
-                </h4>
-                <p className="text-[11px] text-[#cbb8a6]">
-                  {policyContent[openPolicy].updated}
-                </p>
+                </h3>
+                <p className="text-[#7c5c4b]">{policyContent[openPolicy].updated}</p>
               </div>
-              <button
-                type="button"
-                onClick={() => setOpenPolicy(null)}
-                className="rounded-sm border border-[#5a3f32] px-2.5 py-1 text-xs text-[#f5e6d3]"
-              >
+              <button type="button" onClick={() => setOpenPolicy(null)}>
                 ✕
               </button>
             </div>
-            <div className="mt-4 space-y-4">
+            <div className="mt-4 space-y-3">
               {policyContent[openPolicy].sections.map((sec) => (
                 <div key={sec.heading}>
-                  <p className="text-xs font-bold uppercase tracking-wider text-[#f5e6d3]">
-                    {sec.heading}
-                  </p>
-                  <ul className="mt-1.5 space-y-1.5 text-xs leading-relaxed text-[#cbb8a6]">
-                    {sec.points.map((pt, i) => (
-                      <li key={i}>• {pt}</li>
+                  <p className="font-semibold text-[#2b1d16]">{sec.heading}</p>
+                  <ul className="mt-1 list-disc pl-5 text-[#5c463b]">
+                    {sec.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
                     ))}
                   </ul>
                 </div>
