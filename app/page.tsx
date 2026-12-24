@@ -587,7 +587,7 @@ export default function HomePage() {
           name: orderForm.fullName,
           contact: orderForm.callingNo,
         },
-        theme: { color: "#2b1d16" },
+        theme: { color: "#12100f" },
         handler: (response: { razorpay_payment_id?: string }) => {
           const updatedForm = {
             ...orderForm,
@@ -628,13 +628,11 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
-      {/* Announcement Bar */}
       <div className="bg-[#2b1d16] px-4 py-2 text-center text-[11px] font-medium tracking-[0.2em] text-[#f5e6d3]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
         WHOLESALE &amp; B2B DISPATCH &nbsp;•&nbsp; MAU, UP
       </div>
 
-      {/* Centered Boutique Header */}
       <header className="sticky top-0 z-20 border-b border-[#e5dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-4 sm:px-8">
           <nav className="hidden items-center gap-6 text-[13px] font-medium tracking-wide text-[#4a3429] md:flex">
@@ -676,7 +674,6 @@ export default function HomePage() {
         </div>
       </header>
 
-      {/* Full-Width 8-Layer Quiet Luxury Hero Banner */}
       <section className="relative w-full overflow-hidden bg-[#2b1d16]">
         <div
           className="relative w-full"
@@ -730,7 +727,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* 8 Carousel Dots */}
           <div className="absolute right-0 bottom-5 left-0 z-10 flex items-center justify-center gap-2">
             {heroBanners.map((banner, index) => (
               <button
@@ -749,20 +745,9 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Trust Strip — Prepaid Only & Shipping Charges */}
       <section className="border-b border-[#e5dfd3] bg-[#fbf9f5]">
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e5dfd3] sm:grid-cols-4">
           <div className="flex flex-col items-center px-4 py-6 text-center">
-            <svg
-              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-              <path d="m9 12 2 2 4-4" />
-            </svg>
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Prepaid only
             </p>
@@ -770,20 +755,7 @@ export default function HomePage() {
               Razorpay, UPI &amp; QR checkout
             </p>
           </div>
-
           <div className="flex flex-col items-center px-4 py-6 text-center">
-            <svg
-              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="M3 7h13v10H3z" />
-              <path d="M16 10h3l2 3v4h-5z" />
-              <circle cx="7.5" cy="17.5" r="1.5" />
-              <circle cx="18.5" cy="17.5" r="1.5" />
-            </svg>
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Shipping charges apply
             </p>
@@ -791,18 +763,7 @@ export default function HomePage() {
               Courier / parcel extra by location
             </p>
           </div>
-
           <div className="flex flex-col items-center px-4 py-6 text-center">
-            <svg
-              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <path d="M21 3v6h-6" />
-            </svg>
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Loom QC verified
             </p>
@@ -810,17 +771,7 @@ export default function HomePage() {
               Border, pallu &amp; shade checked
             </p>
           </div>
-
           <div className="flex flex-col items-center px-4 py-6 text-center">
-            <svg
-              className="mb-2.5 h-6 w-6 text-[#2b1d16]"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.6"
-            >
-              <path d="M12 3l7 4v5c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V7l7-4z" />
-            </svg>
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               100% Authentic loom
             </p>
@@ -831,7 +782,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Editorial Intro — "The Edit" */}
       <section className="mx-auto max-w-4xl px-6 pt-14 pb-6 text-center">
         <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#7c5c4b]">
           — The Edit —
@@ -845,7 +795,6 @@ export default function HomePage() {
         </p>
       </section>
 
-      {/* 3-Card Lookbook Strip */}
       <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-8">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
@@ -872,7 +821,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Curated Collections Section */}
       <section
         id="collections"
         className="mx-auto max-w-7xl px-4 py-12 sm:px-8"
@@ -1009,7 +957,6 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Brand Story / Direct From Loom */}
       <section
         id="our-craft"
         className="border-y border-[#e5dfd3] bg-[#2b1d16] text-[#ede3d8]"
@@ -1070,7 +1017,137 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Quick View Modal */}
+      {/* Footer — Deep Black to contrast with #2b1d16 Heritage section */}
+      <footer className="border-t border-[#2a2523] bg-[#12100f] text-[#ede3d8]">
+        <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
+          <div className="flex flex-col justify-between gap-4 border-b border-[#2a2523] pb-6 sm:flex-row sm:items-center">
+            <div>
+              <p className="text-sm font-semibold text-white">
+                Need help choosing a saree or wholesale lot?
+              </p>
+              <p className="mt-1 text-xs text-[#b8a99a]">
+                Message us on WhatsApp or pay directly via Razorpay for instant
+                dispatch.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-3">
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noreferrer"
+                className="rounded-sm bg-[#16a34a] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#15803d]"
+              >
+                Chat on WhatsApp
+              </a>
+              <a
+                href="#collections"
+                className="rounded-sm bg-[#f7f5f0] px-4 py-2 text-xs font-semibold text-[#12100f] transition hover:bg-[#e8e2d7]"
+              >
+                Razorpay
+              </a>
+            </div>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 text-xs sm:grid-cols-4">
+            <div>
+              <p className="font-semibold uppercase tracking-wider text-white">
+                SHRI SHARDA SAREE
+              </p>
+              <p className="mt-2 leading-relaxed text-[#b8a99a]">
+                Powerloom sarees, retail ₹{PRICE_PER_SAREE}, and B2B wholesale
+                dispatch from Khairabad Bazar, Mau, UP.
+              </p>
+            </div>
+            <div>
+              <p className="font-semibold uppercase tracking-wider text-white">
+                Shop
+              </p>
+              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
+                <li>
+                  <a href="#collections" className="hover:text-white">
+                    Retail ₹{PRICE_PER_SAREE}
+                  </a>
+                </li>
+                <li>
+                  <a href="#wholesale-b2b" className="hover:text-white">
+                    Wholesale / B2B
+                  </a>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => openWholesaleModal("ALL")}
+                    className="hover:text-white"
+                  >
+                    Bulk Rate Card
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-semibold uppercase tracking-wider text-white">
+                Help
+              </p>
+              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("shipping")}
+                    className="hover:text-white"
+                  >
+                    Shipping Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("privacy")}
+                    className="hover:text-white"
+                  >
+                    Privacy Policy
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => setOpenPolicy("terms")}
+                    className="hover:text-white"
+                  >
+                    Terms &amp; Conditions
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <div>
+              <p className="font-semibold uppercase tracking-wider text-white">
+                Contact
+              </p>
+              <ul className="mt-2 space-y-1.5 text-[#b8a99a]">
+                <li>Khairabad Bazar, Mau, UP</li>
+                <li>WhatsApp: +91 92367 60668</li>
+                <li>{SUPPORT_EMAIL}</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-[#2a2523] pt-6 text-[11px] text-[#9c8d7f] sm:flex-row">
+            <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
+            <div className="flex items-center gap-2">
+              <span className="uppercase tracking-wider">Secure Checkout</span>
+              <span className="rounded-sm bg-white px-2 py-0.5 font-semibold text-[#12100f]">
+                Razorpay
+              </span>
+              <span className="rounded-sm border border-[#3a3431] px-2 py-0.5 text-[#ede3d8]">
+                UPI
+              </span>
+              <span className="rounded-sm border border-[#3a3431] px-2 py-0.5 text-[#ede3d8]">
+                VISA
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
+
       {quickViewSaree && (
         <div
           className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/75 p-4 backdrop-blur-[2px]"
@@ -1151,7 +1228,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Retail Order + Razorpay + Optional QR + Reselling Checkout Modal */}
       {activeOrderSaree && (
         <div
           id="checkout"
@@ -1188,7 +1264,6 @@ export default function HomePage() {
               </button>
             </div>
 
-            {/* Pay Online / Razorpay + UPI + Optional QR Box */}
             <div className="mt-4 rounded-sm border border-[#dfd5c5] bg-white p-4 text-xs text-[#2b1d16]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1260,7 +1335,6 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* Reselling Option */}
             <div className="mt-3 rounded-sm border border-[#e5dfd3] bg-white p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -1406,7 +1480,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Wholesale / B2B Modal */}
       {wholesaleItem && (
         <div
           className="fixed inset-0 z-40 flex items-center justify-center bg-[#2b1d16]/70 p-4 backdrop-blur-[2px]"
@@ -1519,7 +1592,6 @@ export default function HomePage() {
         </div>
       )}
 
-      {/* Policy Modal */}
       {openPolicy && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-[#2b1d16]/75 p-4 backdrop-blur-[2px]"
