@@ -1079,7 +1079,10 @@ export default function HomePage() {
           <div className="space-y-3">
             <div className="inline-block bg-[#1b2232] px-4 py-2.5 text-[#f5f7fa]">
               <p className="font-[family-name:var(--font-playfair)] text-lg font-semibold tracking-[0.12em]">
-                Sharda
+                Shri Sharda
+              </p>
+              <p className="text-[9px] uppercase tracking-[0.28em] text-[#cbd5e1]">
+                SAREE • MAU
               </p>
             </div>
             <p className="leading-relaxed text-[#3f4652]">
