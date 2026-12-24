@@ -140,6 +140,44 @@ const emptyWholesaleForm: WholesaleForm = {
   notes: "",
 };
 
+const cardAccent: Record<string, { badge: string; button: string }> = {
+  "1133-E": {
+    badge: "bg-[#4f6346] text-[#f7f5f0]",
+    button: "bg-[#4f6346] hover:bg-[#3d4d36] text-[#f7f5f0]",
+  },
+  "1133-F": {
+    badge: "bg-[#7a3b4e] text-[#f7f5f0]",
+    button: "bg-[#7a3b4e] hover:bg-[#612d3d] text-[#f7f5f0]",
+  },
+};
+
+const b2bFeatureCards = [
+  {
+    title: "MOQ & Set Options",
+    desc: "Assorted color sets and volume slabs quoted on WhatsApp based on quantity.",
+    boxClass: "border-[#6e4f3a] bg-[#3d291f]",
+    titleClass: "text-[#f5e6d3]",
+  },
+  {
+    title: "Custom Shade Weaving",
+    desc: "Border, pallu, and shade coordination for boutiques and repeat B2B buyers.",
+    boxClass: "border-[#8c6244] bg-[#5c3b24]",
+    titleClass: "text-[#fcead6]",
+  },
+  {
+    title: "Transport & Courier",
+    desc: "Single-piece courier for retail; transport/parcel dispatch for bulk orders (shipping charges apply).",
+    boxClass: "border-[#7a4b5a] bg-[#4a2835]",
+    titleClass: "text-[#f9e2ea]",
+  },
+  {
+    title: "Prepaid UPI & Razorpay",
+    desc: "Direct UPI checkout, Razorpay popup, optional QR code, and reseller billing.",
+    boxClass: "border-[#5d7355] bg-[#31422c]",
+    titleClass: "text-[#e5f0e0]",
+  },
+];
+
 const collections: SareeItem[] = [
   {
     id: "powerloom-saree",
@@ -897,67 +935,76 @@ export default function HomePage() {
           </div>
         ) : (
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
-            {visibleItems.map((item) => (
-              <article
-                key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e5dfd3] bg-white transition duration-300 hover:border-[#7c5c4b] hover:shadow-lg"
-              >
-                <div>
-                  <button
-                    type="button"
-                    onClick={() => setQuickViewSaree(item)}
-                    className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea] text-left"
-                    aria-label={`Quick view ${item.title}`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                    />
-                    <span className="absolute top-3 left-3 rounded-sm bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#2b1d16]">
-                      {item.badge}
-                    </span>
-                    <span className="absolute right-3 bottom-3 rounded-sm bg-[#2b1d16]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
-                      Quick View
-                    </span>
-                  </button>
+            {visibleItems.map((item) => {
+              const accent = cardAccent[item.code] ?? {
+                badge: "bg-[#f7f5f0]/95 text-[#2b1d16]",
+                button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
+              };
 
-                  <div className="p-5">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
-                        {item.title}
-                      </h3>
-                      <span className="shrink-0 text-sm font-semibold text-[#2b1d16]">
-                        ₹{item.price}
+              return (
+                <article
+                  key={item.id}
+                  className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e5dfd3] bg-white transition duration-300 hover:border-[#7c5c4b] hover:shadow-lg"
+                >
+                  <div>
+                    <button
+                      type="button"
+                      onClick={() => setQuickViewSaree(item)}
+                      className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea] text-left"
+                      aria-label={`Quick view ${item.title}`}
+                    >
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                      <span
+                        className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${accent.badge}`}
+                      >
+                        {item.badge}
                       </span>
-                    </div>
-                    <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#7c5c4b]">
-                      {item.code} • {item.lengthInfo}
-                    </p>
-                    <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
-                      {item.fabric}. {item.borderInfo}.
-                    </p>
-                  </div>
-                </div>
+                      <span className="absolute right-3 bottom-3 rounded-sm bg-[#2b1d16]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
+                        Quick View
+                      </span>
+                    </button>
 
-                <div className="space-y-2 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
-                  <button
-                    type="button"
-                    onClick={() => openOrderModal(item)}
-                    className="block w-full rounded-sm bg-[#2b1d16] px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider text-[#f5e6d3] transition hover:bg-[#3d291f]"
-                  >
-                    Order on WhatsApp • ₹{item.price}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => openWholesaleModal(item)}
-                    className="block w-full rounded-sm border border-[#4a3429] bg-transparent px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-wider text-[#2b1d16] transition hover:bg-[#f4f1ea]"
-                  >
-                    Ask Wholesale Rate (B2B)
-                  </button>
-                </div>
-              </article>
-            ))}
+                    <div className="p-5">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <h3 className="font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
+                          {item.title}
+                        </h3>
+                        <span className="shrink-0 text-sm font-semibold text-[#2b1d16]">
+                          ₹{item.price}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#7c5c4b]">
+                        {item.code} • {item.lengthInfo}
+                      </p>
+                      <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
+                        {item.fabric}. {item.borderInfo}.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
+                    <button
+                      type="button"
+                      onClick={() => openOrderModal(item)}
+                      className={`block w-full rounded-sm px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider transition ${accent.button}`}
+                    >
+                      Order on WhatsApp • ₹{item.price}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openWholesaleModal(item)}
+                      className="block w-full rounded-sm border border-[#4a3429] bg-transparent px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-wider text-[#2b1d16] transition hover:bg-[#f4f1ea]"
+                    >
+                      Ask Wholesale Rate (B2B)
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
       </section>
@@ -1004,42 +1051,21 @@ export default function HomePage() {
             id="wholesale-b2b"
             className="grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
-            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                MOQ &amp; Set Options
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
-                Assorted color sets and volume slabs quoted on WhatsApp based on
-                quantity.
-              </p>
-            </div>
-            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                Custom Shade Weaving
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
-                Border, pallu, and shade coordination for boutiques and repeat
-                B2B buyers.
-              </p>
-            </div>
-            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                Transport &amp; Courier
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
-                Single-piece courier for retail; transport/parcel dispatch for
-                bulk orders (shipping charges apply).
-              </p>
-            </div>
-            <div className="rounded-sm border border-[#4a3429] bg-[#3d291f] p-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#f5e6d3]">
-                Prepaid UPI &amp; Razorpay
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[#cbb8a6]">
-                Direct UPI checkout, Razorpay popup, optional QR code, and
-                reseller billing.
-              </p>
-            </div>
+            {b2bFeatureCards.map((card) => (
+              <div
+                key={card.title}
+                className={`rounded-sm border p-5 ${card.boxClass}`}
+              >
+                <p
+                  className={`text-xs font-semibold uppercase tracking-wider ${card.titleClass}`}
+                >
+                  {card.title}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-[#e6d7c6]">
+                  {card.desc}
+                </p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
