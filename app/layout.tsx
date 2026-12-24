@@ -126,7 +126,6 @@ export default function RootLayout({
               </div>
             </div>
           </div>
-        </footer>
       </body>
     </html>
   );
