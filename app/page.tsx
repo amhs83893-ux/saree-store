@@ -1073,28 +1073,70 @@ export default function HomePage() {
 
       <footer
         id="our-craft"
-        className="border-t border-[#e6dfd3] bg-[#fbf9f5] px-4 py-12 text-xs text-[#5c463b] sm:px-8"
+        className="border-t border-[#e6dfd3] bg-[#fbf9f5] px-4 py-14 text-xs text-[#5c463b] sm:px-8"
       >
-        <div className="mx-auto flex max-w-7xl flex-col justify-between gap-6 sm:flex-row sm:items-center">
-          <div>
-            <p className="font-[family-name:var(--font-playfair)] text-lg font-bold text-[#2b1d16]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="space-y-2">
+            <p className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.12em] text-[#2b1d16]">
               SHRI SHARDA SAREE
             </p>
-            <p className="mt-1">
-              Khairabad Bazar, Mau, UP • {SUPPORT_EMAIL} • +91 92367 60668
+            <p className="leading-relaxed">
+              Direct powerloom saree manufacturer &amp; boutique supplier from
+              Khairabad Bazar, Mau, Uttar Pradesh ({PICKUP_PINCODE}).
+            </p>
+            <p className="text-[11px] text-[#7c5c4b]">
+              GST 5% Slab • HSN 5407 • Prepaid Only
             </p>
           </div>
-          <div className="flex gap-5">
-            <button type="button" onClick={() => setOpenPolicy("privacy")} className="underline">
-              Privacy
-            </button>
-            <button type="button" onClick={() => setOpenPolicy("shipping")} className="underline">
-              Shipping
-            </button>
-            <button type="button" onClick={() => setOpenPolicy("terms")} className="underline">
-              Terms
-            </button>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
+              Collections
+            </p>
+            <ul className="space-y-1.5">
+              <li><a href="#collections" className="hover:text-[#2b1d16]">Powerloom Sarees</a></li>
+              <li><a href="#collections" className="hover:text-[#2b1d16]">Kashmiri Linen</a></li>
+              <li><a href="#collections" className="hover:text-[#2b1d16]">Banarasi Silk</a></li>
+              <li><a href="#collections" className="hover:text-[#2b1d16]">Cotton Silk • 1133 &amp; 1261</a></li>
+            </ul>
           </div>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
+              Dispatch &amp; Payments
+            </p>
+            <ul className="space-y-1.5">
+              <li>Retail Flat ₹{PRICE_PER_SAREE} + Shipping</li>
+              <li>Razorpay, UPI Intent &amp; QR</li>
+              <li>Shiprocket Courier Serviceability</li>
+              <li>Cash On Delivery Not Available</li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
+              Contact &amp; Policies
+            </p>
+            <p>WhatsApp: +91 92367 60668</p>
+            <p>Email: {SUPPORT_EMAIL}</p>
+            <p>UPI: {UPI_ID}</p>
+            <div className="flex flex-wrap gap-4 pt-2">
+              <button type="button" onClick={() => setOpenPolicy("privacy")} className="underline hover:text-[#2b1d16]">
+                Privacy Policy
+              </button>
+              <button type="button" onClick={() => setOpenPolicy("shipping")} className="underline hover:text-[#2b1d16]">
+                Shipping Policy
+              </button>
+              <button type="button" onClick={() => setOpenPolicy("terms")} className="underline hover:text-[#2b1d16]">
+                Terms of Service
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-10 flex max-w-7xl flex-col justify-between gap-3 border-t border-[#e6dfd3] pt-6 text-[11px] text-[#7c5c4b] sm:flex-row">
+          <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
+          <p>{SITE_URL}</p>
         </div>
       </footer>
 
