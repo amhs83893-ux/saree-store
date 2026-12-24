@@ -61,7 +61,7 @@ const heroBanners = [
   {
     src: "/saree/Silk-saree.jpeg",
     alt: "Layer 6 — Cotton Silk Saree",
-    kicker: "COTTON SILK",
+    kicker: "COTTON SILK • SKU 1133",
     title: "Subtle Sheen, Easy Drape",
     subtitle: "Blended weave that holds pleats neatly from morning to evening.",
   },
@@ -193,6 +193,84 @@ const collections: SareeItem[] = [
     note: "Easy drape with subtle sheen for everyday elegance",
     image: "/saree/Silk-saree.jpeg",
   },
+  {
+    id: "cs-1133-rose-peach",
+    code: "1133-A",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Rose & Peach",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with peach pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-rose-peach.jpg",
+  },
+  {
+    id: "cs-1133-sky-rust",
+    code: "1133-B",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Sky & Rust",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with rust pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-sky-rust.jpg",
+  },
+  {
+    id: "cs-1133-mustard-rose",
+    code: "1133-C",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Mustard & Rose",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with rose pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-mustard-rose.jpg",
+  },
+  {
+    id: "cs-1133-rust-sky",
+    code: "1133-D",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Rust & Sky",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with sky pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-rust-sky.jpg",
+  },
+  {
+    id: "cs-1133-pista-rose",
+    code: "1133-E",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Pista & Rose",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with rose pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-pista-rose.jpg",
+  },
+  {
+    id: "cs-1133-berry-pista",
+    code: "1133-F",
+    category: "Cotton Silk",
+    badge: "SKU 1133",
+    title: "Cotton Silk — Berry & Pista",
+    price: PRICE_PER_SAREE,
+    lengthInfo: "5.5m + Blouse Piece",
+    fabric: "Soft cotton-silk weave with subtle motifs",
+    borderInfo: "Zari border with pista pallu & tassels",
+    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
+    image: "/saree/cs-1133-berry-pista.jpg",
+  },
 ];
 
 const filterOptions: Array<"All" | SareeItem["category"]> = [
@@ -221,7 +299,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 22, 2026",
+    updated: "Last updated: December 24, 2026",
     sections: [
       {
         heading: "Overview",
@@ -238,7 +316,7 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 22, 2026",
+    updated: "Last updated: December 24, 2026",
     sections: [
       {
         heading: "Prepaid Dispatch & Shipping Charges",
@@ -252,7 +330,7 @@ const policyContent: Record<
   },
   terms: {
     title: "Terms of Service",
-    updated: "Last updated: December 22, 2026",
+    updated: "Last updated: December 24, 2026",
     sections: [
       {
         heading: "Pricing & Shades",
@@ -734,7 +812,7 @@ export default function HomePage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           {[
             { label: "Powerloom Daily", src: "/saree/power-loom-1.jpeg" },
-            { label: "Banarasi Silk Edit", src: "/saree/Maroon_Silk_Saree.jpg" },
+            { label: "Cotton Silk 1133", src: "/saree/cs-1133-rose-peach.jpg" },
             { label: "Kashmiri Linen", src: "/saree/kashmiri-linen.jpeg" },
           ].map((card) => (
             <a
@@ -776,7 +854,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code..."
+              placeholder="Search saree or code (e.g. 1133)..."
               className="rounded-sm border border-[#d6c9b8] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
