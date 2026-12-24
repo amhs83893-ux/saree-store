@@ -82,6 +82,12 @@ const heroBanners = [
   },
 ];
 
+type SareeVariant = {
+  code: string;
+  label: string;
+  image: string;
+};
+
 type SareeItem = {
   id: string;
   code: string;
@@ -94,6 +100,7 @@ type SareeItem = {
   borderInfo: string;
   note: string;
   image: string;
+  variants?: SareeVariant[];
 };
 
 type CustomerOrderForm = {
@@ -142,11 +149,11 @@ const emptyWholesaleForm: WholesaleForm = {
 
 const cardAccent: Record<string, { badge: string; button: string }> = {
   "1133-E": {
-    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#3b4d34]",
+    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
     button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
   "1133-F": {
-    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#663142]",
+    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
     button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
 };
@@ -155,26 +162,59 @@ const b2bFeatureCards = [
   {
     title: "MOQ & Set Options",
     desc: "Assorted color sets and volume slabs quoted on WhatsApp based on quantity.",
-    boxClass: "border-[#5d4738] bg-[#36251c]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Custom Shade Weaving",
     desc: "Border, pallu, and shade coordination for boutiques and repeat B2B buyers.",
-    boxClass: "border-[#735943] bg-[#463022]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Transport & Courier",
     desc: "Single-piece courier for retail; transport/parcel dispatch for bulk orders (shipping charges apply).",
-    boxClass: "border-[#694a53] bg-[#3f2930]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Prepaid UPI & Razorpay",
     desc: "Direct UPI checkout, Razorpay popup, optional QR code, and reseller billing.",
-    boxClass: "border-[#4e5f49] bg-[#2c3829]",
+    boxClass: "border-[#5a3f32] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
+  },
+];
+
+const sku1133Variants: SareeVariant[] = [
+  {
+    code: "1133-A",
+    label: "Rose & Peach",
+    image: "/saree/cs-1133-rose-peach.jpg",
+  },
+  {
+    code: "1133-B",
+    label: "Sky & Rust",
+    image: "/saree/cs-1133-sky-rust.jpg",
+  },
+  {
+    code: "1133-C",
+    label: "Mustard & Rose",
+    image: "/saree/cs-1133-mustard-rose.jpg",
+  },
+  {
+    code: "1133-D",
+    label: "Rust & Sky",
+    image: "/saree/cs-1133-rust-sky.jpg",
+  },
+  {
+    code: "1133-E",
+    label: "Pista & Rose",
+    image: "/saree/cs-1133-pista-rose.jpg",
+  },
+  {
+    code: "1133-F",
+    label: "Berry & Pista",
+    image: "/saree/cs-1133-berry-pista.jpg",
   },
 ];
 
@@ -232,82 +272,18 @@ const collections: SareeItem[] = [
     image: "/saree/Silk-saree.jpeg",
   },
   {
-    id: "cs-1133-rose-peach",
+    id: "cs-1133-set",
     code: "1133-A",
     category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Rose & Peach",
+    badge: "SKU 1133 • 6 Shades",
+    title: "Cotton Silk — SKU 1133",
     price: PRICE_PER_SAREE,
     lengthInfo: "5.5m + Blouse Piece",
     fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with peach pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-rose-peach.jpg",
-  },
-  {
-    id: "cs-1133-sky-rust",
-    code: "1133-B",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Sky & Rust",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rust pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-sky-rust.jpg",
-  },
-  {
-    id: "cs-1133-mustard-rose",
-    code: "1133-C",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Mustard & Rose",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rose pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-mustard-rose.jpg",
-  },
-  {
-    id: "cs-1133-rust-sky",
-    code: "1133-D",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Rust & Sky",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with sky pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-rust-sky.jpg",
-  },
-  {
-    id: "cs-1133-pista-rose",
-    code: "1133-E",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Pista & Rose",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with rose pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-pista-rose.jpg",
-  },
-  {
-    id: "cs-1133-berry-pista",
-    code: "1133-F",
-    category: "Cotton Silk",
-    badge: "SKU 1133",
-    title: "Cotton Silk — Berry & Pista",
-    price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with pista pallu & tassels",
-    note: "SKU 1133 shade set — prepaid retail & B2B dispatch",
-    image: "/saree/cs-1133-berry-pista.jpg",
+    borderInfo: "Zari border with pallu & tassels",
+    note: "6 shades available inside — click to select your color before ordering",
+    image: sku1133Variants[0].image,
+    variants: sku1133Variants,
   },
 ];
 
@@ -477,6 +453,9 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [quickViewSaree, setQuickViewSaree] = useState<SareeItem | null>(null);
+  const [selectedVariantCode, setSelectedVariantCode] = useState<string | null>(
+    null
+  );
 
   const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
     null
@@ -506,18 +485,42 @@ export default function HomePage() {
     const matchesCategory =
       selectedCategory === "All" || item.category === selectedCategory;
     const q = searchQuery.trim().toLowerCase();
+    const matchesVariant = item.variants?.some(
+      (v) =>
+        v.code.toLowerCase().includes(q) || v.label.toLowerCase().includes(q)
+    );
     const matchesSearch =
       !q ||
       item.title.toLowerCase().includes(q) ||
       item.code.toLowerCase().includes(q) ||
       item.fabric.toLowerCase().includes(q) ||
-      item.category.toLowerCase().includes(q);
+      item.category.toLowerCase().includes(q) ||
+      Boolean(matchesVariant);
     return matchesCategory && matchesSearch;
   });
 
+  function openQuickView(item: SareeItem) {
+    setQuickViewSaree(item);
+    setSelectedVariantCode(item.variants?.[0]?.code ?? null);
+  }
+
+  function resolveItemWithVariant(item: SareeItem): SareeItem {
+    if (!item.variants?.length) return item;
+    const chosen =
+      item.variants.find((v) => v.code === selectedVariantCode) ??
+      item.variants[0];
+    return {
+      ...item,
+      code: chosen.code,
+      title: `Cotton Silk — ${chosen.label}`,
+      image: chosen.image,
+    };
+  }
+
   function openOrderModal(item: SareeItem) {
+    const finalItem = resolveItemWithVariant(item);
     setQuickViewSaree(null);
-    setActiveOrderSaree(item);
+    setActiveOrderSaree(finalItem);
     setOrderForm(emptyOrderForm);
     setCopiedUpi(false);
     setShowQr(false);
@@ -525,8 +528,9 @@ export default function HomePage() {
   }
 
   function openWholesaleModal(item: SareeItem | "ALL") {
+    const finalItem = item === "ALL" ? "ALL" : resolveItemWithVariant(item);
     setQuickViewSaree(null);
-    setWholesaleItem(item);
+    setWholesaleItem(finalItem);
     setWholesaleForm(emptyWholesaleForm);
   }
 
@@ -625,6 +629,10 @@ export default function HomePage() {
   }
 
   const currentBanner = heroBanners[activeBanner];
+  const activeQuickVariant =
+    quickViewSaree?.variants?.find((v) => v.code === selectedVariantCode) ??
+    quickViewSaree?.variants?.[0] ??
+    null;
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
@@ -897,7 +905,7 @@ export default function HomePage() {
                   <div>
                     <button
                       type="button"
-                      onClick={() => setQuickViewSaree(item)}
+                      onClick={() => openQuickView(item)}
                       className="relative block aspect-[3/4] w-full overflow-hidden bg-[#f4f1ea] text-left"
                       aria-label={`Quick view ${item.title}`}
                     >
@@ -912,7 +920,7 @@ export default function HomePage() {
                         {item.badge}
                       </span>
                       <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
-                        Quick View
+                        {item.variants?.length ? "6 Shades" : "Quick View"}
                       </span>
                     </button>
 
@@ -926,7 +934,9 @@ export default function HomePage() {
                         </span>
                       </div>
                       <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#8c7362]">
-                        {item.code} • {item.lengthInfo}
+                        {item.variants?.length
+                          ? `${item.variants.length} Colors • ${item.lengthInfo}`
+                          : `${item.code} • ${item.lengthInfo}`}
                       </p>
                       <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
                         {item.fabric}. {item.borderInfo}.
@@ -937,10 +947,16 @@ export default function HomePage() {
                   <div className="space-y-1.5 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
                     <button
                       type="button"
-                      onClick={() => openOrderModal(item)}
+                      onClick={() =>
+                        item.variants?.length
+                          ? openQuickView(item)
+                          : openOrderModal(item)
+                      }
                       className={`block w-full rounded-sm px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] transition ${accent.button}`}
                     >
-                      Order on WhatsApp • ₹{item.price}
+                      {item.variants?.length
+                        ? `Select Color (6) • ₹${item.price}`
+                        : `Order on WhatsApp • ₹${item.price}`}
                     </button>
                     <button
                       type="button"
@@ -1156,8 +1172,12 @@ export default function HomePage() {
           <div className="grid max-h-[90vh] w-full max-w-3xl grid-cols-1 overflow-y-auto rounded-sm border border-[#dfd5c5] bg-[#f7f5f0] shadow-2xl sm:grid-cols-2">
             <div className="bg-[#f4f1ea]">
               <img
-                src={quickViewSaree.image}
-                alt={quickViewSaree.title}
+                src={activeQuickVariant?.image ?? quickViewSaree.image}
+                alt={
+                  activeQuickVariant
+                    ? `${quickViewSaree.title} — ${activeQuickVariant.label}`
+                    : quickViewSaree.title
+                }
                 className="h-full max-h-[480px] w-full object-cover object-top"
               />
             </div>
@@ -1165,7 +1185,9 @@ export default function HomePage() {
               <div>
                 <div className="flex items-start justify-between gap-2">
                   <span className="rounded-sm border border-[#b89f82] bg-[#f7f5f0] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
-                    {quickViewSaree.badge}
+                    {activeQuickVariant
+                      ? `${activeQuickVariant.code} • ${activeQuickVariant.label}`
+                      : quickViewSaree.badge}
                   </span>
                   <button
                     type="button"
@@ -1177,10 +1199,13 @@ export default function HomePage() {
                 </div>
 
                 <h3 className="mt-3 font-[family-name:var(--font-playfair)] text-2xl font-bold text-[#2b1d16]">
-                  {quickViewSaree.title}
+                  {activeQuickVariant
+                    ? `Cotton Silk — ${activeQuickVariant.label}`
+                    : quickViewSaree.title}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-[#7c5c4b]">
-                  {quickViewSaree.code} • {quickViewSaree.lengthInfo}
+                  {activeQuickVariant?.code ?? quickViewSaree.code} •{" "}
+                  {quickViewSaree.lengthInfo}
                 </p>
                 <p className="mt-3 text-xl font-bold text-[#2b1d16]">
                   ₹{quickViewSaree.price}{" "}
@@ -1188,6 +1213,46 @@ export default function HomePage() {
                     (Prepaid • Shipping Extra)
                   </span>
                 </p>
+
+                {quickViewSaree.variants?.length ? (
+                  <div className="mt-4">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#5c463b]">
+                      Select Color ({quickViewSaree.variants.length} Shades)
+                    </p>
+                    <div className="mt-2 grid grid-cols-3 gap-2">
+                      {quickViewSaree.variants.map((variant) => {
+                        const isSelected =
+                          variant.code === activeQuickVariant?.code;
+                        return (
+                          <button
+                            key={variant.code}
+                            type="button"
+                            onClick={() => setSelectedVariantCode(variant.code)}
+                            className={
+                              isSelected
+                                ? "flex items-center gap-2 rounded-sm border-2 border-[#2b1d16] bg-white p-1.5 text-left text-[10px] font-semibold text-[#2b1d16]"
+                                : "flex items-center gap-2 rounded-sm border border-[#dfd5c5] bg-white p-1.5 text-left text-[10px] text-[#5c463b] hover:border-[#2b1d16]"
+                            }
+                          >
+                            <img
+                              src={variant.image}
+                              alt={variant.label}
+                              className="h-9 w-8 shrink-0 rounded-xs object-cover object-top"
+                            />
+                            <span className="leading-tight">
+                              <span className="block font-mono font-bold">
+                                {variant.code}
+                              </span>
+                              <span className="line-clamp-1">
+                                {variant.label}
+                              </span>
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
 
                 <div className="mt-4 space-y-2 border-t border-[#e5dfd3] pt-4 text-xs leading-relaxed text-[#4a3429]">
                   <p>
