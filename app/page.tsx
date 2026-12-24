@@ -1073,70 +1073,143 @@ export default function HomePage() {
 
       <footer
         id="our-craft"
-        className="border-t border-[#e6dfd3] bg-[#fbf9f5] px-4 py-14 text-xs text-[#5c463b] sm:px-8"
+        className="border-t border-[#d8dde4] bg-[#cfd5de] text-[#23262d]"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="space-y-2">
-            <p className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.12em] text-[#2b1d16]">
-              SHRI SHARDA SAREE
-            </p>
-            <p className="leading-relaxed">
-              Direct powerloom saree manufacturer &amp; boutique supplier from
-              Khairabad Bazar, Mau, Uttar Pradesh ({PICKUP_PINCODE}).
-            </p>
-            <p className="text-[11px] text-[#7c5c4b]">
-              GST 5% Slab • HSN 5407 • Prepaid Only
-            </p>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
-              Collections
-            </p>
-            <ul className="space-y-1.5">
-              <li><a href="#collections" className="hover:text-[#2b1d16]">Powerloom Sarees</a></li>
-              <li><a href="#collections" className="hover:text-[#2b1d16]">Kashmiri Linen</a></li>
-              <li><a href="#collections" className="hover:text-[#2b1d16]">Banarasi Silk</a></li>
-              <li><a href="#collections" className="hover:text-[#2b1d16]">Cotton Silk • 1133 &amp; 1261</a></li>
-            </ul>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
-              Dispatch &amp; Payments
-            </p>
-            <ul className="space-y-1.5">
-              <li>Retail Flat ₹{PRICE_PER_SAREE} + Shipping</li>
-              <li>Razorpay, UPI Intent &amp; QR</li>
-              <li>Shiprocket Courier Serviceability</li>
-              <li>Cash On Delivery Not Available</li>
-            </ul>
-          </div>
-
-          <div className="space-y-2">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16]">
-              Contact &amp; Policies
-            </p>
-            <p>WhatsApp: +91 92367 60668</p>
-            <p>Email: {SUPPORT_EMAIL}</p>
-            <p>UPI: {UPI_ID}</p>
-            <div className="flex flex-wrap gap-4 pt-2">
-              <button type="button" onClick={() => setOpenPolicy("privacy")} className="underline hover:text-[#2b1d16]">
-                Privacy Policy
-              </button>
-              <button type="button" onClick={() => setOpenPolicy("shipping")} className="underline hover:text-[#2b1d16]">
-                Shipping Policy
-              </button>
-              <button type="button" onClick={() => setOpenPolicy("terms")} className="underline hover:text-[#2b1d16]">
-                Terms of Service
-              </button>
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 py-14 text-xs sm:grid-cols-2 lg:grid-cols-5">
+          <div className="space-y-3">
+            <div className="inline-block bg-[#1b2232] px-4 py-2.5 text-[#f5f7fa]">
+              <p className="font-[family-name:var(--font-playfair)] text-lg font-semibold tracking-[0.12em]">
+                Sharda
+              </p>
             </div>
+            <p className="leading-relaxed text-[#3f4652]">
+              Direct powerloom saree unit from Khairabad Bazar, Mau (276403). 5%
+              GST (HSN 5407), prepaid retail &amp; B2B sets.
+            </p>
+            <div className="pt-1">
+              <p className="font-semibold text-[#1b2232]">Stay Connected</p>
+              <div className="mt-2 flex items-center gap-3 text-[11px] font-medium">
+                <a
+                  href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  WhatsApp
+                </a>
+                <span>•</span>
+                <a href={`mailto:${SUPPORT_EMAIL}`} className="hover:underline">
+                  Email
+                </a>
+                <span>•</span>
+                <a href="#collections" className="hover:underline">
+                  Catalog
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-sm font-semibold text-[#1b2232]">Information</p>
+            <ul className="space-y-2 text-[#3f4652]">
+              <li><a href="#" className="hover:text-[#1b2232]">Home</a></li>
+              <li><a href="#collections" className="hover:text-[#1b2232]">Shop</a></li>
+              <li><a href="#wholesale-b2b" className="hover:text-[#1b2232]">Wholesale</a></li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => openWholesaleModal("ALL")}
+                  className="hover:text-[#1b2232]"
+                >
+                  B2B Quote
+                </button>
+              </li>
+              <li><a href="#our-craft" className="hover:text-[#1b2232]">Contact</a></li>
+            </ul>
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-sm font-semibold text-[#1b2232]">Customer Service</p>
+            <ul className="space-y-2 text-[#3f4652]">
+              <li>
+                <button type="button" onClick={() => setOpenPolicy("privacy")} className="hover:text-[#1b2232]">
+                  Privacy Policy
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => setOpenPolicy("shipping")} className="hover:text-[#1b2232]">
+                  Shipping Policy
+                </button>
+              </li>
+              <li>
+                <button type="button" onClick={() => setOpenPolicy("terms")} className="hover:text-[#1b2232]">
+                  Terms of Service
+                </button>
+              </li>
+              <li><a href="#collections" className="hover:text-[#1b2232]">Search SKU</a></li>
+            </ul>
+          </div>
+
+          <div className="space-y-2.5">
+            <p className="text-sm font-semibold text-[#1b2232]">Contact Us</p>
+            <p className="leading-relaxed text-[#3f4652]">
+              Khairabad Bazar, Mohamdabad Gohna, Mau, UP — {PICKUP_PINCODE}
+            </p>
+            <p className="text-[#3f4652]">Phone: +91 92367 60668</p>
+            <p className="break-all text-[#3f4652]">Email: {SUPPORT_EMAIL}</p>
+            <p className="break-all text-[#3f4652]">UPI: {UPI_ID}</p>
+          </div>
+
+          <div className="space-y-3">
+            <p className="text-sm font-semibold text-[#1b2232]">Newsletter</p>
+            <p className="leading-relaxed text-[#3f4652]">
+              Get new powerloom catalog alerts, shade drops, and wholesale offers.
+            </p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                const input = e.currentTarget.elements.namedItem("newsletterEmail") as HTMLInputElement | null;
+                const email = input?.value?.trim() || "";
+                const text = `New Catalog Alert Request: ${email || "WhatsApp Subscriber"}`;
+                window.open(
+                  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
+                  "_blank",
+                  "noopener,noreferrer"
+                );
+                if (input) input.value = "";
+              }}
+              className="flex overflow-hidden rounded-sm border border-[#9aa3b0] bg-white"
+            >
+              <input
+                type="email"
+                name="newsletterEmail"
+                required
+                placeholder="E-Mail Address"
+                className="w-full bg-white px-3 py-2 text-xs text-[#1b2232] focus:outline-none"
+              />
+              <button
+                type="submit"
+                className="bg-[#23262d] px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-white hover:bg-[#111318]"
+              >
+                Submit
+              </button>
+            </form>
+            <p className="text-[11px] text-[#4b5362]">
+              Prepaid only • Razorpay, UPI &amp; Shiprocket
+            </p>
           </div>
         </div>
 
-        <div className="mx-auto mt-10 flex max-w-7xl flex-col justify-between gap-3 border-t border-[#e6dfd3] pt-6 text-[11px] text-[#7c5c4b] sm:flex-row">
-          <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
-          <p>{SITE_URL}</p>
+        <div className="border-t border-[#bcc3ce] bg-[#c5ccd6]">
+          <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 py-4 text-xs text-[#2b303a] sm:flex-row">
+            <p>All Rights Reserved © 2026 Shri Sharda Saree</p>
+            <div className="flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase">
+              <span className="rounded-sm bg-[#1a4fa0] px-2 py-1 text-white">UPI</span>
+              <span className="rounded-sm bg-[#0f2b5b] px-2 py-1 text-white">Razorpay</span>
+              <span className="rounded-sm bg-[#23262d] px-2 py-1 text-white">Shiprocket</span>
+              <span className="rounded-sm bg-[#3b4252] px-2 py-1 text-white">GST 5%</span>
+            </div>
+          </div>
         </div>
       </footer>
 
