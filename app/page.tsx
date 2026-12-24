@@ -1,9 +1,26 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { INITIAL_SAREES, SareeParent, SareeVariant } from "@/lib/sarees";
 
 const WHATSAPP_NUMBER = "919236760668";
+
+interface SareeVariant {
+  sku: string;
+  color: string;
+  swatchHex: string;
+  price: number;
+  weightKg: number;
+  imageUrl: string;
+  stock: number;
+}
+
+interface SareeParent {
+  parentId: string;
+  title: string;
+  fabric: string;
+  hsn: string;
+  variants: SareeVariant[];
+}
 
 interface ServiceabilityState {
   checked: boolean;
@@ -13,6 +30,71 @@ interface ServiceabilityState {
   etd?: string;
   error?: string;
 }
+
+const INITIAL_SAREES: SareeParent[] = [
+  {
+    parentId: "SSS-1261",
+    title: "Khairabad Powerloom Zari Border Saree",
+    fabric: "Cotton Blend Powerloom",
+    hsn: "5407",
+    variants: [
+      {
+        sku: "SSS-1261-LAV",
+        color: "Lavender & Teal",
+        swatchHex: "#9b8bc4",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-lavender-teal.jpg",
+        stock: 25,
+      },
+      {
+        sku: "SSS-1261-ROS",
+        color: "Rose Pink & Teal",
+        swatchHex: "#c98ca7",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-rose-teal.jpg",
+        stock: 18,
+      },
+      {
+        sku: "SSS-1261-DRP",
+        color: "Dusty Rose & Purple",
+        swatchHex: "#b87a8d",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-dusty-rose-purple.jpg",
+        stock: 14,
+      },
+      {
+        sku: "SSS-1261-PIS",
+        color: "Pistachio Green & Purple",
+        swatchHex: "#8fb86e",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-pista-purple.jpg",
+        stock: 22,
+      },
+      {
+        sku: "SSS-1261-BLU",
+        color: "Royal Blue & Purple",
+        swatchHex: "#1d6ec2",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-royal-blue-purple.jpg",
+        stock: 16,
+      },
+      {
+        sku: "SSS-1261-MUS",
+        color: "Mustard & Purple",
+        swatchHex: "#cf8d3a",
+        price: 1299,
+        weightKg: 0.72,
+        imageUrl: "/images/sarees/saree-mustard-purple.jpg",
+        stock: 20,
+      },
+    ],
+  },
+];
 
 export default function SareeStorePage() {
   const [catalog] = useState<SareeParent[]>(INITIAL_SAREES);
@@ -130,7 +212,7 @@ export default function SareeStorePage() {
       const payload = {
         order_id: orderId,
         order_date: new Date().toISOString().slice(0, 16).replace("T", " "),
-        pickup_location: "work", // Shiprocket Pick Up Address nickname
+        pickup_location: "work",
         billing_customer_name: customer.name,
         billing_last_name: "",
         billing_address: customer.address,
