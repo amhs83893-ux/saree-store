@@ -142,12 +142,12 @@ const emptyWholesaleForm: WholesaleForm = {
 
 const cardAccent: Record<string, { badge: string; button: string }> = {
   "1133-E": {
-    badge: "bg-[#4f6346] text-[#f7f5f0]",
-    button: "bg-[#4f6346] hover:bg-[#3d4d36] text-[#f7f5f0]",
+    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#3b4d34]",
+    button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
   "1133-F": {
-    badge: "bg-[#7a3b4e] text-[#f7f5f0]",
-    button: "bg-[#7a3b4e] hover:bg-[#612d3d] text-[#f7f5f0]",
+    badge: "border border-[#b89f82] bg-[#f7f5f0]/95 text-[#663142]",
+    button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
   },
 };
 
@@ -155,26 +155,26 @@ const b2bFeatureCards = [
   {
     title: "MOQ & Set Options",
     desc: "Assorted color sets and volume slabs quoted on WhatsApp based on quantity.",
-    boxClass: "border-[#6e4f3a] bg-[#3d291f]",
+    boxClass: "border-[#5d4738] bg-[#36251c]",
     titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Custom Shade Weaving",
     desc: "Border, pallu, and shade coordination for boutiques and repeat B2B buyers.",
-    boxClass: "border-[#8c6244] bg-[#5c3b24]",
-    titleClass: "text-[#fcead6]",
+    boxClass: "border-[#735943] bg-[#463022]",
+    titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Transport & Courier",
     desc: "Single-piece courier for retail; transport/parcel dispatch for bulk orders (shipping charges apply).",
-    boxClass: "border-[#7a4b5a] bg-[#4a2835]",
-    titleClass: "text-[#f9e2ea]",
+    boxClass: "border-[#694a53] bg-[#3f2930]",
+    titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Prepaid UPI & Razorpay",
     desc: "Direct UPI checkout, Razorpay popup, optional QR code, and reseller billing.",
-    boxClass: "border-[#5d7355] bg-[#31422c]",
-    titleClass: "text-[#e5f0e0]",
+    boxClass: "border-[#4e5f49] bg-[#2c3829]",
+    titleClass: "text-[#f5e6d3]",
   },
 ];
 
@@ -628,14 +628,14 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
-      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[11px] font-medium tracking-[0.2em] text-[#f5e6d3]">
+      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#ede3d8]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
-        WHOLESALE &amp; B2B DISPATCH &nbsp;•&nbsp; MAU, UP
+        PREPAID ONLY &nbsp;•&nbsp; MAU, UP
       </div>
 
-      <header className="sticky top-0 z-20 border-b border-[#e5dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[#e6dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-4 sm:px-8">
-          <nav className="hidden items-center gap-6 text-[13px] font-medium tracking-wide text-[#4a3429] md:flex">
+          <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[#5c463b] md:flex">
             <a href="#collections" className="transition hover:text-[#2b1d16]">
               Collections
             </a>
@@ -653,11 +653,11 @@ export default function HomePage() {
           <div className="col-span-2 md:col-span-1 md:text-center">
             <a
               href="#"
-              className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.12em] text-[#2b1d16] sm:text-2xl"
+              className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.14em] text-[#2b1d16] sm:text-2xl"
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="text-[9px] font-medium uppercase tracking-[0.3em] text-[#7c5c4b]">
+            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#7c5c4b]">
               SAREE ATELIER • MAU
             </p>
           </div>
@@ -666,7 +666,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => openWholesaleModal("ALL")}
-              className="rounded-sm bg-[#2b1d16] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#f5e6d3] transition hover:bg-[#3d291f]"
+              className="rounded-sm border border-[#2b1d16]/30 bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:border-[#2b1d16] hover:bg-[#2b1d16] hover:text-[#f5e6d3]"
             >
               B2B Quote
             </button>
@@ -692,15 +692,15 @@ export default function HomePage() {
                 <img
                   src={banner.src}
                   alt={banner.alt}
-                  className="h-full w-full object-cover object-center"
+                  className="h-full w-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#2b1d16]/85 via-[#2b1d16]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#1f140f]/85 via-[#2b1d16]/45 to-transparent" />
               </div>
             ))}
           </div>
 
           <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-12 sm:pb-0">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#f5e6d3]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e8d3b9]">
               {currentBanner.kicker}
             </p>
             <h1 className="mt-3 max-w-xl font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] text-white sm:text-6xl">
@@ -713,14 +713,14 @@ export default function HomePage() {
             <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
               <a
                 href="#collections"
-                className="rounded-sm bg-[#f5e6d3] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#2b1d16] transition hover:bg-[#e8d3b9]"
+                className="rounded-sm bg-[#f7f5f0] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
               >
                 Shop Retail • ₹{PRICE_PER_SAREE}
               </a>
               <button
                 type="button"
                 onClick={() => openWholesaleModal("ALL")}
-                className="rounded-sm border border-[#f5e6d3]/80 bg-[#2b1d16]/50 px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] backdrop-blur-xs transition hover:bg-[#3d291f]"
+                className="rounded-sm border border-[#f5e6d3]/65 bg-transparent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#2b1d16]/40"
               >
                 Wholesale / B2B
               </button>
@@ -745,8 +745,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-[#e5dfd3] bg-[#fbf9f5]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e5dfd3] sm:grid-cols-4">
+      <section className="border-b border-[#e6dfd3] bg-[#fbf9f5]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e6dfd3] sm:grid-cols-4">
           <div className="flex flex-col items-center px-4 py-6 text-center">
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Prepaid only
@@ -782,8 +782,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 pt-14 pb-6 text-center">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-[#7c5c4b]">
+      <section className="mx-auto max-w-4xl px-6 pt-16 pb-6 text-center">
+        <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-[#8c7362]">
           — The Edit —
         </p>
         <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-5xl">
@@ -795,8 +795,8 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="mx-auto max-w-7xl px-4 pb-6 sm:px-8">
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <section className="mx-auto max-w-7xl px-4 pb-8 sm:px-8">
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
           {[
             { label: "Powerloom Daily", src: "/saree/power-loom-1.jpeg" },
             { label: "Cotton Silk 1133", src: "/saree/cs-1133-rose-peach.jpg" },
@@ -805,14 +805,14 @@ export default function HomePage() {
             <a
               key={card.label}
               href="#collections"
-              className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#e5dfd3] bg-white"
+              className="group relative aspect-[4/3] overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition hover:border-[#b89f82]"
             >
               <img
                 src={card.src}
                 alt={card.label}
-                className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2b1d16]/75 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1f140f]/75 via-transparent to-transparent" />
               <span className="absolute bottom-3 left-4 font-[family-name:var(--font-playfair)] text-base font-medium text-[#f5e6d3]">
                 {card.label}
               </span>
@@ -825,9 +825,9 @@ export default function HomePage() {
         id="collections"
         className="mx-auto max-w-7xl px-4 py-12 sm:px-8"
       >
-        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e5dfd3] pb-6 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e6dfd3] pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#7c5c4b]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8c7362]">
               Curated Selection
             </p>
             <h2 className="mt-1 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-4xl">
@@ -841,7 +841,7 @@ export default function HomePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search saree or code (e.g. 1133)..."
-              className="rounded-sm border border-[#d6c9b8] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
+              className="rounded-sm border border-[#dfd5c5] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
               {filterOptions.map((option) => {
@@ -854,7 +854,7 @@ export default function HomePage() {
                     className={
                       active
                         ? "rounded-sm bg-[#2b1d16] px-4 py-2 text-xs font-medium tracking-wide text-[#f5e6d3] transition"
-                        : "rounded-sm border border-[#d6c9b8] bg-transparent px-4 py-2 text-xs font-medium tracking-wide text-[#4a3429] transition hover:border-[#2b1d16]"
+                        : "rounded-sm border border-[#dfd5c5] bg-transparent px-4 py-2 text-xs font-medium tracking-wide text-[#5c463b] transition hover:border-[#2b1d16]"
                     }
                   >
                     {filterLabels[option]}
@@ -866,7 +866,7 @@ export default function HomePage() {
         </div>
 
         {visibleItems.length === 0 ? (
-          <div className="rounded-sm border border-[#e5dfd3] bg-white p-10 text-center text-sm text-[#5c463b]">
+          <div className="rounded-sm border border-[#e6dfd3] bg-white p-10 text-center text-sm text-[#5c463b]">
             No sarees matched &ldquo;{searchQuery}&rdquo;. Try another keyword
             or click{" "}
             <button
@@ -885,14 +885,14 @@ export default function HomePage() {
           <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
             {visibleItems.map((item) => {
               const accent = cardAccent[item.code] ?? {
-                badge: "bg-[#f7f5f0]/95 text-[#2b1d16]",
+                badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
                 button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
               };
 
               return (
                 <article
                   key={item.id}
-                  className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e5dfd3] bg-white transition duration-300 hover:border-[#7c5c4b] hover:shadow-lg"
+                  className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition duration-300 hover:border-[#b89f82]"
                 >
                   <div>
                     <button
@@ -904,14 +904,14 @@ export default function HomePage() {
                       <img
                         src={item.image}
                         alt={item.title}
-                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                        className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                       />
                       <span
-                        className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider ${accent.badge}`}
+                        className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] ${accent.badge}`}
                       >
                         {item.badge}
                       </span>
-                      <span className="absolute right-3 bottom-3 rounded-sm bg-[#2b1d16]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-wider text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
+                      <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
                         Quick View
                       </span>
                     </button>
@@ -925,7 +925,7 @@ export default function HomePage() {
                           ₹{item.price}
                         </span>
                       </div>
-                      <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#7c5c4b]">
+                      <p className="mt-0.5 font-mono text-[10px] tracking-wider text-[#8c7362]">
                         {item.code} • {item.lengthInfo}
                       </p>
                       <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
@@ -934,18 +934,18 @@ export default function HomePage() {
                     </div>
                   </div>
 
-                  <div className="space-y-2 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
+                  <div className="space-y-1.5 border-t border-[#ece6da] bg-[#fbf9f5] p-4">
                     <button
                       type="button"
                       onClick={() => openOrderModal(item)}
-                      className={`block w-full rounded-sm px-4 py-2.5 text-center text-xs font-semibold uppercase tracking-wider transition ${accent.button}`}
+                      className={`block w-full rounded-sm px-4 py-2.5 text-center text-[11px] font-semibold uppercase tracking-[0.16em] transition ${accent.button}`}
                     >
                       Order on WhatsApp • ₹{item.price}
                     </button>
                     <button
                       type="button"
                       onClick={() => openWholesaleModal(item)}
-                      className="block w-full rounded-sm border border-[#4a3429] bg-transparent px-4 py-2 text-center text-[11px] font-semibold uppercase tracking-wider text-[#2b1d16] transition hover:bg-[#f4f1ea]"
+                      className="block w-full px-2 py-1.5 text-center text-[11px] font-medium uppercase tracking-[0.16em] text-[#6d5344] underline-offset-4 transition hover:text-[#2b1d16] hover:underline"
                     >
                       Ask Wholesale Rate (B2B)
                     </button>
@@ -959,11 +959,11 @@ export default function HomePage() {
 
       <section
         id="our-craft"
-        className="border-y border-[#e5dfd3] bg-[#2b1d16] text-[#ede3d8]"
+        className="border-y border-[#e6dfd3] bg-[#2b1d16] text-[#ede3d8]"
       >
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-6 py-16 lg:grid-cols-2 lg:px-8">
           <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#cbb8a6]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#cbb8a6]">
               Heritage &amp; Loom
             </p>
             <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold leading-tight text-white sm:text-4xl">
@@ -979,7 +979,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => openWholesaleModal("ALL")}
-                className="rounded-sm bg-[#f5e6d3] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#2b1d16] transition hover:bg-[#e8d3b9]"
+                className="rounded-sm bg-[#f7f5f0] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
               >
                 Request Bulk Rate Card
               </button>
@@ -987,7 +987,7 @@ export default function HomePage() {
                 href={`https://wa.me/${WHATSAPP_NUMBER}`}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-sm border border-[#5a3f32] px-6 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] transition hover:bg-[#3d291f]"
+                className="rounded-sm border border-[#cbb8a6]/50 px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#3d291f]"
               >
                 WhatsApp Loom Desk
               </a>
@@ -1004,7 +1004,7 @@ export default function HomePage() {
                 className={`rounded-sm border p-5 ${card.boxClass}`}
               >
                 <p
-                  className={`text-xs font-semibold uppercase tracking-wider ${card.titleClass}`}
+                  className={`text-xs font-semibold uppercase tracking-[0.14em] ${card.titleClass}`}
                 >
                   {card.title}
                 </p>
@@ -1017,7 +1017,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Footer — Deep Black to contrast with #2b1d16 Heritage section */}
       <footer className="border-t border-[#2a2523] bg-[#12100f] text-[#ede3d8]">
         <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8">
           <div className="flex flex-col justify-between gap-4 border-b border-[#2a2523] pb-6 sm:flex-row sm:items-center">
@@ -1159,13 +1158,13 @@ export default function HomePage() {
               <img
                 src={quickViewSaree.image}
                 alt={quickViewSaree.title}
-                className="h-full max-h-[480px] w-full object-cover"
+                className="h-full max-h-[480px] w-full object-cover object-top"
               />
             </div>
             <div className="flex flex-col justify-between p-6">
               <div>
                 <div className="flex items-start justify-between gap-2">
-                  <span className="rounded-sm bg-[#2b1d16] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#f5e6d3]">
+                  <span className="rounded-sm border border-[#b89f82] bg-[#f7f5f0] px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
                     {quickViewSaree.badge}
                   </span>
                   <button
@@ -1211,14 +1210,14 @@ export default function HomePage() {
                 <button
                   type="button"
                   onClick={() => openOrderModal(quickViewSaree)}
-                  className="block w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-xs font-semibold uppercase tracking-widest text-[#f5e6d3] hover:bg-[#3d291f]"
+                  className="block w-full rounded-sm bg-[#2b1d16] px-4 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#f5e6d3] hover:bg-[#3d291f]"
                 >
                   Buy Now / Razorpay • ₹{quickViewSaree.price}
                 </button>
                 <button
                   type="button"
                   onClick={() => openWholesaleModal(quickViewSaree)}
-                  className="block w-full rounded-sm border border-[#4a3429] px-4 py-2.5 text-xs font-semibold uppercase tracking-widest text-[#2b1d16] hover:bg-[#f4f1ea]"
+                  className="block w-full rounded-sm border border-[#4a3429] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] hover:bg-[#f4f1ea]"
                 >
                   Ask Wholesale Rate (B2B)
                 </button>
@@ -1241,7 +1240,7 @@ export default function HomePage() {
                 <img
                   src={activeOrderSaree.image}
                   alt={activeOrderSaree.title}
-                  className="h-16 w-14 shrink-0 rounded-sm border border-[#dfd5c5] bg-white object-cover"
+                  className="h-16 w-14 shrink-0 rounded-sm border border-[#dfd5c5] bg-white object-cover object-top"
                 />
                 <div>
                   <span className="inline-block rounded-sm bg-[#2b1d16] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#f5e6d3]">
