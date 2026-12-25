@@ -104,6 +104,12 @@ type SareeItem = {
   variants?: SareeVariant[];
 };
 
+type BagEntry = {
+  key: string;
+  item: SareeItem;
+  qty: number;
+};
+
 type CustomerOrderForm = {
   fullName: string;
   fullAddress: string;
@@ -313,7 +319,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 24, 2026",
+    updated: "Last updated: December 25, 2026",
     sections: [
       {
         heading: "Overview",
@@ -330,7 +336,7 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 24, 2026",
+    updated: "Last updated: December 25, 2026",
     sections: [
       {
         heading: "Prepaid Dispatch & Shipping Charges",
@@ -344,7 +350,7 @@ const policyContent: Record<
   },
   terms: {
     title: "Terms & Conditions",
-    updated: "Last updated: December 24, 2026",
+    updated: "Last updated: December 25, 2026",
     sections: [
       {
         heading: "Pricing & Shades",
@@ -370,52 +376,72 @@ function buildUpiIntentUrl(amount: number, noteText: string) {
   );
 }
 
+function buildBagWhatsAppUrl(
+  entries: BagEntry[],
+  form: CustomerOrderForm,
+  shippingInfo: string
+) {
+  const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
+  const subtotal = entries.reduce((sum, e) => sum + e.item.price * e.qty, 0);
+  const itemLines = entries.flatMap((e) => [
+    `- ${e.item.title} (${e.item.code}) x ${e.qty} = ₹${e.item.price * e.qty}`,
+    `  Photo: ${SITE_URL}${e.item.image}`,
+  ]);
+
+  const lines = [
+    "*Shri Sharda Saree — Multi-Piece Order*",
+    ...itemLines,
+    `Total Sarees: ${totalQty}`,
+    `Subtotal: ₹${subtotal} (Shipping Charges Extra)`,
+    ...(shippingInfo ? [`Courier Quote: ${shippingInfo}`] : []),
+    `GST: 5% (HSN 5407)`,
+    `UPI ID: ${UPI_ID}`,
+    `UTR / Payment Ref : ${form.utrNumber.trim() || "(Will share screenshot)"}`,
+    ...(form.isReselling
+      ? [
+          "Reselling Order: YES",
+          `Final Price to Collect: ₹${form.resellFinalPrice.trim() || subtotal}`,
+        ]
+      : []),
+    "",
+    "• Prepaid Only — Cash On Delivery Not Available ❌",
+    "• Delivery in 3 to 5 days via courier",
+    "",
+    "*Shipping Details:*",
+    `Full Name : ${form.fullName.trim()}`,
+    `Full Address : ${form.fullAddress.trim()}`,
+    `Landmark : ${form.landmark.trim()}`,
+    `Area Pincode : ${form.areaPincode.trim()}`,
+    `Calling No. : ${form.callingNo.trim()}`,
+    `Alternative Mo. No. : ${form.alternativeNo.trim()}`,
+  ];
+
+  return (
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" +
+    encodeURIComponent(lines.join("\n"))
+  );
+}
+
 function buildRetailWhatsAppUrl(
   item?: SareeItem,
   form?: CustomerOrderForm,
   shippingInfo?: string
 ) {
-  const f = form ?? emptyOrderForm;
-  const lines = item
-    ? [
-        "*Shri Sharda Saree — Retail Order*",
-        "Selected Saree: " + item.title + " (" + item.code + ")",
-        "Length: " + item.lengthInfo,
-        "Price: ₹" + item.price + " (Shipping Charges Extra)",
-        ...(shippingInfo ? ["Courier Quote: " + shippingInfo] : []),
-        "Saree Photo: " + SITE_URL + item.image,
-        "UPI ID: " + UPI_ID,
-        "UTR / Payment Ref : " +
-          (f.utrNumber.trim() || "(Will share screenshot)"),
-        ...(f.isReselling
-          ? [
-              "Reselling Order: YES",
-              "Final Price to Collect: ₹" +
-                (f.resellFinalPrice.trim() || String(item.price)),
-            ]
-          : []),
-        "",
-        "• Prepaid Only — Cash On Delivery Not Available ❌",
-        "• Shipping charges apply as per location",
-        "Delivery in 3 to 5 days via courier",
-        "",
-        "*Shipping Details:*",
-        "Full Name : " + f.fullName.trim(),
-        "Full Address : " + f.fullAddress.trim(),
-        "Landmark : " + f.landmark.trim(),
-        "Area Pincode : " + f.areaPincode.trim(),
-        "Calling No. : " + f.callingNo.trim(),
-        "Alternative Mo. No. : " + f.alternativeNo.trim(),
-      ]
-    : [
-        "*Shri Sharda Saree Atelier*",
-        "Inquiry For: Saree Collection (Flat ₹" +
-          PRICE_PER_SAREE +
-          " / Saree, Shipping Extra)",
-        "Email: " + SUPPORT_EMAIL,
-        "UPI ID: " + UPI_ID,
-      ];
-
+  if (item) {
+    return buildBagWhatsAppUrl(
+      [{ key: `${item.id}-${item.code}`, item, qty: 1 }],
+      form ?? emptyOrderForm,
+      shippingInfo ?? ""
+    );
+  }
+  const lines = [
+    "*Shri Sharda Saree Atelier*",
+    `Inquiry For: Saree Collection (Flat ₹${PRICE_PER_SAREE} / Saree, Shipping Extra)`,
+    `Email: ${SUPPORT_EMAIL}`,
+    `UPI ID: ${UPI_ID}`,
+  ];
   return (
     "https://wa.me/" +
     WHATSAPP_NUMBER +
@@ -462,9 +488,14 @@ export default function HomePage() {
     null
   );
 
+  const [bagEntries, setBagEntries] = useState<BagEntry[]>([]);
+  const [bagOpen, setBagOpen] = useState(false);
+  const [bagToast, setBagToast] = useState<string>("");
+
   const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
     null
   );
+  const [isBagCheckout, setIsBagCheckout] = useState(false);
   const [orderForm, setOrderForm] = useState<CustomerOrderForm>(emptyOrderForm);
   const [copiedUpi, setCopiedUpi] = useState(false);
   const [showQr, setShowQr] = useState(false);
@@ -490,6 +521,12 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, [pauseBanner]);
 
+  const bagCount = bagEntries.reduce((sum, e) => sum + e.qty, 0);
+  const bagSubtotal = bagEntries.reduce(
+    (sum, e) => sum + e.item.price * e.qty,
+    0
+  );
+
   const visibleItems = collections.filter((item) => {
     const matchesCategory =
       selectedCategory === "All" || item.category === selectedCategory;
@@ -508,11 +545,6 @@ export default function HomePage() {
     return matchesCategory && matchesSearch;
   });
 
-  function openQuickView(item: SareeItem) {
-    setQuickViewSaree(item);
-    setSelectedVariantCode(item.variants?.[0]?.code ?? null);
-  }
-
   function resolveItemWithVariant(item: SareeItem): SareeItem {
     if (!item.variants?.length) return item;
     const chosen =
@@ -526,10 +558,51 @@ export default function HomePage() {
     };
   }
 
+  function addToBag(item: SareeItem) {
+    const resolved = resolveItemWithVariant(item);
+    const key = `${resolved.id}-${resolved.code}`;
+    setBagEntries((prev) => {
+      const existing = prev.find((e) => e.key === key);
+      if (existing) {
+        return prev.map((e) => (e.key === key ? { ...e, qty: e.qty + 1 } : e));
+      }
+      return [...prev, { key, item: resolved, qty: 1 }];
+    });
+    setBagToast(`Added ${resolved.code} to bag`);
+    window.setTimeout(() => setBagToast(""), 2000);
+  }
+
+  function updateBagQty(key: string, delta: number) {
+    setBagEntries((prev) =>
+      prev
+        .map((e) => (e.key === key ? { ...e, qty: e.qty + delta } : e))
+        .filter((e) => e.qty > 0)
+    );
+  }
+
+  function openQuickView(item: SareeItem) {
+    setQuickViewSaree(item);
+    setSelectedVariantCode(item.variants?.[0]?.code ?? null);
+  }
+
   function openOrderModal(item: SareeItem) {
     const finalItem = resolveItemWithVariant(item);
     setQuickViewSaree(null);
+    setBagOpen(false);
+    setIsBagCheckout(false);
     setActiveOrderSaree(finalItem);
+    setOrderForm(emptyOrderForm);
+    setShippingQuote("");
+    setCopiedUpi(false);
+    setShowQr(false);
+    setRazorpayLoading(false);
+  }
+
+  function openBagCheckoutModal() {
+    if (bagEntries.length === 0) return;
+    setBagOpen(false);
+    setIsBagCheckout(true);
+    setActiveOrderSaree(bagEntries[0].item);
     setOrderForm(emptyOrderForm);
     setShippingQuote("");
     setCopiedUpi(false);
@@ -560,10 +633,13 @@ export default function HomePage() {
       setShippingQuote("Enter valid 6-digit pincode");
       return;
     }
+    const totalWeight = isBagCheckout
+      ? Math.max(0.75, bagCount * 0.75)
+      : 0.75;
     try {
       setCheckingShipping(true);
       const res = await fetch(
-        `/api/shipping?pincode=${encodeURIComponent(pin)}&weight=0.75&cod=0`
+        `/api/shipping?pincode=${encodeURIComponent(pin)}&weight=${totalWeight}&cod=0`
       );
       const data = await res.json();
       const couriers = data?.data?.available_courier_companies || [];
@@ -597,6 +673,28 @@ export default function HomePage() {
       return;
     }
 
+    const itemsToShip = isBagCheckout
+      ? bagEntries.map((e) => ({
+          name: e.item.title,
+          sku: e.item.code,
+          units: e.qty,
+          selling_price: e.item.price,
+        }))
+      : [
+          {
+            name: item.title,
+            sku: item.code,
+            units: 1,
+            selling_price: item.price,
+          },
+        ];
+
+    const subtotal = itemsToShip.reduce(
+      (sum, it) => sum + it.selling_price * it.units,
+      0
+    );
+    const totalUnits = itemsToShip.reduce((sum, it) => sum + it.units, 0);
+
     try {
       setBookingOrder(true);
       const payload = {
@@ -615,20 +713,13 @@ export default function HomePage() {
         billing_email: SUPPORT_EMAIL,
         billing_phone: orderForm.callingNo.trim(),
         shipping_is_billing: true,
-        order_items: [
-          {
-            name: item.title,
-            sku: item.code,
-            units: 1,
-            selling_price: item.price,
-          },
-        ],
+        order_items: itemsToShip,
         payment_method: "Prepaid",
-        sub_total: item.price,
+        sub_total: subtotal,
         length: 35,
         breadth: 28,
-        height: 5,
-        weight: 0.75,
+        height: Math.min(35, Math.max(5, totalUnits * 5)),
+        weight: Math.max(0.75, totalUnits * 0.75),
       };
 
       const res = await fetch("/api/shipping", {
@@ -656,6 +747,11 @@ export default function HomePage() {
       return;
     }
 
+    const payAmount = isBagCheckout ? bagSubtotal : item.price;
+    const desc = isBagCheckout
+      ? `${bagCount} Sarees (${bagEntries.map((e) => e.item.code).join(", ")})`
+      : `${item.title} (${item.code})`;
+
     try {
       setRazorpayLoading(true);
 
@@ -673,8 +769,8 @@ export default function HomePage() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          amount: item.price,
-          sareeTitle: item.title,
+          amount: payAmount,
+          sareeTitle: desc,
           sareeCode: item.code,
         }),
       });
@@ -690,7 +786,7 @@ export default function HomePage() {
         amount: orderData.amount,
         currency: "INR",
         name: PAYEE_NAME,
-        description: `${item.title} (${item.code})`,
+        description: desc,
         order_id: orderData.id,
         prefill: {
           name: orderForm.fullName,
@@ -703,9 +799,13 @@ export default function HomePage() {
             utrNumber: response.razorpay_payment_id || orderForm.utrNumber,
           };
           setOrderForm(updatedForm);
-          const url = buildRetailWhatsAppUrl(item, updatedForm, shippingQuote);
+          const url = isBagCheckout
+            ? buildBagWhatsAppUrl(bagEntries, updatedForm, shippingQuote)
+            : buildRetailWhatsAppUrl(item, updatedForm, shippingQuote);
           window.open(url, "_blank", "noopener,noreferrer");
+          if (isBagCheckout) setBagEntries([]);
           setActiveOrderSaree(null);
+          setIsBagCheckout(false);
         },
       });
 
@@ -720,9 +820,13 @@ export default function HomePage() {
   function handleRetailSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!activeOrderSaree) return;
-    const url = buildRetailWhatsAppUrl(activeOrderSaree, orderForm, shippingQuote);
+    const url = isBagCheckout
+      ? buildBagWhatsAppUrl(bagEntries, orderForm, shippingQuote)
+      : buildRetailWhatsAppUrl(activeOrderSaree, orderForm, shippingQuote);
     window.open(url, "_blank", "noopener,noreferrer");
+    if (isBagCheckout) setBagEntries([]);
     setActiveOrderSaree(null);
+    setIsBagCheckout(false);
   }
 
   function handleWholesaleSubmit(e: React.FormEvent) {
@@ -739,11 +843,16 @@ export default function HomePage() {
     quickViewSaree?.variants?.[0] ??
     null;
 
+  const checkoutAmount = isBagCheckout
+    ? bagSubtotal
+    : activeOrderSaree?.price ?? PRICE_PER_SAREE;
+
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
       <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#ede3d8]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
-        PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD BAZAR, MAU ({PICKUP_PINCODE})
+        GST 5% (HSN 5407) &nbsp;•&nbsp; PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD
+        BAZAR, MAU ({PICKUP_PINCODE})
       </div>
 
       <header className="sticky top-0 z-20 border-b border-[#e6dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
@@ -772,17 +881,30 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-3">
+          <div className="flex items-center justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setBagOpen(true)}
+              className="rounded-sm bg-[#2b1d16] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5e6d3] transition hover:bg-[#3d291f]"
+            >
+              Bag ({bagCount})
+            </button>
             <button
               type="button"
               onClick={() => openWholesaleModal("ALL")}
-              className="rounded-sm border border-[#2b1d16]/30 bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:border-[#2b1d16] hover:bg-[#2b1d16] hover:text-[#f5e6d3]"
+              className="hidden rounded-sm border border-[#2b1d16]/30 bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:border-[#2b1d16] hover:bg-[#2b1d16] hover:text-[#f5e6d3] sm:inline-block"
             >
               B2B Quote
             </button>
           </div>
         </div>
       </header>
+
+      {bagToast && (
+        <div className="fixed top-20 right-5 z-40 rounded-sm bg-[#2b1d16] px-4 py-2.5 text-xs font-medium text-[#f5e6d3] shadow-lg">
+          {bagToast}
+        </div>
+      )}
 
       <section className="relative w-full overflow-hidden bg-[#2b1d16]">
         <div
@@ -1008,20 +1130,27 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-2 border-t border-[#efe9df] p-4">
+                <div className="grid grid-cols-3 gap-1.5 border-t border-[#efe9df] p-3.5">
                   <button
                     type="button"
                     onClick={() => openOrderModal(item)}
-                    className={`rounded-sm px-3 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] transition ${accent.button}`}
+                    className={`rounded-sm px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition ${accent.button}`}
                   >
-                    Order Now
+                    Order
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => addToBag(item)}
+                    className="rounded-sm border border-[#2b1d16]/35 px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f7f5f0]"
+                  >
+                    + Bag
                   </button>
                   <button
                     type="button"
                     onClick={() => openWholesaleModal(item)}
-                    className="rounded-sm border border-[#dfd5c5] px-3 py-2.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[#5c463b] transition hover:border-[#2b1d16] hover:text-[#2b1d16]"
+                    className="rounded-sm border border-[#dfd5c5] px-2 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5c463b] transition hover:border-[#2b1d16] hover:text-[#2b1d16]"
                   >
-                    Wholesale
+                    B2B
                   </button>
                 </div>
               </article>
@@ -1214,6 +1343,93 @@ export default function HomePage() {
         Chat with us
       </a>
 
+      {bagOpen && (
+        <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
+          <div className="flex h-full w-full max-w-md flex-col bg-white p-6">
+            <div className="flex items-center justify-between border-b border-[#efe9df] pb-4">
+              <div>
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                  Order Bag ({bagCount})
+                </h3>
+                <p className="text-xs text-[#7c5c4b]">
+                  Flat ₹{PRICE_PER_SAREE}/saree • Shipping extra
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setBagOpen(false)}
+                className="text-sm font-semibold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mt-4 flex-1 space-y-3 overflow-y-auto">
+              {bagEntries.length === 0 ? (
+                <p className="py-10 text-center text-xs text-[#7c5c4b]">
+                  Bag खाली है। किसी साड़ी पर &ldquo;+ Bag&rdquo; दबाएँ।
+                </p>
+              ) : (
+                bagEntries.map((entry) => (
+                  <div
+                    key={entry.key}
+                    className="flex items-center gap-3 rounded-sm border border-[#efe9df] p-3"
+                  >
+                    <img
+                      src={entry.item.image}
+                      alt={entry.item.title}
+                      className="h-16 w-12 rounded-sm object-cover object-top"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-xs font-semibold">
+                        {entry.item.title}
+                      </p>
+                      <p className="text-[11px] text-[#7c5c4b]">
+                        ₹{entry.item.price * entry.qty}
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => updateBagQty(entry.key, -1)}
+                        className="h-6 w-6 rounded-sm border border-[#dfd5c5] text-xs"
+                      >
+                        -
+                      </button>
+                      <span className="w-5 text-center text-xs font-semibold">
+                        {entry.qty}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => updateBagQty(entry.key, 1)}
+                        className="h-6 w-6 rounded-sm border border-[#dfd5c5] text-xs"
+                      >
+                        +
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
+            </div>
+
+            <div className="border-t border-[#efe9df] pt-4">
+              <div className="flex items-center justify-between text-sm font-semibold">
+                <span>Subtotal</span>
+                <span>₹{bagSubtotal}</span>
+              </div>
+              <button
+                type="button"
+                disabled={bagEntries.length === 0}
+                onClick={openBagCheckoutModal}
+                className="mt-3 w-full rounded-sm bg-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#f5e6d3] disabled:opacity-40"
+              >
+                Checkout Bag (Prepaid)
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {quickViewSaree && (
         <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
           <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm bg-white p-6">
@@ -1271,13 +1487,25 @@ export default function HomePage() {
                   </div>
                 )}
 
-                <button
-                  type="button"
-                  onClick={() => openOrderModal(quickViewSaree)}
-                  className="w-full rounded-sm bg-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#f5e6d3]"
-                >
-                  Proceed to Prepaid Order
-                </button>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToBag(quickViewSaree);
+                      setQuickViewSaree(null);
+                    }}
+                    className="rounded-sm border border-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.14em]"
+                  >
+                    Add to Bag
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openOrderModal(quickViewSaree)}
+                    className="rounded-sm bg-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5e6d3]"
+                  >
+                    Order Now
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -1290,15 +1518,20 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-4 border-b border-[#efe9df] pb-3">
               <div>
                 <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
-                  {activeOrderSaree.title}
+                  {isBagCheckout
+                    ? `Order Bag (${bagCount} Sarees)`
+                    : activeOrderSaree.title}
                 </h3>
                 <p className="text-xs text-[#7c5c4b]">
-                  ₹{activeOrderSaree.price} • Prepaid Only • UPI: {UPI_ID}
+                  ₹{checkoutAmount} • Prepaid Only • UPI: {UPI_ID}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => setActiveOrderSaree(null)}
+                onClick={() => {
+                  setActiveOrderSaree(null);
+                  setIsBagCheckout(false);
+                }}
                 className="text-sm font-semibold"
               >
                 ✕
@@ -1385,6 +1618,29 @@ export default function HomePage() {
                 </p>
               )}
 
+              <div className="flex flex-wrap items-center gap-3 rounded-sm bg-[#f7f5f0] px-3 py-2">
+                <label className="flex items-center gap-2 font-medium">
+                  <input
+                    type="checkbox"
+                    checked={orderForm.isReselling}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, isReselling: e.target.checked })
+                    }
+                  />
+                  Reselling Order
+                </label>
+                {orderForm.isReselling && (
+                  <input
+                    placeholder="Final price to collect (₹)"
+                    value={orderForm.resellFinalPrice}
+                    onChange={(e) =>
+                      setOrderForm({ ...orderForm, resellFinalPrice: e.target.value })
+                    }
+                    className="w-40 rounded-sm border border-[#dfd5c5] bg-white px-2.5 py-1"
+                  />
+                )}
+              </div>
+
               <div className="flex flex-wrap gap-2 pt-1">
                 <button
                   type="button"
@@ -1392,10 +1648,10 @@ export default function HomePage() {
                   disabled={razorpayLoading}
                   className="rounded-sm bg-[#2b1d16] px-4 py-2.5 font-semibold text-[#f5e6d3]"
                 >
-                  {razorpayLoading ? "Opening..." : `Pay ₹${activeOrderSaree.price} (Razorpay)`}
+                  {razorpayLoading ? "Opening..." : `Pay ₹${checkoutAmount} (Razorpay)`}
                 </button>
                 <a
-                  href={buildUpiIntentUrl(activeOrderSaree.price, activeOrderSaree.code)}
+                  href={buildUpiIntentUrl(checkoutAmount, activeOrderSaree.code)}
                   className="rounded-sm border border-[#2b1d16] px-4 py-2.5 font-semibold"
                 >
                   Pay via UPI App
