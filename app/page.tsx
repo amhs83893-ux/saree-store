@@ -13,11 +13,13 @@ declare global {
 const WHATSAPP_NUMBER = "919236760668";
 const SITE_URL = "https://shrishardasaree.com";
 const PRICE_PER_SAREE = 699;
+const LENGTH_INFO = "6.1m Saree + 0.8m Blouse";
 const UPI_ID = "9236069089.ibz@icici";
 const PAYEE_NAME = "Shri Sharda Saree";
 const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
+const ORDERS_STORAGE_KEY = "sss_orders_v1";
 
 const heroBanners = [
   {
@@ -25,23 +27,21 @@ const heroBanners = [
     alt: "Layer 1 — Shri Sharda Saree Power Loom & Boutique Banner",
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
-    subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (shipping charges apply) with Razorpay & UPI, plus bulk B2B dispatch.`,
+    subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
     alt: "Layer 2 — Tissue Cotton Saree Collection",
     kicker: "NEW LOOM ARRIVAL • 6 SHADES AVAILABLE",
     title: "Tissue Cotton & Boutique Sets",
-    subtitle:
-      "Fresh powerloom weaves crafted for everyday grace, prepaid dispatch, and B2B wholesale sets.",
+    subtitle: `Fresh powerloom weaves (${LENGTH_INFO}) crafted for everyday grace, prepaid dispatch, and B2B wholesale sets.`,
   },
   {
     src: "/saree/power-loom-1.jpeg",
     alt: "Layer 3 — Powerloom Daily Wear",
     kicker: "POWERLOOM EDIT",
     title: "Everyday Loom Classics",
-    subtitle:
-      "Balanced border symmetry and comfortable 5.5m drape with blouse piece.",
+    subtitle: `Balanced border symmetry with comfortable ${LENGTH_INFO}.`,
   },
   {
     src: "/saree/kashmiri-linen.jpeg",
@@ -117,7 +117,30 @@ type WholesaleForm = {
   notes: string;
 };
 
+type TrackedOrder = {
+  orderId: string;
+  createdAt: string;
+  customerName: string;
+  phone: string;
+  pincode: string;
+  itemsSummary: string;
+  totalAmount: number;
+  paymentRef?: string;
+  awb?: string;
+  courierName?: string;
+  stageIndex: number; // 0..4
+  source: "local" | "shiprocket";
+};
+
 type PolicyKey = "privacy" | "shipping" | "terms" | null;
+
+const TRACKING_STEPS = [
+  "Order Placed",
+  "Loom QC & Packing",
+  "Picked Up",
+  "In Transit",
+  "Delivered",
+];
 
 const emptyOrderForm: CustomerOrderForm = {
   fullName: "",
@@ -185,7 +208,7 @@ const collections: SareeItem[] = [
     badge: "Powerloom",
     title: "Powerloom Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Durable powerloom weave",
     borderInfo: "Defined border and balanced pallu pattern",
     note: "Reliable choice for daily wear and regular boutique stock",
@@ -198,7 +221,7 @@ const collections: SareeItem[] = [
     badge: "Kashmiri Linen",
     title: "Kashmiri Linen Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Lightweight and comfortable linen texture",
     borderInfo: "Clean border and classic pallu stripes",
     note: "Soft feel suited for year-round comfort and easy styling",
@@ -211,7 +234,7 @@ const collections: SareeItem[] = [
     badge: "Banarasi Silk",
     title: "Banarasi Silk Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Rich Banarasi silk weave",
     borderInfo: "Traditional border and ornate pallu motif",
     note: "Classic pick for festive gatherings and special occasions",
@@ -224,7 +247,7 @@ const collections: SareeItem[] = [
     badge: "Cotton Silk",
     title: "Cotton Silk Saree",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Soft cotton-silk blended weave",
     borderInfo: "Neat border and refined pallu finish",
     note: "Easy drape with subtle sheen for everyday elegance",
@@ -237,7 +260,7 @@ const collections: SareeItem[] = [
     badge: "SKU 1133 • 6 Shades",
     title: "Cotton Silk — SKU 1133",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Soft cotton-silk weave with subtle motifs",
     borderInfo: "Zari border with pallu & tassels",
     note: "Switch shades directly below or tap to zoom",
@@ -251,7 +274,7 @@ const collections: SareeItem[] = [
     badge: "SKU 1261 • 6 Shades",
     title: "Zari Border Loom — SKU 1261",
     price: PRICE_PER_SAREE,
-    lengthInfo: "5.5m + Blouse Piece",
+    lengthInfo: LENGTH_INFO,
     fabric: "Powerloom weave with contrast zari border",
     borderInfo: "Woven pallu with tassels",
     note: "Switch shades directly below or tap to zoom",
@@ -271,7 +294,7 @@ const lookbookCards = [
   {
     tag: "Signature Shades",
     title: "SKU 1133 & 1261 Looms",
-    caption: "6 curated shades per catalog with matching blouse piece.",
+    caption: `6 curated shades • ${LENGTH_INFO}.`,
     image: "/saree/saree-lavender-teal.jpg",
     category: "Powerloom" as const,
   },
@@ -344,9 +367,9 @@ const policyContent: Record<
     updated: "Last updated: December 25, 2026",
     sections: [
       {
-        heading: "Pricing & Shades",
+        heading: "Specs, Pricing & Shades",
         points: [
-          "Retail sarees are listed at flat ₹699 per saree (shipping charges extra).",
+          `Each saree includes ${LENGTH_INFO} at flat ₹699 (shipping charges extra).`,
           "Wholesale rates are quoted on WhatsApp based on quantity, design code, and shade availability.",
         ],
       },
@@ -370,17 +393,19 @@ function buildUpiIntentUrl(amount: number, noteText: string) {
 function buildBagWhatsAppUrl(
   entries: BagEntry[],
   form: CustomerOrderForm,
-  shippingInfo: string
+  shippingInfo: string,
+  orderId: string
 ) {
   const totalQty = entries.reduce((sum, e) => sum + e.qty, 0);
   const subtotal = entries.reduce((sum, e) => sum + e.item.price * e.qty, 0);
   const itemLines = entries.flatMap((e) => [
-    `- ${e.item.title} (${e.item.code}) x ${e.qty} = ₹${e.item.price * e.qty}`,
+    `- ${e.item.title} (${e.item.code}) x ${e.qty} = ₹${e.item.price * e.qty} [${LENGTH_INFO}]`,
     `  Photo: ${SITE_URL}${e.item.image}`,
   ]);
 
   const lines = [
-    "*Shri Sharda Saree — Multi-Piece Order*",
+    "*Shri Sharda Saree — Order Confirmation*",
+    `Order ID: ${orderId}`,
     ...itemLines,
     `Total Sarees: ${totalQty}`,
     `Subtotal: ₹${subtotal} (Shipping Charges Extra)`,
@@ -418,18 +443,20 @@ function buildBagWhatsAppUrl(
 function buildRetailWhatsAppUrl(
   item?: SareeItem,
   form?: CustomerOrderForm,
-  shippingInfo?: string
+  shippingInfo?: string,
+  orderId?: string
 ) {
   if (item) {
     return buildBagWhatsAppUrl(
       [{ key: `${item.id}-${item.code}`, item, qty: 1 }],
       form ?? emptyOrderForm,
-      shippingInfo ?? ""
+      shippingInfo ?? "",
+      orderId ?? `SSS-${Date.now()}`
     );
   }
   const lines = [
     "*Shri Sharda Saree Atelier*",
-    `Inquiry For: Saree Collection (Flat ₹${PRICE_PER_SAREE} / Saree, Shipping Extra)`,
+    `Inquiry For: Saree Collection (${LENGTH_INFO}, Flat ₹${PRICE_PER_SAREE}, Shipping Extra)`,
     `Email: ${SUPPORT_EMAIL}`,
     `UPI ID: ${UPI_ID}`,
   ];
@@ -450,6 +477,7 @@ function buildWholesaleWhatsAppUrl(
     "*Shri Sharda Saree — Wholesale / B2B Inquiry*",
     "Design: " +
       (item ? item.title + " (" + item.code + ")" : "All Loom Categories"),
+    `Spec: ${LENGTH_INFO}`,
     "Quantity / Sets: " + f.quantitySets.trim(),
     "Buyer Name: " + f.buyerName.trim(),
     "Shop / Firm: " + f.businessName.trim(),
@@ -488,6 +516,13 @@ export default function HomePage() {
   const [bagOpen, setBagOpen] = useState(false);
   const [bagToast, setBagToast] = useState<string>("");
 
+  const [trackedOrders, setTrackedOrders] = useState<TrackedOrder[]>([]);
+  const [trackModalOpen, setTrackModalOpen] = useState(false);
+  const [trackInput, setTrackInput] = useState("");
+  const [trackResult, setTrackResult] = useState<TrackedOrder | null>(null);
+  const [trackStatusMsg, setTrackStatusMsg] = useState("");
+  const [fetchingTrack, setFetchingTrack] = useState(false);
+
   const [activeOrderSaree, setActiveOrderSaree] = useState<SareeItem | null>(
     null
   );
@@ -508,6 +543,32 @@ export default function HomePage() {
     useState<WholesaleForm>(emptyWholesaleForm);
 
   const [openPolicy, setOpenPolicy] = useState<PolicyKey>(null);
+
+  useEffect(() => {
+    try {
+      const raw = window.localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as TrackedOrder[];
+        if (Array.isArray(parsed)) setTrackedOrders(parsed);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
+
+  function saveOrderRecord(order: TrackedOrder) {
+    setTrackedOrders((prev) => {
+      const withoutDup = prev.filter((o) => o.orderId !== order.orderId);
+      const next = [order, ...withoutDup].slice(0, 20);
+      try {
+        window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+    setTrackResult(order);
+  }
 
   useEffect(() => {
     if (pauseBanner || heroBanners.length <= 1) return;
@@ -678,6 +739,7 @@ export default function HomePage() {
       return;
     }
 
+    const orderId = `SSS-${Date.now()}`;
     const itemsToShip = isBagCheckout
       ? bagEntries.map((e) => ({
           name: e.item.title,
@@ -703,7 +765,7 @@ export default function HomePage() {
     try {
       setBookingOrder(true);
       const payload = {
-        order_id: `SSS-${Date.now()}`,
+        order_id: orderId,
         order_date: new Date().toISOString().slice(0, 16).replace("T", " "),
         pickup_location: "work",
         billing_customer_name: orderForm.fullName.trim(),
@@ -734,6 +796,25 @@ export default function HomePage() {
       });
       const data = await res.json();
       if (res.ok && data?.order_id) {
+        saveOrderRecord({
+          orderId: String(data.order_id),
+          createdAt: new Date().toLocaleString("en-IN"),
+          customerName: orderForm.fullName.trim(),
+          phone: orderForm.callingNo.trim(),
+          pincode: orderForm.areaPincode.trim(),
+          itemsSummary: itemsToShip
+            .map((i) => `${i.name} x${i.units}`)
+            .join(", "),
+          totalAmount: subtotal,
+          paymentRef: orderForm.utrNumber.trim() || undefined,
+          awb: data?.awb_code ? String(data.awb_code) : undefined,
+          courierName: data?.courier_name
+            ? String(data.courier_name)
+            : "Shiprocket",
+          stageIndex: 1,
+          source: "shiprocket",
+        });
+        setTrackModalOpen(true);
         alert(`Shiprocket order created: #${data.order_id}`);
       } else {
         alert(data?.message || data?.error || "Shiprocket booking failed.");
@@ -743,6 +824,44 @@ export default function HomePage() {
     } finally {
       setBookingOrder(false);
     }
+  }
+
+  function recordOrderAndOpenWhatsApp(
+    item: SareeItem,
+    form: CustomerOrderForm,
+    paymentRef?: string
+  ) {
+    const orderId = `SSS-${Date.now()}`;
+    const entries: BagEntry[] = isBagCheckout
+      ? bagEntries
+      : [{ key: `${item.id}-${item.code}`, item, qty: 1 }];
+    const totalAmount = entries.reduce(
+      (sum, e) => sum + e.item.price * e.qty,
+      0
+    );
+
+    saveOrderRecord({
+      orderId,
+      createdAt: new Date().toLocaleString("en-IN"),
+      customerName: form.fullName.trim() || "Customer",
+      phone: form.callingNo.trim(),
+      pincode: form.areaPincode.trim(),
+      itemsSummary: entries.map((e) => `${e.item.title} x${e.qty}`).join(", "),
+      totalAmount,
+      paymentRef: paymentRef || form.utrNumber.trim() || undefined,
+      stageIndex: 0,
+      source: "local",
+    });
+
+    const url = isBagCheckout
+      ? buildBagWhatsAppUrl(bagEntries, form, shippingQuote, orderId)
+      : buildRetailWhatsAppUrl(item, form, shippingQuote, orderId);
+
+    window.open(url, "_blank", "noopener,noreferrer");
+    if (isBagCheckout) setBagEntries([]);
+    setActiveOrderSaree(null);
+    setIsBagCheckout(false);
+    setTrackModalOpen(true);
   }
 
   async function handleRazorpayPayment(item: SareeItem) {
@@ -804,13 +923,11 @@ export default function HomePage() {
             utrNumber: response.razorpay_payment_id || orderForm.utrNumber,
           };
           setOrderForm(updatedForm);
-          const url = isBagCheckout
-            ? buildBagWhatsAppUrl(bagEntries, updatedForm, shippingQuote)
-            : buildRetailWhatsAppUrl(item, updatedForm, shippingQuote);
-          window.open(url, "_blank", "noopener,noreferrer");
-          if (isBagCheckout) setBagEntries([]);
-          setActiveOrderSaree(null);
-          setIsBagCheckout(false);
+          recordOrderAndOpenWhatsApp(
+            item,
+            updatedForm,
+            response.razorpay_payment_id
+          );
         },
       });
 
@@ -825,13 +942,73 @@ export default function HomePage() {
   function handleRetailSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!activeOrderSaree) return;
-    const url = isBagCheckout
-      ? buildBagWhatsAppUrl(bagEntries, orderForm, shippingQuote)
-      : buildRetailWhatsAppUrl(activeOrderSaree, orderForm, shippingQuote);
-    window.open(url, "_blank", "noopener,noreferrer");
-    if (isBagCheckout) setBagEntries([]);
-    setActiveOrderSaree(null);
-    setIsBagCheckout(false);
+    recordOrderAndOpenWhatsApp(activeOrderSaree, orderForm);
+  }
+
+  async function handleTrackLookup(e: React.FormEvent) {
+    e.preventDefault();
+    const q = trackInput.trim();
+    setTrackStatusMsg("");
+    if (!q) return;
+
+    const localMatch = trackedOrders.find(
+      (o) =>
+        o.orderId.toLowerCase() === q.toLowerCase() ||
+        o.phone === q ||
+        (o.awb && o.awb.toLowerCase() === q.toLowerCase())
+    );
+    if (localMatch) {
+      setTrackResult(localMatch);
+    }
+
+    try {
+      setFetchingTrack(true);
+      const res = await fetch(
+        `/api/shipping?track=${encodeURIComponent(q)}`
+      );
+      if (res.ok) {
+        const data = await res.json();
+        const statusText =
+          data?.tracking_data?.shipment_track?.[0]?.current_status ||
+          data?.status;
+        if (statusText) {
+          const mappedStage = statusText.toLowerCase().includes("deliver")
+            ? 4
+            : statusText.toLowerCase().includes("transit")
+              ? 3
+              : statusText.toLowerCase().includes("pick")
+                ? 2
+                : 1;
+          const merged: TrackedOrder = {
+            orderId: localMatch?.orderId || q,
+            createdAt: localMatch?.createdAt || "Live Shiprocket",
+            customerName: localMatch?.customerName || "Customer",
+            phone: localMatch?.phone || "",
+            pincode: localMatch?.pincode || "",
+            itemsSummary: localMatch?.itemsSummary || "Saree Parcel",
+            totalAmount: localMatch?.totalAmount || PRICE_PER_SAREE,
+            awb: data?.awb_code || localMatch?.awb,
+            courierName: data?.courier_name || "Shiprocket",
+            stageIndex: mappedStage,
+            source: "shiprocket",
+          };
+          setTrackResult(merged);
+          setTrackStatusMsg(`Live Status: ${statusText}`);
+          return;
+        }
+      }
+      if (!localMatch) {
+        setTrackStatusMsg(
+          "Is device par order nahi mila. WhatsApp par Order ID bhej kar live tracking le sakte hain."
+        );
+      }
+    } catch {
+      if (!localMatch) {
+        setTrackStatusMsg("Tracking API reachable nahi hai.");
+      }
+    } finally {
+      setFetchingTrack(false);
+    }
   }
 
   function handleWholesaleSubmit(e: React.FormEvent) {
@@ -855,9 +1032,9 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
       <div className="border-b border-[#c8a97e]/30 bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#e8d3b9]">
-        DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
-        GST 5% (HSN 5407) &nbsp;•&nbsp; PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD
-        BAZAR, MAU ({PICKUP_PINCODE})
+        DIRECT FROM LOOM &nbsp;•&nbsp; ₹{PRICE_PER_SAREE} ({LENGTH_INFO})
+        &nbsp;•&nbsp; GST 5% (HSN 5407) &nbsp;•&nbsp; PREPAID ONLY &nbsp;•&nbsp;
+        MAU ({PICKUP_PINCODE})
       </div>
 
       <header className="sticky top-0 z-20 border-b border-[#e2d6c3] bg-[#f7f5f0]/95 backdrop-blur-md">
@@ -886,20 +1063,23 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="flex items-center justify-end gap-2.5">
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setTrackResult(trackedOrders[0] ?? null);
+                setTrackModalOpen(true);
+              }}
+              className="rounded-sm border border-[#c8a97e] bg-white px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f3ece0]"
+            >
+              Track ({trackedOrders.length})
+            </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
               className="rounded-sm border border-[#c8a97e] bg-[#2b1d16] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5e6d3] transition hover:bg-[#3d291f]"
             >
               Bag ({bagCount})
-            </button>
-            <button
-              type="button"
-              onClick={() => openWholesaleModal("ALL")}
-              className="hidden rounded-sm border border-[#c8a97e] bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:bg-[#2b1d16] hover:text-[#f5e6d3] sm:inline-block"
-            >
-              B2B Quote
             </button>
           </div>
         </div>
@@ -1014,6 +1194,14 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e2d6c3] sm:grid-cols-4">
           <div className="flex flex-col items-center px-4 py-6 text-center">
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
+              {LENGTH_INFO}
+            </p>
+            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
+              Full drape + blouse piece
+            </p>
+          </div>
+          <div className="flex flex-col items-center px-4 py-6 text-center">
+            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Prepaid only
             </p>
             <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
@@ -1022,18 +1210,10 @@ export default function HomePage() {
           </div>
           <div className="flex flex-col items-center px-4 py-6 text-center">
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
-              Shipping charges apply
+              Live order tracking
             </p>
             <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
-              Shiprocket courier / parcel extra
-            </p>
-          </div>
-          <div className="flex flex-col items-center px-4 py-6 text-center">
-            <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
-              Loom QC verified
-            </p>
-            <p className="mt-0.5 text-[11px] text-[#7c5c4b]">
-              Border, pallu &amp; shade checked
+              Order ID &amp; Shiprocket stages
             </p>
           </div>
           <div className="flex flex-col items-center px-4 py-6 text-center">
@@ -1089,8 +1269,8 @@ export default function HomePage() {
           Dressed for every moment
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#5c463b]">
-          From everyday powerloom drapes to festive silk weaves — curated pieces
-          at flat ₹{PRICE_PER_SAREE} with prepaid dispatch and bulk B2B sets.
+          Flat ₹{PRICE_PER_SAREE} ({LENGTH_INFO}) with prepaid dispatch, live
+          order tracking, and bulk B2B sets.
         </p>
       </section>
 
@@ -1267,7 +1447,7 @@ export default function HomePage() {
       <section className="border-y border-[#c8a97e]/45 bg-[#36251c] px-4 py-10 text-center text-[#f5e6d3] sm:px-8">
         <div className="mx-auto max-w-3xl">
           <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#e8d3b9]">
-            Khairabad Bazar, Mau • HSN 5407
+            Khairabad Bazar, Mau • {LENGTH_INFO} • HSN 5407
           </p>
           <p className="mt-2 font-[family-name:var(--font-playfair)] text-2xl font-medium italic sm:text-3xl">
             &ldquo;Honest powerloom weaves, faithful shades, and direct dispatch
@@ -1355,8 +1535,8 @@ export default function HomePage() {
                 SHRI SHARDA SAREE
               </p>
               <p className="leading-relaxed text-[#a3a89f]">
-                Powerloom sarees, retail ₹{PRICE_PER_SAREE}, and B2B wholesale
-                dispatch from Khairabad Bazar, Mau, UP.
+                Powerloom sarees ({LENGTH_INFO}), retail ₹{PRICE_PER_SAREE}, and
+                B2B wholesale dispatch from Khairabad Bazar, Mau, UP.
               </p>
             </div>
 
@@ -1373,16 +1553,20 @@ export default function HomePage() {
                 <li>
                   <button
                     type="button"
+                    onClick={() => setTrackModalOpen(true)}
+                    className="hover:text-white"
+                  >
+                    Track Order
+                  </button>
+                </li>
+                <li>
+                  <button
+                    type="button"
                     onClick={() => openWholesaleModal("ALL")}
                     className="hover:text-white"
                   >
                     Wholesale / B2B
                   </button>
-                </li>
-                <li>
-                  <a href="#wholesale-b2b" className="hover:text-white">
-                    Bulk Rate Card
-                  </a>
                 </li>
               </ul>
             </div>
@@ -1458,6 +1642,120 @@ export default function HomePage() {
         Chat with us
       </a>
 
+      {trackModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-sm bg-white p-6 text-xs">
+            <div className="flex items-start justify-between border-b border-[#efe9df] pb-3">
+              <div>
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                  Order Tracking
+                </h3>
+                <p className="text-[#7c5c4b]">
+                  Order ID, AWB या फ़ोन नंबर से स्टेटस देखें
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setTrackModalOpen(false)}
+                className="text-sm font-semibold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <form onSubmit={handleTrackLookup} className="mt-4 flex gap-2">
+              <input
+                value={trackInput}
+                onChange={(e) => setTrackInput(e.target.value)}
+                placeholder="Enter SSS-... Order ID, AWB, or 10-digit Phone"
+                className="flex-1 rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <button
+                type="submit"
+                disabled={fetchingTrack}
+                className="rounded-sm bg-[#2b1d16] px-4 py-2 font-semibold text-[#f5e6d3]"
+              >
+                {fetchingTrack ? "..." : "Track"}
+              </button>
+            </form>
+
+            {trackStatusMsg && (
+              <p className="mt-3 rounded-sm bg-[#f7f5f0] px-3 py-2 text-[#2b1d16]">
+                {trackStatusMsg}
+              </p>
+            )}
+
+            {trackResult && (
+              <div className="mt-4 rounded-sm border border-[#e2d6c3] bg-[#fbf9f5] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <p className="font-semibold text-[#2b1d16]">
+                    Order #{trackResult.orderId}
+                  </p>
+                  <span className="rounded-sm bg-[#2b1d16] px-2 py-0.5 text-[10px] font-semibold text-[#e8d3b9]">
+                    {TRACKING_STEPS[trackResult.stageIndex] ?? "Order Placed"}
+                  </span>
+                </div>
+                <p className="mt-1 text-[#5c463b]">{trackResult.itemsSummary}</p>
+                <p className="mt-1 text-[11px] text-[#7c5c4b]">
+                  ₹{trackResult.totalAmount} • {trackResult.createdAt}
+                  {trackResult.awb ? ` • AWB: ${trackResult.awb}` : ""}
+                </p>
+
+                <div className="mt-4 grid grid-cols-5 gap-1.5">
+                  {TRACKING_STEPS.map((step, idx) => {
+                    const done = idx <= trackResult.stageIndex;
+                    return (
+                      <div key={step} className="text-center">
+                        <div
+                          className={`mx-auto h-2 w-full rounded-full ${
+                            done ? "bg-[#16a34a]" : "bg-[#dfd5c5]"
+                          }`}
+                        />
+                        <p
+                          className={`mt-1.5 text-[10px] leading-tight ${
+                            done
+                              ? "font-semibold text-[#2b1d16]"
+                              : "text-[#8c7362]"
+                          }`}
+                        >
+                          {step}
+                        </p>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {trackedOrders.length > 0 && (
+              <div className="mt-5 space-y-2">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#7c5c4b]">
+                  Recent Orders on This Device
+                </p>
+                {trackedOrders.map((o) => (
+                  <button
+                    key={o.orderId}
+                    type="button"
+                    onClick={() => setTrackResult(o)}
+                    className="flex w-full items-center justify-between rounded-sm border border-[#efe9df] px-3 py-2 text-left hover:bg-[#f7f5f0]"
+                  >
+                    <div>
+                      <p className="font-semibold text-[#2b1d16]">{o.orderId}</p>
+                      <p className="text-[11px] text-[#7c5c4b]">
+                        {o.itemsSummary}
+                      </p>
+                    </div>
+                    <span className="text-[11px] font-medium text-[#16a34a]">
+                      {TRACKING_STEPS[o.stageIndex] ?? "Placed"}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
       {bagOpen && (
         <div className="fixed inset-0 z-50 flex justify-end bg-black/60">
           <div className="flex h-full w-full max-w-md flex-col bg-white p-6">
@@ -1467,7 +1765,7 @@ export default function HomePage() {
                   Order Bag ({bagCount})
                 </h3>
                 <p className="text-xs text-[#7c5c4b]">
-                  Flat ₹{PRICE_PER_SAREE}/saree • Shipping extra
+                  ₹{PRICE_PER_SAREE}/saree • {LENGTH_INFO}
                 </p>
               </div>
               <button
@@ -1551,7 +1849,7 @@ export default function HomePage() {
             <div className="flex items-start justify-between gap-4">
               <div>
                 <p className="text-[11px] uppercase tracking-[0.2em] text-[#8c7362]">
-                  {quickViewSaree.category}
+                  {quickViewSaree.category} • {quickViewSaree.lengthInfo}
                 </p>
                 <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold">
                   {quickViewSaree.title}
@@ -1638,7 +1936,7 @@ export default function HomePage() {
                     : activeOrderSaree.title}
                 </h3>
                 <p className="text-xs text-[#7c5c4b]">
-                  ₹{checkoutAmount} • Prepaid Only • UPI: {UPI_ID}
+                  ₹{checkoutAmount} • {LENGTH_INFO} • UPI: {UPI_ID}
                 </p>
               </div>
               <button
