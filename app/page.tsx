@@ -295,23 +295,35 @@ const lookbookCards = [
   {
     tag: "Festive Edit",
     title: "Banarasi & Silk Drapes",
-    caption: "Rich zari borders & pallu motifs for celebrations.",
-    image: "/saree/Maroon_Silk_Saree.jpg",
+    caption: "Catalog shades rotating live • Rich zari borders & pallu.",
     category: "Banarasi Silk" as const,
+    images: [
+      "/saree/Maroon_Silk_Saree.jpg",
+      "/saree/Silk-saree.jpeg",
+      ...sku1133Variants.map((v) => v.image),
+    ],
   },
   {
     tag: "Signature Shades",
     title: "SKU 1133 & 1261 Looms",
-    caption: `6 curated shades • ${LENGTH_INFO}.`,
-    image: "/saree/saree-lavender-teal.jpg",
+    caption: `All 12 catalog shades rotating • ${LENGTH_INFO}.`,
     category: "Powerloom" as const,
+    images: [
+      ...sku1261Variants.map((v) => v.image),
+      ...sku1133Variants.map((v) => v.image),
+    ],
   },
   {
     tag: "Boutique Stock",
     title: "Linen & Cotton Silk",
-    caption: "Breathable everyday weaves with clean border symmetry.",
-    image: "/saree/kashmiri-linen.jpeg",
+    caption: "Powerloom & linen catalog • Clean border symmetry.",
     category: "Kashmiri Linen" as const,
+    images: [
+      "/saree/kashmiri-linen.jpeg",
+      "/saree/power-loom-1.jpeg",
+      "/saree/banner_New -1.jpg",
+      "/saree/Silk-saree.jpeg",
+    ],
   },
 ];
 
@@ -507,6 +519,9 @@ export default function HomePage() {
   const [themeName, setThemeName] = useState<ThemeKey>("royal-maroon");
   const [activeBanner, setActiveBanner] = useState(0);
   const [pauseBanner, setPauseBanner] = useState(false);
+  const [lookbookSlideIndices, setLookbookSlideIndices] = useState<number[]>([
+    0, 0, 0,
+  ]);
 
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | SareeItem["category"]>("All");
@@ -556,6 +571,18 @@ export default function HomePage() {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", themeName);
   }, [themeName]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setLookbookSlideIndices((prev) =>
+        prev.map((idx, cardIdx) => {
+          const total = lookbookCards[cardIdx]?.images.length || 1;
+          return (idx + 1) % total;
+        })
+      );
+    }, 2600);
+    return () => window.clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     try {
@@ -1051,15 +1078,15 @@ export default function HomePage() {
       </div>
 
       <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-4 sm:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-4 py-4 sm:px-8">
           <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
-            <a href="#collections" className="transition hover:text-[var(--text-main)]">
+            <a href="#collections" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
               Collections
             </a>
-            <a href="#lookbook" className="transition hover:text-[var(--text-main)]">
+            <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
               Lookbook
             </a>
-            <a href="#wholesale-b2b" className="transition hover:text-[var(--text-main)]">
+            <a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
               Wholesale
             </a>
           </nav>
@@ -1067,11 +1094,11 @@ export default function HomePage() {
           <div className="col-span-2 md:col-span-1 md:text-center">
             <a
               href="#"
-              className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.14em] text-[var(--text-main)] sm:text-2xl"
+              className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-[0.12em] text-[var(--text-main)] sm:text-2xl"
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.34em] text-[var(--text-muted)]">
+            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
               ROYAL LOOM • MAU
             </p>
           </div>
@@ -1083,14 +1110,14 @@ export default function HomePage() {
                 setTrackResult(trackedOrders[0] ?? null);
                 setTrackModalOpen(true);
               }}
-              className="rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--text-main)] transition hover:bg-[var(--bg-soft)]"
+              className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-2 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--text-main)] transition hover:bg-[var(--bg-soft)]"
             >
               Track ({trackedOrders.length})
             </button>
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--accent-soft)] transition"
+              className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--accent-soft)] transition"
             >
               Bag ({bagCount})
             </button>
@@ -1264,35 +1291,67 @@ export default function HomePage() {
 
       <section id="lookbook" className="mx-auto max-w-7xl px-4 pt-14 pb-4 sm:px-8">
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-          {lookbookCards.map((card) => (
-            <button
-              key={card.title}
-              type="button"
-              onClick={() => {
-                setSelectedCategory(card.category);
-                document
-                  .getElementById("collections")
-                  ?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="group relative h-64 overflow-hidden rounded-sm border border-[var(--accent)]/65 bg-[var(--dark-panel)] text-left shadow-md"
-            >
-              <img
-                src={card.image}
-                alt={card.title}
-                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
-              <div className="absolute right-5 bottom-5 left-5 text-white">
-                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-soft)]">
-                  {card.tag}
-                </p>
-                <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-xl font-semibold">
-                  {card.title}
-                </h3>
-                <p className="mt-1 text-xs text-[#ede3d8]">{card.caption}</p>
+          {lookbookCards.map((card, cardIdx) => {
+            const currentIdx = lookbookSlideIndices[cardIdx] ?? 0;
+            const currentImg = card.images[currentIdx] ?? card.images[0];
+
+            return (
+              <div
+                key={card.title}
+                className="group relative h-80 overflow-hidden rounded-sm border border-[var(--accent)]/65 bg-[var(--dark-panel)] shadow-md sm:h-96"
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedCategory(card.category);
+                    document
+                      .getElementById("collections")
+                      ?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="h-full w-full text-left"
+                >
+                  <img
+                    src={currentImg}
+                    alt={card.title}
+                    onError={(e) => {
+                      e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                    }}
+                    className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+                  <div className="absolute right-5 bottom-11 left-5 text-white">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-soft)]">
+                      {card.tag} • {currentIdx + 1}/{card.images.length}
+                    </p>
+                    <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1 text-xs text-[#ede3d8]">{card.caption}</p>
+                  </div>
+                </button>
+
+                <div className="absolute right-4 bottom-4 left-4 flex items-center gap-1">
+                  {card.images.slice(0, 8).map((img, i) => (
+                    <button
+                      key={`${card.title}-${img}-${i}`}
+                      type="button"
+                      aria-label={`${card.title} photo ${i + 1}`}
+                      onClick={() =>
+                        setLookbookSlideIndices((prev) =>
+                          prev.map((val, idx) => (idx === cardIdx ? i : val))
+                        )
+                      }
+                      className={
+                        i === currentIdx % 8
+                          ? "h-1.5 flex-1 rounded-full bg-[var(--accent-soft)] transition-all"
+                          : "h-1.5 flex-1 rounded-full bg-white/35 transition-all hover:bg-white/70"
+                      }
+                    />
+                  ))}
+                </div>
               </div>
-            </button>
-          ))}
+            );
+          })}
         </div>
       </section>
 
