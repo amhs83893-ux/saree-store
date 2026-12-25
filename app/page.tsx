@@ -66,21 +66,6 @@ const heroBanners = [
     title: "Subtle Sheen, Easy Drape",
     subtitle: "Blended weave that holds pleats neatly from morning to evening.",
   },
-  {
-    src: "/saree/banner-new.png",
-    alt: "Layer 7 — Wholesale & B2B Sets",
-    kicker: "WHOLESALE / B2B",
-    title: "Direct Lot & Shade Quotes",
-    subtitle: "Assorted sets and transport/courier dispatch straight from Mau.",
-  },
-  {
-    src: "/saree/banner_New -1.jpg",
-    alt: "Layer 8 — Prepaid Checkout",
-    kicker: "PREPAID ONLY",
-    title: "Razorpay, UPI & QR Ready",
-    subtitle:
-      "No COD; shipping charges apply as per location and parcel weight.",
-  },
 ];
 
 type SareeVariant = {
@@ -272,6 +257,30 @@ const collections: SareeItem[] = [
     note: "Switch shades directly below or tap to zoom",
     image: sku1261Variants[0].image,
     variants: sku1261Variants,
+  },
+];
+
+const lookbookCards = [
+  {
+    tag: "Festive Edit",
+    title: "Banarasi & Silk Drapes",
+    caption: "Rich zari borders & pallu motifs for celebrations.",
+    image: "/saree/Maroon_Silk_Saree.jpg",
+    category: "Banarasi Silk" as const,
+  },
+  {
+    tag: "Signature Shades",
+    title: "SKU 1133 & 1261 Looms",
+    caption: "6 curated shades per catalog with matching blouse piece.",
+    image: "/saree/saree-lavender-teal.jpg",
+    category: "Powerloom" as const,
+  },
+  {
+    tag: "Boutique Stock",
+    title: "Linen & Cotton Silk",
+    caption: "Breathable everyday weaves with clean border symmetry.",
+    image: "/saree/kashmiri-linen.jpeg",
+    category: "Kashmiri Linen" as const,
   },
 ];
 
@@ -851,14 +860,14 @@ export default function HomePage() {
         BAZAR, MAU ({PICKUP_PINCODE})
       </div>
 
-      <header className="sticky top-0 z-20 border-b border-[#e6dfd3] bg-[#f7f5f0]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-20 border-b border-[#e2d6c3] bg-[#f7f5f0]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center px-4 py-4 sm:px-8">
           <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[#5c463b] md:flex">
             <a href="#collections" className="transition hover:text-[#2b1d16]">
               Collections
             </a>
-            <a href="#craft-story" className="transition hover:text-[#2b1d16]">
-              Craft
+            <a href="#lookbook" className="transition hover:text-[#2b1d16]">
+              Lookbook
             </a>
             <a href="#wholesale-b2b" className="transition hover:text-[#2b1d16]">
               Wholesale
@@ -872,8 +881,8 @@ export default function HomePage() {
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#8c7362]">
-              SAREE ATELIER • MAU
+            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9b7c58]">
+              ROYAL LOOM • MAU
             </p>
           </div>
 
@@ -881,7 +890,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => setBagOpen(true)}
-              className="rounded-sm bg-[#2b1d16] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5e6d3] transition hover:bg-[#3d291f]"
+              className="rounded-sm border border-[#c8a97e] bg-[#2b1d16] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f5e6d3] transition hover:bg-[#3d291f]"
             >
               Bag ({bagCount})
             </button>
@@ -897,7 +906,7 @@ export default function HomePage() {
       </header>
 
       {bagToast && (
-        <div className="fixed top-20 right-5 z-40 rounded-sm border border-[#c8a97e]/50 bg-[#2b1d16] px-4 py-2.5 text-xs font-medium text-[#f5e6d3] shadow-lg">
+        <div className="fixed top-20 right-5 z-40 rounded-sm border border-[#c8a97e] bg-[#2b1d16] px-4 py-2.5 text-xs font-medium text-[#f5e6d3] shadow-lg">
           {bagToast}
         </div>
       )}
@@ -925,36 +934,38 @@ export default function HomePage() {
                   }}
                   className="h-full w-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-gradient-to-r from-[#1f140f]/85 via-[#2b1d16]/45 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#1f140f]/88 via-[#2b1d16]/48 to-transparent" />
               </div>
             ))}
           </div>
 
           <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-12 sm:pb-0">
-            <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e8d3b9]">
-              {currentBanner.kicker}
-            </p>
-            <h1 className="mt-3 max-w-xl font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] text-white sm:text-6xl">
-              {currentBanner.title}
-            </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#ede3d8] sm:text-base">
-              {currentBanner.subtitle}
-            </p>
+            <div className="max-w-xl rounded-sm border border-[#c8a97e]/35 bg-[#1b120d]/45 p-6 backdrop-blur-[2px] sm:p-8">
+              <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e8d3b9]">
+                {currentBanner.kicker}
+              </p>
+              <h1 className="mt-3 font-[family-name:var(--font-playfair)] text-4xl font-semibold leading-[1.12] text-white sm:text-5xl">
+                {currentBanner.title}
+              </h1>
+              <p className="mt-3.5 text-sm leading-relaxed text-[#ede3d8] sm:text-base">
+                {currentBanner.subtitle}
+              </p>
 
-            <div className="pointer-events-auto mt-7 flex flex-wrap gap-3">
-              <a
-                href="#collections"
-                className="rounded-sm bg-[#f7f5f0] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
-              >
-                Shop Retail • ₹{PRICE_PER_SAREE}
-              </a>
-              <button
-                type="button"
-                onClick={() => openWholesaleModal("ALL")}
-                className="rounded-sm border border-[#e8d3b9]/75 bg-transparent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#2b1d16]/40"
-              >
-                Wholesale / B2B
-              </button>
+              <div className="pointer-events-auto mt-6 flex flex-wrap gap-3">
+                <a
+                  href="#collections"
+                  className="rounded-sm bg-[#e8d3b9] px-6 py-3 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#2b1d16] transition hover:bg-white"
+                >
+                  Shop Retail • ₹{PRICE_PER_SAREE}
+                </a>
+                <button
+                  type="button"
+                  onClick={() => openWholesaleModal("ALL")}
+                  className="rounded-sm border border-[#e8d3b9]/80 bg-transparent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-white hover:bg-[#2b1d16]/60"
+                >
+                  Wholesale / B2B
+                </button>
+              </div>
             </div>
           </div>
 
@@ -976,8 +987,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-[#e6dfd3] bg-[#fbf9f5]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e6dfd3] sm:grid-cols-4">
+      <section className="border-b border-[#e2d6c3] bg-[#fbf9f5]">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-[#e2d6c3] sm:grid-cols-4">
           <div className="flex flex-col items-center px-4 py-6 text-center">
             <p className="text-xs font-semibold tracking-wide text-[#2b1d16]">
               Prepaid only
@@ -1013,7 +1024,41 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-4xl px-6 pt-16 pb-6 text-center">
+      <section id="lookbook" className="mx-auto max-w-7xl px-4 pt-14 pb-4 sm:px-8">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {lookbookCards.map((card) => (
+            <button
+              key={card.title}
+              type="button"
+              onClick={() => {
+                setSelectedCategory(card.category);
+                document
+                  .getElementById("collections")
+                  ?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="group relative h-64 overflow-hidden rounded-sm border border-[#c8a97e]/60 bg-[#2b1d16] text-left"
+            >
+              <img
+                src={card.image}
+                alt={card.title}
+                className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1b120d]/90 via-[#1b120d]/35 to-transparent" />
+              <div className="absolute right-5 bottom-5 left-5 text-white">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e8d3b9]">
+                  {card.tag}
+                </p>
+                <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                  {card.title}
+                </h3>
+                <p className="mt-1 text-xs text-[#ede3d8]">{card.caption}</p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-4xl px-6 pt-12 pb-6 text-center">
         <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-[#9b7c58]">
           — The Edit —
         </p>
@@ -1030,7 +1075,7 @@ export default function HomePage() {
         id="collections"
         className="mx-auto max-w-7xl px-4 py-12 sm:px-8"
       >
-        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e6dfd3] pb-6 md:flex-row md:items-end">
+        <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e2d6c3] pb-6 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#9b7c58]">
               Curated Selection
@@ -1046,7 +1091,7 @@ export default function HomePage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search saree or code (1133, 1261)..."
-              className="rounded-sm border border-[#dfd5c5] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
+              className="rounded-sm border border-[#d6c6ae] bg-white px-3.5 py-2 text-xs text-[#2b1d16] placeholder:text-[#9c8273] focus:border-[#2b1d16] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
               {filterOptions.map((option) => {
@@ -1058,8 +1103,8 @@ export default function HomePage() {
                     onClick={() => setSelectedCategory(option)}
                     className={
                       active
-                        ? "rounded-sm bg-[#2b1d16] px-4 py-2 text-xs font-medium tracking-wide text-[#f5e6d3] transition"
-                        : "rounded-sm border border-[#dfd5c5] bg-transparent px-4 py-2 text-xs font-medium tracking-wide text-[#5c463b] transition hover:border-[#2b1d16]"
+                        ? "rounded-sm border border-[#c8a97e] bg-[#2b1d16] px-4 py-2 text-xs font-medium tracking-wide text-[#f5e6d3] transition"
+                        : "rounded-sm border border-[#dfd5c5] bg-transparent px-4 py-2 text-xs font-medium tracking-wide text-[#5c463b] transition hover:border-[#c8a97e]"
                     }
                   >
                     {filterLabels[option]}
@@ -1083,7 +1128,7 @@ export default function HomePage() {
             return (
               <article
                 key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white shadow-[0_6px_24px_rgba(43,29,22,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#c8a97e]"
+                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#dfd3be] bg-white shadow-[0_8px_28px_rgba(43,29,22,0.05)] transition duration-300 hover:-translate-y-0.5 hover:border-[#c8a97e] hover:shadow-[0_14px_34px_rgba(155,124,88,0.16)]"
               >
                 <div>
                   <button
@@ -1100,30 +1145,35 @@ export default function HomePage() {
                       }}
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                     />
-                    <span className="absolute top-3 left-3 rounded-sm border border-[#e6dfd3] bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
+                    <span className="absolute top-3 left-3 rounded-sm border border-[#c8a97e]/70 bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
                       {item.badge}
                     </span>
-                    <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
+                    <span className="absolute right-3 bottom-3 rounded-sm border border-[#e8d3b9]/45 bg-[#1f140f]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#e8d3b9] opacity-0 transition group-hover:opacity-100">
                       {item.variants?.length ? "6 Shades" : "Quick View"}
                     </span>
                   </button>
 
                   <div className="p-5">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#9b7c58]">
-                      {displayCode} • {item.lengthInfo}
-                    </p>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#9b7c58]">
+                        {displayCode} • {item.lengthInfo}
+                      </p>
+                      <span className="rounded-sm bg-[#f3ece0] px-1.5 py-0.5 text-[9px] font-semibold uppercase text-[#6d5446]">
+                        GST 5%
+                      </span>
+                    </div>
                     <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
                       {item.title}
                     </h3>
                     <p className="mt-1 text-sm font-semibold text-[#2b1d16]">
                       ₹{item.price}{" "}
                       <span className="text-xs font-normal text-[#7c5c4b]">
-                        + shipping • GST 5%
+                        + shipping
                       </span>
                     </p>
 
                     {item.variants && (
-                      <div className="mt-3 flex items-center gap-2">
+                      <div className="mt-3 flex flex-wrap items-center gap-2">
                         {item.variants.map((v) => {
                           const selected = v.code === displayCode;
                           return (
@@ -1147,7 +1197,7 @@ export default function HomePage() {
                             />
                           );
                         })}
-                        <span className="ml-1 truncate text-[11px] text-[#6d5446]">
+                        <span className="rounded-sm border border-[#e6dfd3] bg-[#fbf9f5] px-2 py-0.5 text-[10px] font-medium text-[#5c463b]">
                           {activeVariant?.label}
                         </span>
                       </div>
@@ -1159,7 +1209,7 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-1.5 border-t border-[#efe9df] bg-[#fbf9f5] p-3.5">
+                <div className="grid grid-cols-3 gap-1.5 border-t border-[#e8dfd0] bg-[#fbf9f5] p-3.5">
                   <button
                     type="button"
                     onClick={() => openOrderModal(item, displayCode)}
@@ -1170,7 +1220,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => addToBag(item, displayCode)}
-                    className="rounded-sm border border-[#2b1d16]/35 bg-white px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f7f5f0]"
+                    className="rounded-sm border border-[#c8a97e] bg-white px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f3ece0]"
                   >
                     + Bag
                   </button>
@@ -1189,52 +1239,8 @@ export default function HomePage() {
       </section>
 
       <section
-        id="craft-story"
-        className="border-y border-[#e6dfd3] bg-[#f1ece2] px-4 py-14 sm:px-8"
-      >
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
-          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
-              01 • Weave Integrity
-            </p>
-            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
-              Exact Shade &amp; Border
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
-              Every SKU 1133 &amp; 1261 catalog shade matches our powerloom border,
-              pallu, and tassel finish so buyers receive what they see.
-            </p>
-          </div>
-          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
-              02 • Transparent Billing
-            </p>
-            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
-              5% GST • HSN 5407
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
-              Registered powerloom unit in Khairabad Bazar, Mohamdabad Gohna,
-              Mau — prepaid retail &amp; reseller-ready dispatch.
-            </p>
-          </div>
-          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
-            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
-              03 • Pan-India Logistics
-            </p>
-            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
-              Shiprocket &amp; Parcel
-            </h3>
-            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
-              Instant pincode rate checks for single-piece retail and transport
-              lot dispatches for boutique buyers.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section
         id="wholesale-b2b"
-        className="bg-[#2b1d16] px-4 py-16 text-[#f5e6d3] sm:px-8"
+        className="border-t border-[#c8a97e]/40 bg-[#2b1d16] px-4 py-16 text-[#f5e6d3] sm:px-8"
       >
         <div className="mx-auto max-w-7xl">
           <div className="flex flex-col justify-between gap-6 border-b border-[#5a3f32] pb-8 md:flex-row md:items-end">
@@ -1249,7 +1255,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => openWholesaleModal("ALL")}
-              className="w-fit rounded-sm bg-[#f7f5f0] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#2b1d16] transition hover:bg-[#ece3d5]"
+              className="w-fit rounded-sm bg-[#e8d3b9] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#2b1d16] transition hover:bg-white"
             >
               Request Wholesale Quote
             </button>
@@ -1259,9 +1265,9 @@ export default function HomePage() {
             {b2bFeatureCards.map((card) => (
               <div
                 key={card.title}
-                className="rounded-sm border border-[#5a3f32] bg-[#36251c] p-5"
+                className="rounded-sm border border-[#c8a97e]/35 bg-[#36251c] p-5"
               >
-                <h3 className="font-semibold text-[#f5e6d3]">{card.title}</h3>
+                <h3 className="font-semibold text-[#e8d3b9]">{card.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#e3d2c1]">
                   {card.desc}
                 </p>
