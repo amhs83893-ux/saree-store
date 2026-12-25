@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225-1268-7shades";
+const IMG_VER = "v=20261225-1274";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -96,6 +96,30 @@ const copper1268Variants = [
   },
 ];
 
+const sku1274GreenImages = [
+  "/saree/1274%20-%20Cream%20Green%20Border%20Cotton.jpg",
+  "/saree/1274%20-%20Cream%20Green%20Border%20Cotton%20Back.webp",
+  "/saree/1274%20-%20Cream%20Green%20Border%20Cotton%20CloseUp.webp",
+];
+
+const sku1274LavenderImages = [
+  "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton.jpg",
+  "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton%20Back.webp",
+  "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton%20CloseUp.webp",
+];
+
+const sku1274PinkImages = [
+  "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton.jpg",
+  "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton%20Back.webp",
+  "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton%20CloseUp.webp",
+];
+
+const sku1274SageImages = [
+  "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton.jpg",
+  "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton%20Back.webp",
+  "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton%20CloseUp.webp",
+];
+
 const sku1297LimeImages = [
   "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti.webp",
   "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti%20Back%20View.webp",
@@ -115,6 +139,13 @@ const heroBanners = [
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
+  },
+  {
+    src: sku1274GreenImages[0],
+    alt: "Cream Border Cotton Saree 1274",
+    kicker: "NEW ARRIVAL • SKU 1274 (4 SHADES)",
+    title: "Cream Border Cotton — 1274",
+    subtitle: `Green, Lavender, Pink & Sage Green borders (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
   },
   {
     src: copper1268BottleGreenImages[0],
@@ -277,6 +308,37 @@ const b2bFeatureCards = [
   },
 ];
 
+const sku1274Variants: SareeVariant[] = [
+  {
+    code: "1274-CG",
+    label: "Cream Green Border",
+    swatch: "#4f8a5b",
+    image: sku1274GreenImages[0],
+    images: sku1274GreenImages,
+  },
+  {
+    code: "1274-CL",
+    label: "Cream Lavender Border",
+    swatch: "#9c88c4",
+    image: sku1274LavenderImages[0],
+    images: sku1274LavenderImages,
+  },
+  {
+    code: "1274-CP",
+    label: "Cream Pink Border",
+    swatch: "#d47a9a",
+    image: sku1274PinkImages[0],
+    images: sku1274PinkImages,
+  },
+  {
+    code: "1274-CS",
+    label: "Cream Sage Green Border",
+    swatch: "#7b9b82",
+    image: sku1274SageImages[0],
+    images: sku1274SageImages,
+  },
+];
+
 const sku1297Variants: SareeVariant[] = [
   {
     code: "1297-LG",
@@ -319,6 +381,20 @@ const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 const collections: SareeItem[] = [
+  {
+    id: "cream-cotton-1274",
+    code: "1274-CG",
+    category: "Cotton Silk",
+    badge: "SKU 1274 • 4 Shades",
+    title: "Cream Border Cotton — 1274",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft cream cotton weave with contrast border",
+    borderInfo: "Green, Lavender, Pink & Sage Green borders",
+    note: "4 shades — tap Quick View for Back & CloseUp photos",
+    image: sku1274Variants[0].image,
+    variants: sku1274Variants,
+  },
   {
     id: "copper-zari-1268",
     code: "1268-BG",
@@ -431,6 +507,18 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
+    tag: "Cream Cotton • 1274",
+    title: "Cream Border Cotton",
+    caption: "4 shades • Front, Back & CloseUp.",
+    category: "Cotton Silk" as const,
+    images: [
+      ...sku1274GreenImages,
+      ...sku1274LavenderImages,
+      ...sku1274PinkImages,
+      ...sku1274SageImages,
+    ],
+  },
+  {
     tag: "Copper Zari • 1268",
     title: "Banarasi Floral Buta",
     caption: "All 7 shades rotating • Soft silk weave.",
@@ -443,16 +531,6 @@ const lookbookCards = [
     caption: "Lime & Mint Green • Front, Back & CloseUp.",
     category: "Cotton Silk" as const,
     images: [...sku1297LimeImages, ...sku1297MintImages],
-  },
-  {
-    tag: "Signature Shades",
-    title: "SKU 1133 & 1261 Looms",
-    caption: `Catalog shades rotating • ${LENGTH_INFO}.`,
-    category: "Powerloom" as const,
-    images: [
-      ...sku1261Variants.map((v) => v.image),
-      ...sku1133Variants.map((v) => v.image),
-    ],
   },
 ];
 
@@ -656,6 +734,7 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "cream-cotton-1274": sku1274Variants[0].code,
     "copper-zari-1268": sku1268Variants[0].code,
     "cotton-buti-1297": sku1297Variants[0].code,
     "cs-1133-set": sku1133Variants[0].code,
@@ -1522,7 +1601,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1268, 1297, 1133)..."
+              placeholder="Search saree or code (1274, 1268, 1297)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
