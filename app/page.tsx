@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225-1297";
+const IMG_VER = "v=20261225-1268-7shades";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -37,7 +37,33 @@ const themeLabels: Record<ThemeKey, string> = {
 
 const COPPER_FOLDER = "/saree/Copper%20Zari%20Floral%20Buta%20Banarasi%20Saree";
 
+const copper1268BottleGreenImages = [
+  `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral.jpg`,
+  `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral%20Back.webp`,
+  `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral%20CloseUp.webp`,
+];
+
+const copper1268TealBlueImages = [
+  `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral.jpg`,
+  `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral%20Back.webp`,
+  `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral%20closeUp.webp`,
+];
+
 const copper1268Variants = [
+  {
+    code: "1268-BG",
+    label: "Bottle Green",
+    swatch: "#164232",
+    image: copper1268BottleGreenImages[0],
+    images: copper1268BottleGreenImages,
+  },
+  {
+    code: "1268-TB",
+    label: "Teal Blue",
+    swatch: "#1c6b78",
+    image: copper1268TealBlueImages[0],
+    images: copper1268TealBlueImages,
+  },
   {
     code: "1268-MR",
     label: "Maroon",
@@ -91,18 +117,18 @@ const heroBanners = [
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
   },
   {
+    src: copper1268BottleGreenImages[0],
+    alt: "Copper Zari Floral Buta Banarasi Saree 1268",
+    kicker: "NEW ARRIVAL • SKU 1268 (7 SHADES)",
+    title: "Copper Zari Floral Buta Banarasi",
+    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Bottle Green, Teal Blue, Maroon, Navy, Olive, Purple & Royal Blue.`,
+  },
+  {
     src: sku1297LimeImages[0],
     alt: "Cotton Buti Pink Border Saree 1297",
     kicker: "NEW ARRIVAL • SKU 1297 (2 SHADES)",
     title: "Cotton Buti Pink Border — 1297",
     subtitle: `Fresh Lime Green & Mint Green weaves (${LENGTH_INFO}) with contrast pink border & closeup gallery.`,
-  },
-  {
-    src: copper1268Variants[0].image,
-    alt: "Copper Zari Floral Buta Banarasi Saree 1268",
-    kicker: "NEW ARRIVAL • SKU 1268 (5 SHADES)",
-    title: "Copper Zari Floral Buta Banarasi",
-    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Maroon, Navy, Olive, Purple & Royal Blue.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
@@ -286,12 +312,27 @@ const sku1261Variants: SareeVariant[] = [
   { code: "1261-F", label: "Mustard & Purple", swatch: "#cca035", image: "/saree/saree-mustard-purple.jpg" },
 ];
 
+const all1268Images = copper1268Variants.map((x) => x.image);
 const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
   ...v,
-  images: copper1268Variants.map((x) => x.image),
+  images: v.images?.length ? v.images : all1268Images,
 }));
 
 const collections: SareeItem[] = [
+  {
+    id: "copper-zari-1268",
+    code: "1268-BG",
+    category: "Banarasi Silk",
+    badge: "Copper Zari • 7 Shades",
+    title: "Copper Zari Floral Buta Banarasi — 1268",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft silk Banarasi weave with copper zari floral buta",
+    borderInfo: "Traditional woven border & pallu",
+    note: "7 shades (Bottle Green & Teal Blue with Back/CloseUp views)",
+    image: sku1268Variants[0].image,
+    variants: sku1268Variants,
+  },
   {
     id: "cotton-buti-1297",
     code: "1297-LG",
@@ -305,20 +346,6 @@ const collections: SareeItem[] = [
     note: "Lime Green & Mint Green — tap Quick View for Back & CloseUp photos",
     image: sku1297Variants[0].image,
     variants: sku1297Variants,
-  },
-  {
-    id: "copper-zari-1268",
-    code: "1268-MR",
-    category: "Banarasi Silk",
-    badge: "Copper Zari • 5 Shades",
-    title: "Copper Zari Floral Buta Banarasi — 1268",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft silk Banarasi weave with copper zari floral buta",
-    borderInfo: "Traditional woven border & pallu",
-    note: "5 shades available — tap shade dots or Quick View gallery",
-    image: sku1268Variants[0].image,
-    variants: sku1268Variants,
   },
   {
     id: "powerloom-saree",
@@ -404,18 +431,18 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
+    tag: "Copper Zari • 1268",
+    title: "Banarasi Floral Buta",
+    caption: "All 7 shades rotating • Soft silk weave.",
+    category: "Banarasi Silk" as const,
+    images: copper1268Variants.map((v) => v.image),
+  },
+  {
     tag: "Cotton Buti • 1297",
     title: "Pink Border Cotton Buti",
     caption: "Lime & Mint Green • Front, Back & CloseUp.",
     category: "Cotton Silk" as const,
     images: [...sku1297LimeImages, ...sku1297MintImages],
-  },
-  {
-    tag: "Copper Zari • 1268",
-    title: "Banarasi Floral Buta",
-    caption: "All 5 shades rotating • Soft silk weave.",
-    category: "Banarasi Silk" as const,
-    images: copper1268Variants.map((v) => v.image),
   },
   {
     tag: "Signature Shades",
@@ -629,8 +656,8 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
-    "cotton-buti-1297": sku1297Variants[0].code,
     "copper-zari-1268": sku1268Variants[0].code,
+    "cotton-buti-1297": sku1297Variants[0].code,
     "cs-1133-set": sku1133Variants[0].code,
     "cs-1261-set": sku1261Variants[0].code,
   });
@@ -1495,7 +1522,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1297, 1268, 1133)..."
+              placeholder="Search saree or code (1268, 1297, 1133)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
