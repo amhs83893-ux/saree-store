@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225";
+const IMG_VER = "v=20261225-2";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -42,7 +42,7 @@ const copper1268Variants = [
     code: "1268-BG",
     label: "Bottle Green",
     swatch: "#164232",
-    image: `${COPPER_FOLDER}/Women%27s-Bottle-Green-Banarasi-Soft-Silk-1268.jpg`,
+    image: `${COPPER_FOLDER}/Women-Bottle-Green-Banarasi-Soft-Silk-1268.jpg`,
   },
   {
     code: "1268-MR",
