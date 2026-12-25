@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225-5shades";
+const IMG_VER = "v=20261225-1297";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -70,6 +70,18 @@ const copper1268Variants = [
   },
 ];
 
+const sku1297LimeImages = [
+  "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti.webp",
+  "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti%20Back%20View.webp",
+  "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti%20CloseUp%20View.webp",
+];
+
+const sku1297MintImages = [
+  "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti.webp",
+  "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti%20Back%20view.webp",
+  "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti%20CloseUp%20view.webp",
+];
+
 const heroBanners = [
   {
     src: "/saree/banner-new.png",
@@ -77,6 +89,13 @@ const heroBanners = [
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
+  },
+  {
+    src: sku1297LimeImages[0],
+    alt: "Cotton Buti Pink Border Saree 1297",
+    kicker: "NEW ARRIVAL • SKU 1297 (2 SHADES)",
+    title: "Cotton Buti Pink Border — 1297",
+    subtitle: `Fresh Lime Green & Mint Green weaves (${LENGTH_INFO}) with contrast pink border & closeup gallery.`,
   },
   {
     src: copper1268Variants[0].image,
@@ -232,6 +251,23 @@ const b2bFeatureCards = [
   },
 ];
 
+const sku1297Variants: SareeVariant[] = [
+  {
+    code: "1297-LG",
+    label: "Lime Green",
+    swatch: "#8ab82e",
+    image: sku1297LimeImages[0],
+    images: sku1297LimeImages,
+  },
+  {
+    code: "1297-MG",
+    label: "Mint Green",
+    swatch: "#6bc2a3",
+    image: sku1297MintImages[0],
+    images: sku1297MintImages,
+  },
+];
+
 const sku1133Variants: SareeVariant[] = [
   { code: "1133-A", label: "Rose & Peach", swatch: "#e09f9f", image: "/saree/cs-1133-rose-peach.jpg" },
   { code: "1133-B", label: "Sky & Rust", swatch: "#8fb3c9", image: "/saree/cs-1133-sky-rust.jpg" },
@@ -256,6 +292,20 @@ const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 const collections: SareeItem[] = [
+  {
+    id: "cotton-buti-1297",
+    code: "1297-LG",
+    category: "Cotton Silk",
+    badge: "SKU 1297 • 2 Shades",
+    title: "Pink Border Cotton Buti — 1297",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft cotton silk weave with woven buti motifs",
+    borderInfo: "Contrast pink woven border & matching pallu",
+    note: "Lime Green & Mint Green — tap Quick View for Back & CloseUp photos",
+    image: sku1297Variants[0].image,
+    variants: sku1297Variants,
+  },
   {
     id: "copper-zari-1268",
     code: "1268-MR",
@@ -354,6 +404,13 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
+    tag: "Cotton Buti • 1297",
+    title: "Pink Border Cotton Buti",
+    caption: "Lime & Mint Green • Front, Back & CloseUp.",
+    category: "Cotton Silk" as const,
+    images: [...sku1297LimeImages, ...sku1297MintImages],
+  },
+  {
     tag: "Copper Zari • 1268",
     title: "Banarasi Floral Buta",
     caption: "All 5 shades rotating • Soft silk weave.",
@@ -368,18 +425,6 @@ const lookbookCards = [
     images: [
       ...sku1261Variants.map((v) => v.image),
       ...sku1133Variants.map((v) => v.image),
-    ],
-  },
-  {
-    tag: "Boutique Stock",
-    title: "Linen & Cotton Silk",
-    caption: "Powerloom & linen catalog • Clean border symmetry.",
-    category: "Kashmiri Linen" as const,
-    images: [
-      "/saree/kashmiri-linen.jpeg",
-      "/saree/power-loom-1.jpeg",
-      "/saree/banner_New -1.jpg",
-      "/saree/Silk-saree.jpeg",
     ],
   },
 ];
@@ -584,6 +629,7 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "cotton-buti-1297": sku1297Variants[0].code,
     "copper-zari-1268": sku1268Variants[0].code,
     "cs-1133-set": sku1133Variants[0].code,
     "cs-1261-set": sku1261Variants[0].code,
@@ -1449,7 +1495,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1268, 1133, 1261)..."
+              placeholder="Search saree or code (1297, 1268, 1133)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
@@ -2073,7 +2119,7 @@ export default function HomePage() {
                           >
                             <img
                               src={withImgVer(src)}
-                              alt={`Shade ${i + 1}`}
+                              alt={`View ${i + 1}`}
                               onError={(e) => {
                                 e.currentTarget.onerror = null;
                                 e.currentTarget.src =
