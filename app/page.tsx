@@ -86,6 +86,7 @@ const heroBanners = [
 type SareeVariant = {
   code: string;
   label: string;
+  swatch: string;
   image: string;
 };
 
@@ -154,60 +155,41 @@ const emptyWholesaleForm: WholesaleForm = {
   notes: "",
 };
 
-const cardAccent: Record<string, { badge: string; button: string }> = {
-  "1133-E": {
-    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
-    button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
-  },
-  "1133-F": {
-    badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
-    button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
-  },
-};
-
 const b2bFeatureCards = [
   {
     title: "MOQ & Set Options",
     desc: "Assorted color sets and volume slabs quoted on WhatsApp based on quantity.",
-    boxClass: "border-[#5a3f32] bg-[#36251c]",
-    titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Custom Shade Weaving",
     desc: "Border, pallu, and shade coordination for boutiques and repeat B2B buyers.",
-    boxClass: "border-[#5a3f32] bg-[#36251c]",
-    titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Transport & Courier",
     desc: "Single-piece courier for retail; transport/parcel dispatch for bulk orders (shipping charges apply).",
-    boxClass: "border-[#5a3f32] bg-[#36251c]",
-    titleClass: "text-[#f5e6d3]",
   },
   {
     title: "Prepaid UPI & Razorpay",
     desc: "Direct UPI checkout, Razorpay popup, optional QR code, and reseller billing.",
-    boxClass: "border-[#5a3f32] bg-[#36251c]",
-    titleClass: "text-[#f5e6d3]",
   },
 ];
 
 const sku1133Variants: SareeVariant[] = [
-  { code: "1133-A", label: "Rose & Peach", image: "/saree/cs-1133-rose-peach.jpg" },
-  { code: "1133-B", label: "Sky & Rust", image: "/saree/cs-1133-sky-rust.jpg" },
-  { code: "1133-C", label: "Mustard & Rose", image: "/saree/cs-1133-mustard-rose.jpg" },
-  { code: "1133-D", label: "Rust & Sky", image: "/saree/cs-1133-rust-sky.jpg" },
-  { code: "1133-E", label: "Pista & Rose", image: "/saree/cs-1133-pista-rose.jpg" },
-  { code: "1133-F", label: "Berry & Pista", image: "/saree/cs-1133-berry-pista.jpg" },
+  { code: "1133-A", label: "Rose & Peach", swatch: "#e09f9f", image: "/saree/cs-1133-rose-peach.jpg" },
+  { code: "1133-B", label: "Sky & Rust", swatch: "#8fb3c9", image: "/saree/cs-1133-sky-rust.jpg" },
+  { code: "1133-C", label: "Mustard & Rose", swatch: "#d4a843", image: "/saree/cs-1133-mustard-rose.jpg" },
+  { code: "1133-D", label: "Rust & Sky", swatch: "#b55d3d", image: "/saree/cs-1133-rust-sky.jpg" },
+  { code: "1133-E", label: "Pista & Rose", swatch: "#9cb89c", image: "/saree/cs-1133-pista-rose.jpg" },
+  { code: "1133-F", label: "Berry & Pista", swatch: "#8a3b58", image: "/saree/cs-1133-berry-pista.jpg" },
 ];
 
 const sku1261Variants: SareeVariant[] = [
-  { code: "1261-A", label: "Lavender & Teal", image: "/saree/saree-lavender-teal.jpg" },
-  { code: "1261-B", label: "Rose Pink & Teal", image: "/saree/saree-rose-teal.jpg" },
-  { code: "1261-C", label: "Dusty Rose & Purple", image: "/saree/saree-dusty-rose-purple.jpg" },
-  { code: "1261-D", label: "Pistachio Green & Purple", image: "/saree/saree-pista-purple.jpg" },
-  { code: "1261-E", label: "Royal Blue & Purple", image: "/saree/saree-royal-blue-purple.jpg" },
-  { code: "1261-F", label: "Mustard & Purple", image: "/saree/saree-mustard-purple.jpg" },
+  { code: "1261-A", label: "Lavender & Teal", swatch: "#9a86b8", image: "/saree/saree-lavender-teal.jpg" },
+  { code: "1261-B", label: "Rose Pink & Teal", swatch: "#d97a96", image: "/saree/saree-rose-teal.jpg" },
+  { code: "1261-C", label: "Dusty Rose & Purple", swatch: "#b87a8a", image: "/saree/saree-dusty-rose-purple.jpg" },
+  { code: "1261-D", label: "Pistachio Green & Purple", swatch: "#97b387", image: "/saree/saree-pista-purple.jpg" },
+  { code: "1261-E", label: "Royal Blue & Purple", swatch: "#36569c", image: "/saree/saree-royal-blue-purple.jpg" },
+  { code: "1261-F", label: "Mustard & Purple", swatch: "#cca035", image: "/saree/saree-mustard-purple.jpg" },
 ];
 
 const collections: SareeItem[] = [
@@ -273,7 +255,7 @@ const collections: SareeItem[] = [
     lengthInfo: "5.5m + Blouse Piece",
     fabric: "Soft cotton-silk weave with subtle motifs",
     borderInfo: "Zari border with pallu & tassels",
-    note: "6 shades available inside — click to select your color before ordering",
+    note: "Switch shades directly below or tap to zoom",
     image: sku1133Variants[0].image,
     variants: sku1133Variants,
   },
@@ -287,7 +269,7 @@ const collections: SareeItem[] = [
     lengthInfo: "5.5m + Blouse Piece",
     fabric: "Powerloom weave with contrast zari border",
     borderInfo: "Woven pallu with tassels",
-    note: "6 shades available — click to choose color before ordering",
+    note: "Switch shades directly below or tap to zoom",
     image: sku1261Variants[0].image,
     variants: sku1261Variants,
   },
@@ -483,6 +465,11 @@ export default function HomePage() {
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
+  const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "cs-1133-set": sku1133Variants[0].code,
+    "cs-1261-set": sku1261Variants[0].code,
+  });
+
   const [quickViewSaree, setQuickViewSaree] = useState<SareeItem | null>(null);
   const [selectedVariantCode, setSelectedVariantCode] = useState<string | null>(
     null
@@ -545,11 +532,18 @@ export default function HomePage() {
     return matchesCategory && matchesSearch;
   });
 
-  function resolveItemWithVariant(item: SareeItem): SareeItem {
+  function resolveItemWithVariant(
+    item: SareeItem,
+    overrideCode?: string | null
+  ): SareeItem {
     if (!item.variants?.length) return item;
+    const code =
+      overrideCode ??
+      selectedVariantCode ??
+      cardVariantMap[item.id] ??
+      item.variants[0].code;
     const chosen =
-      item.variants.find((v) => v.code === selectedVariantCode) ??
-      item.variants[0];
+      item.variants.find((v) => v.code === code) ?? item.variants[0];
     return {
       ...item,
       code: chosen.code,
@@ -558,8 +552,8 @@ export default function HomePage() {
     };
   }
 
-  function addToBag(item: SareeItem) {
-    const resolved = resolveItemWithVariant(item);
+  function addToBag(item: SareeItem, overrideCode?: string | null) {
+    const resolved = resolveItemWithVariant(item, overrideCode);
     const key = `${resolved.id}-${resolved.code}`;
     setBagEntries((prev) => {
       const existing = prev.find((e) => e.key === key);
@@ -582,11 +576,13 @@ export default function HomePage() {
 
   function openQuickView(item: SareeItem) {
     setQuickViewSaree(item);
-    setSelectedVariantCode(item.variants?.[0]?.code ?? null);
+    setSelectedVariantCode(
+      cardVariantMap[item.id] ?? item.variants?.[0]?.code ?? null
+    );
   }
 
-  function openOrderModal(item: SareeItem) {
-    const finalItem = resolveItemWithVariant(item);
+  function openOrderModal(item: SareeItem, overrideCode?: string | null) {
+    const finalItem = resolveItemWithVariant(item, overrideCode);
     setQuickViewSaree(null);
     setBagOpen(false);
     setIsBagCheckout(false);
@@ -792,7 +788,7 @@ export default function HomePage() {
           name: orderForm.fullName,
           contact: orderForm.callingNo,
         },
-        theme: { color: "#12100f" },
+        theme: { color: "#2b1d16" },
         handler: (response: { razorpay_payment_id?: string }) => {
           const updatedForm = {
             ...orderForm,
@@ -849,7 +845,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
-      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#ede3d8]">
+      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#e8d3b9]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
         GST 5% (HSN 5407) &nbsp;•&nbsp; PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD
         BAZAR, MAU ({PICKUP_PINCODE})
@@ -861,11 +857,11 @@ export default function HomePage() {
             <a href="#collections" className="transition hover:text-[#2b1d16]">
               Collections
             </a>
+            <a href="#craft-story" className="transition hover:text-[#2b1d16]">
+              Craft
+            </a>
             <a href="#wholesale-b2b" className="transition hover:text-[#2b1d16]">
               Wholesale
-            </a>
-            <a href="#our-craft" className="transition hover:text-[#2b1d16]">
-              Our Loom
             </a>
           </nav>
 
@@ -876,7 +872,7 @@ export default function HomePage() {
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#7c5c4b]">
+            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#8c7362]">
               SAREE ATELIER • MAU
             </p>
           </div>
@@ -892,7 +888,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={() => openWholesaleModal("ALL")}
-              className="hidden rounded-sm border border-[#2b1d16]/30 bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:border-[#2b1d16] hover:bg-[#2b1d16] hover:text-[#f5e6d3] sm:inline-block"
+              className="hidden rounded-sm border border-[#c8a97e] bg-transparent px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#2b1d16] transition hover:bg-[#2b1d16] hover:text-[#f5e6d3] sm:inline-block"
             >
               B2B Quote
             </button>
@@ -901,7 +897,7 @@ export default function HomePage() {
       </header>
 
       {bagToast && (
-        <div className="fixed top-20 right-5 z-40 rounded-sm bg-[#2b1d16] px-4 py-2.5 text-xs font-medium text-[#f5e6d3] shadow-lg">
+        <div className="fixed top-20 right-5 z-40 rounded-sm border border-[#c8a97e]/50 bg-[#2b1d16] px-4 py-2.5 text-xs font-medium text-[#f5e6d3] shadow-lg">
           {bagToast}
         </div>
       )}
@@ -955,7 +951,7 @@ export default function HomePage() {
               <button
                 type="button"
                 onClick={() => openWholesaleModal("ALL")}
-                className="rounded-sm border border-[#f5e6d3]/65 bg-transparent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#2b1d16]/40"
+                className="rounded-sm border border-[#e8d3b9]/75 bg-transparent px-6 py-3 text-[11px] font-medium uppercase tracking-[0.2em] text-[#f5e6d3] transition hover:border-[#f5e6d3] hover:bg-[#2b1d16]/40"
               >
                 Wholesale / B2B
               </button>
@@ -971,7 +967,7 @@ export default function HomePage() {
                 aria-label={`Banner ${index + 1}`}
                 className={
                   index === activeBanner
-                    ? "h-1.5 w-8 rounded-full bg-[#f5e6d3] transition-all"
+                    ? "h-1.5 w-8 rounded-full bg-[#e8d3b9] transition-all"
                     : "h-1.5 w-1.5 rounded-full bg-[#f5e6d3]/45 transition-all hover:bg-[#f5e6d3]/80"
                 }
               />
@@ -1018,7 +1014,7 @@ export default function HomePage() {
       </section>
 
       <section className="mx-auto max-w-4xl px-6 pt-16 pb-6 text-center">
-        <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-[#8c7362]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.35em] text-[#9b7c58]">
           — The Edit —
         </p>
         <h2 className="mt-3 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-5xl">
@@ -1036,7 +1032,7 @@ export default function HomePage() {
       >
         <div className="mb-8 flex flex-col justify-between gap-5 border-b border-[#e6dfd3] pb-6 md:flex-row md:items-end">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#8c7362]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#9b7c58]">
               Curated Selection
             </p>
             <h2 className="mt-1 font-[family-name:var(--font-playfair)] text-3xl font-semibold text-[#2b1d16] sm:text-4xl">
@@ -1074,17 +1070,20 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {visibleItems.map((item) => {
-            const accent = cardAccent[item.code] ?? {
-              badge: "border border-[#dfd5c5] bg-[#f7f5f0]/95 text-[#2b1d16]",
-              button: "bg-[#2b1d16] hover:bg-[#3d291f] text-[#f5e6d3]",
-            };
+            const activeCode = cardVariantMap[item.id] ?? item.code;
+            const activeVariant =
+              item.variants?.find((v) => v.code === activeCode) ??
+              item.variants?.[0] ??
+              null;
+            const displayImage = activeVariant?.image ?? item.image;
+            const displayCode = activeVariant?.code ?? item.code;
 
             return (
               <article
                 key={item.id}
-                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white transition duration-300 hover:border-[#b89f82]"
+                className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[#e6dfd3] bg-white shadow-[0_6px_24px_rgba(43,29,22,0.04)] transition duration-300 hover:-translate-y-0.5 hover:border-[#c8a97e]"
               >
                 <div>
                   <button
@@ -1094,16 +1093,14 @@ export default function HomePage() {
                     aria-label={`Quick view ${item.title}`}
                   >
                     <img
-                      src={item.image}
+                      src={displayImage}
                       alt={item.title}
                       onError={(e) => {
                         e.currentTarget.src = "/saree/Silk-saree.jpeg";
                       }}
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                     />
-                    <span
-                      className={`absolute top-3 left-3 rounded-sm px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] ${accent.badge}`}
-                    >
+                    <span className="absolute top-3 left-3 rounded-sm border border-[#e6dfd3] bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
                       {item.badge}
                     </span>
                     <span className="absolute right-3 bottom-3 rounded-sm border border-[#f5e6d3]/30 bg-[#1f140f]/80 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#f5e6d3] opacity-0 transition group-hover:opacity-100">
@@ -1112,8 +1109,8 @@ export default function HomePage() {
                   </button>
 
                   <div className="p-5">
-                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#8c7362]">
-                      {item.code} • {item.lengthInfo}
+                    <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#9b7c58]">
+                      {displayCode} • {item.lengthInfo}
                     </p>
                     <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-semibold text-[#2b1d16]">
                       {item.title}
@@ -1121,34 +1118,66 @@ export default function HomePage() {
                     <p className="mt-1 text-sm font-semibold text-[#2b1d16]">
                       ₹{item.price}{" "}
                       <span className="text-xs font-normal text-[#7c5c4b]">
-                        + shipping
+                        + shipping • GST 5%
                       </span>
                     </p>
-                    <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
+
+                    {item.variants && (
+                      <div className="mt-3 flex items-center gap-2">
+                        {item.variants.map((v) => {
+                          const selected = v.code === displayCode;
+                          return (
+                            <button
+                              key={v.code}
+                              type="button"
+                              title={`${v.code} — ${v.label}`}
+                              aria-label={`${v.code} — ${v.label}`}
+                              onClick={() =>
+                                setCardVariantMap((prev) => ({
+                                  ...prev,
+                                  [item.id]: v.code,
+                                }))
+                              }
+                              style={{ backgroundColor: v.swatch }}
+                              className={
+                                selected
+                                  ? "h-5 w-5 rounded-full ring-2 ring-[#2b1d16] ring-offset-2 transition"
+                                  : "h-5 w-5 rounded-full border border-black/15 opacity-80 transition hover:opacity-100"
+                              }
+                            />
+                          );
+                        })}
+                        <span className="ml-1 truncate text-[11px] text-[#6d5446]">
+                          {activeVariant?.label}
+                        </span>
+                      </div>
+                    )}
+
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#5c463b]">
                       {item.note}
                     </p>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 gap-1.5 border-t border-[#efe9df] p-3.5">
+                <div className="grid grid-cols-3 gap-1.5 border-t border-[#efe9df] bg-[#fbf9f5] p-3.5">
                   <button
                     type="button"
-                    onClick={() => openOrderModal(item)}
-                    className={`rounded-sm px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] transition ${accent.button}`}
+                    onClick={() => openOrderModal(item, displayCode)}
+                    className="rounded-sm bg-[#2b1d16] px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#f5e6d3] transition hover:bg-[#3d291f]"
                   >
                     Order
                   </button>
                   <button
                     type="button"
-                    onClick={() => addToBag(item)}
-                    className="rounded-sm border border-[#2b1d16]/35 px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f7f5f0]"
+                    onClick={() => addToBag(item, displayCode)}
+                    className="rounded-sm border border-[#2b1d16]/35 bg-white px-2 py-2.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#2b1d16] transition hover:bg-[#f7f5f0]"
                   >
                     + Bag
                   </button>
                   <button
                     type="button"
                     onClick={() => openWholesaleModal(item)}
-                    className="rounded-sm border border-[#dfd5c5] px-2 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5c463b] transition hover:border-[#2b1d16] hover:text-[#2b1d16]"
+                    className="rounded-sm border border-[#dfd5c5] bg-white px-2 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5c463b] transition hover:border-[#2b1d16] hover:text-[#2b1d16]"
                   >
                     B2B
                   </button>
@@ -1156,6 +1185,50 @@ export default function HomePage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section
+        id="craft-story"
+        className="border-y border-[#e6dfd3] bg-[#f1ece2] px-4 py-14 sm:px-8"
+      >
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-3">
+          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
+              01 • Weave Integrity
+            </p>
+            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+              Exact Shade &amp; Border
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
+              Every SKU 1133 &amp; 1261 catalog shade matches our powerloom border,
+              pallu, and tassel finish so buyers receive what they see.
+            </p>
+          </div>
+          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
+              02 • Transparent Billing
+            </p>
+            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+              5% GST • HSN 5407
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
+              Registered powerloom unit in Khairabad Bazar, Mohamdabad Gohna,
+              Mau — prepaid retail &amp; reseller-ready dispatch.
+            </p>
+          </div>
+          <div className="rounded-sm border border-[#e2d7c5] bg-[#fbf9f5] p-6">
+            <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9b7c58]">
+              03 • Pan-India Logistics
+            </p>
+            <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+              Shiprocket &amp; Parcel
+            </h3>
+            <p className="mt-2 text-xs leading-relaxed text-[#5c463b]">
+              Instant pincode rate checks for single-piece retail and transport
+              lot dispatches for boutique buyers.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -1186,11 +1259,9 @@ export default function HomePage() {
             {b2bFeatureCards.map((card) => (
               <div
                 key={card.title}
-                className={`rounded-sm border p-5 ${card.boxClass}`}
+                className="rounded-sm border border-[#5a3f32] bg-[#36251c] p-5"
               >
-                <h3 className={`font-semibold ${card.titleClass}`}>
-                  {card.title}
-                </h3>
+                <h3 className="font-semibold text-[#f5e6d3]">{card.title}</h3>
                 <p className="mt-2 text-xs leading-relaxed text-[#e3d2c1]">
                   {card.desc}
                 </p>
@@ -1491,7 +1562,7 @@ export default function HomePage() {
                   <button
                     type="button"
                     onClick={() => {
-                      addToBag(quickViewSaree);
+                      addToBag(quickViewSaree, selectedVariantCode);
                       setQuickViewSaree(null);
                     }}
                     className="rounded-sm border border-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.14em]"
@@ -1500,7 +1571,7 @@ export default function HomePage() {
                   </button>
                   <button
                     type="button"
-                    onClick={() => openOrderModal(quickViewSaree)}
+                    onClick={() => openOrderModal(quickViewSaree, selectedVariantCode)}
                     className="rounded-sm bg-[#2b1d16] py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#f5e6d3]"
                   >
                     Order Now
