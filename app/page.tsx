@@ -854,7 +854,7 @@ export default function HomePage() {
 
   return (
     <main className="min-h-screen bg-[#f7f5f0] text-[#2b1d16]">
-      <div className="bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#e8d3b9]">
+      <div className="border-b border-[#c8a97e]/30 bg-[#2b1d16] px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.26em] text-[#e8d3b9]">
         DIRECT FROM LOOM &nbsp;•&nbsp; RETAIL ₹{PRICE_PER_SAREE} &nbsp;•&nbsp;
         GST 5% (HSN 5407) &nbsp;•&nbsp; PREPAID ONLY &nbsp;•&nbsp; KHAIRABAD
         BAZAR, MAU ({PICKUP_PINCODE})
@@ -877,11 +877,11 @@ export default function HomePage() {
           <div className="col-span-2 md:col-span-1 md:text-center">
             <a
               href="#"
-              className="font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.14em] text-[#2b1d16] sm:text-2xl"
+              className="inline-block border-b border-[#c8a97e] pb-0.5 font-[family-name:var(--font-playfair)] text-xl font-bold tracking-[0.14em] text-[#2b1d16] sm:text-2xl"
             >
               SHRI SHARDA SAREE
             </a>
-            <p className="text-[9px] font-medium uppercase tracking-[0.34em] text-[#9b7c58]">
+            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.34em] text-[#9b7c58]">
               ROYAL LOOM • MAU
             </p>
           </div>
@@ -939,8 +939,31 @@ export default function HomePage() {
             ))}
           </div>
 
-          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-12 sm:pb-0">
-            <div className="max-w-xl rounded-sm border border-[#c8a97e]/35 bg-[#1b120d]/45 p-6 backdrop-blur-[2px] sm:p-8">
+          <button
+            type="button"
+            aria-label="Previous banner"
+            onClick={() =>
+              setActiveBanner(
+                (prev) => (prev - 1 + heroBanners.length) % heroBanners.length
+              )
+            }
+            className="absolute top-1/2 left-3 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e8d3b9]/45 bg-[#1b120d]/60 text-white transition hover:border-[#e8d3b9] sm:flex"
+          >
+            ‹
+          </button>
+          <button
+            type="button"
+            aria-label="Next banner"
+            onClick={() =>
+              setActiveBanner((prev) => (prev + 1) % heroBanners.length)
+            }
+            className="absolute top-1/2 right-3 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#e8d3b9]/45 bg-[#1b120d]/60 text-white transition hover:border-[#e8d3b9] sm:flex"
+          >
+            ›
+          </button>
+
+          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-7xl flex-col justify-end px-6 pb-14 sm:justify-center sm:px-14 sm:pb-0">
+            <div className="max-w-xl rounded-sm border border-[#c8a97e]/40 bg-[#1b120d]/55 p-6 backdrop-blur-[3px] sm:p-8">
               <p className="text-[11px] font-medium uppercase tracking-[0.28em] text-[#e8d3b9]">
                 {currentBanner.kicker}
               </p>
@@ -1036,14 +1059,14 @@ export default function HomePage() {
                   .getElementById("collections")
                   ?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="group relative h-64 overflow-hidden rounded-sm border border-[#c8a97e]/60 bg-[#2b1d16] text-left"
+              className="group relative h-64 overflow-hidden rounded-sm border border-[#c8a97e]/65 bg-[#2b1d16] text-left shadow-[0_10px_28px_rgba(43,29,22,0.08)]"
             >
               <img
                 src={card.image}
                 alt={card.title}
                 className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#1b120d]/90 via-[#1b120d]/35 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1b120d]/92 via-[#1b120d]/35 to-transparent" />
               <div className="absolute right-5 bottom-5 left-5 text-white">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#e8d3b9]">
                   {card.tag}
@@ -1148,6 +1171,9 @@ export default function HomePage() {
                     <span className="absolute top-3 left-3 rounded-sm border border-[#c8a97e]/70 bg-[#f7f5f0]/95 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.16em] text-[#2b1d16]">
                       {item.badge}
                     </span>
+                    <span className="absolute top-3 right-3 rounded-sm bg-[#1f140f]/80 px-2 py-1 text-[9px] font-medium uppercase tracking-[0.14em] text-[#e8d3b9]">
+                      {item.lengthInfo}
+                    </span>
                     <span className="absolute right-3 bottom-3 rounded-sm border border-[#e8d3b9]/45 bg-[#1f140f]/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[#e8d3b9] opacity-0 transition group-hover:opacity-100">
                       {item.variants?.length ? "6 Shades" : "Quick View"}
                     </span>
@@ -1235,6 +1261,18 @@ export default function HomePage() {
               </article>
             );
           })}
+        </div>
+      </section>
+
+      <section className="border-y border-[#c8a97e]/45 bg-[#36251c] px-4 py-10 text-center text-[#f5e6d3] sm:px-8">
+        <div className="mx-auto max-w-3xl">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.3em] text-[#e8d3b9]">
+            Khairabad Bazar, Mau • HSN 5407
+          </p>
+          <p className="mt-2 font-[family-name:var(--font-playfair)] text-2xl font-medium italic sm:text-3xl">
+            &ldquo;Honest powerloom weaves, faithful shades, and direct dispatch
+            from our loom to your doorstep.&rdquo;
+          </p>
         </div>
       </section>
 
