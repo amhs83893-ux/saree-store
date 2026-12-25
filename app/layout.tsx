@@ -1,34 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 const playfair = Playfair_Display({
-  variable: "--font-playfair",
   subsets: ["latin"],
+  variable: "--font-playfair",
   weight: ["500", "600", "700"],
 });
 
-export const metadata: Metadata = {
-  title: "Shri Sharda Saree",
-  description:
-    "Powerloom sarees, retail ₹699, and B2B wholesale dispatch from Khairabad Bazar, Mau, UP.",
-};
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  weight: ["400", "500", "600", "700"],
+});
 
-const WHATSAPP_HREF =
-  "https://wa.me/919236760668?text=" +
-  encodeURIComponent(
-    "Namaste Shri Sharda Saree, mujhe saree collection / wholesale ke baare mein jaankari chahiye."
-  );
+export const metadata: Metadata = {
+  title: "Shri Sharda Saree | Royal Loom • Mau",
+  description:
+    "Direct powerloom sarees (6.1m saree + 0.8m blouse), prepaid retail, order tracking, and B2B wholesale from Khairabad Bazar, Mau.",
+};
 
 export default function RootLayout({
   children,
@@ -36,22 +26,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-theme="royal-maroon">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased min-h-screen flex flex-col bg-[#f7f5f0]`}
+        className={`${playfair.variable} ${inter.variable} min-h-screen bg-[var(--bg-page)] font-[family-name:var(--font-inter)] text-[var(--text-main)] antialiased`}
       >
-        <div className="flex-1">{children}</div>
-
-        {/* Floating WhatsApp Button */}
-        <a
-          href={WHATSAPP_HREF}
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with us on WhatsApp"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-2 rounded-full bg-emerald-600 px-4 py-3 text-sm font-medium text-white shadow-lg transition hover:bg-emerald-700"
-        >
-          <span>Chat with us</span>
-        </a>
+        {children}
       </body>
     </html>
   );
