@@ -29,6 +29,47 @@ const themeLabels: Record<ThemeKey, string> = {
   "emerald-gold": "Emerald",
 };
 
+const COPPER_FOLDER = "/saree/Copper%20Zari%20Floral%20Buta%20Banarasi%20Saree";
+
+const copper1268Variants = [
+  {
+    code: "1268-BG",
+    label: "Bottle Green",
+    swatch: "#164232",
+    image: `${COPPER_FOLDER}/Women%27s-Bottle-Green-Banarasi-Soft-Silk-1268.jpg`,
+  },
+  {
+    code: "1268-MR",
+    label: "Maroon",
+    swatch: "#5a141c",
+    image: `${COPPER_FOLDER}/Women%27s-Maroon-Banarasi-Soft-Silk-1268.jpg`,
+  },
+  {
+    code: "1268-NB",
+    label: "Navy Blue",
+    swatch: "#192b52",
+    image: `${COPPER_FOLDER}/Women%27s-Navy-Blue-Banarasi-Soft-Silk-1268.jpg`,
+  },
+  {
+    code: "1268-OG",
+    label: "Olive Green",
+    swatch: "#5b6336",
+    image: `${COPPER_FOLDER}/Women%27s-Olive-Green-Banarasi-Soft-Silk-1268.jpg`,
+  },
+  {
+    code: "1268-PR",
+    label: "Purple",
+    swatch: "#4d235c",
+    image: `${COPPER_FOLDER}/Women%27s-Purple-Banarasi-Soft-Silk-1268.jpg`,
+  },
+  {
+    code: "1268-RB",
+    label: "Royal Blue",
+    swatch: "#24479e",
+    image: `${COPPER_FOLDER}/Women%27s-Royal-Blue-Banarasi-Soft-Silk-1268.jpg`,
+  },
+];
+
 const heroBanners = [
   {
     src: "/saree/banner-new.png",
@@ -36,6 +77,13 @@ const heroBanners = [
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
+  },
+  {
+    src: copper1268Variants[0].image,
+    alt: "Copper Zari Floral Buta Banarasi Saree 1268",
+    kicker: "NEW ARRIVAL • SKU 1268 (6 SHADES)",
+    title: "Copper Zari Floral Buta Banarasi",
+    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Bottle Green, Maroon, Navy, Olive, Purple & Royal Blue.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
@@ -67,13 +115,6 @@ const heroBanners = [
     subtitle:
       "Traditional motifs for gatherings, celebrations, and reseller catalogs.",
   },
-  {
-    src: "/saree/Silk-saree.jpeg",
-    alt: "Cotton Silk Saree",
-    kicker: "COTTON SILK • SKU 1133 & 1261",
-    title: "Subtle Sheen, Easy Drape",
-    subtitle: "Blended weave that holds pleats neatly from morning to evening.",
-  },
 ];
 
 type SareeVariant = {
@@ -81,6 +122,7 @@ type SareeVariant = {
   label: string;
   swatch: string;
   image: string;
+  images?: string[];
 };
 
 type SareeItem = {
@@ -208,7 +250,26 @@ const sku1261Variants: SareeVariant[] = [
   { code: "1261-F", label: "Mustard & Purple", swatch: "#cca035", image: "/saree/saree-mustard-purple.jpg" },
 ];
 
+const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
+  ...v,
+  images: copper1268Variants.map((x) => x.image),
+}));
+
 const collections: SareeItem[] = [
+  {
+    id: "copper-zari-1268",
+    code: "1268-BG",
+    category: "Banarasi Silk",
+    badge: "Copper Zari • 6 Shades",
+    title: "Copper Zari Floral Buta Banarasi — 1268",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft silk Banarasi weave with copper zari floral buta",
+    borderInfo: "Traditional woven border & pallu",
+    note: "6 shades available — tap shade dots or Quick View gallery",
+    image: sku1268Variants[0].image,
+    variants: sku1268Variants,
+  },
   {
     id: "powerloom-saree",
     code: "SSS-PL-699",
@@ -293,20 +354,16 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
-    tag: "Festive Edit",
-    title: "Banarasi & Silk Drapes",
-    caption: "Catalog shades rotating live • Rich zari borders & pallu.",
+    tag: "Copper Zari • 1268",
+    title: "Banarasi Floral Buta",
+    caption: "All 6 shades rotating • Soft silk weave.",
     category: "Banarasi Silk" as const,
-    images: [
-      "/saree/Maroon_Silk_Saree.jpg",
-      "/saree/Silk-saree.jpeg",
-      ...sku1133Variants.map((v) => v.image),
-    ],
+    images: copper1268Variants.map((v) => v.image),
   },
   {
     tag: "Signature Shades",
     title: "SKU 1133 & 1261 Looms",
-    caption: `All 12 catalog shades rotating • ${LENGTH_INFO}.`,
+    caption: `Catalog shades rotating • ${LENGTH_INFO}.`,
     category: "Powerloom" as const,
     images: [
       ...sku1261Variants.map((v) => v.image),
@@ -527,6 +584,7 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "copper-zari-1268": sku1268Variants[0].code,
     "cs-1133-set": sku1133Variants[0].code,
     "cs-1261-set": sku1261Variants[0].code,
   });
@@ -535,6 +593,7 @@ export default function HomePage() {
   const [selectedVariantCode, setSelectedVariantCode] = useState<string | null>(
     null
   );
+  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
 
   const [bagEntries, setBagEntries] = useState<BagEntry[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
@@ -689,6 +748,7 @@ export default function HomePage() {
     setSelectedVariantCode(
       cardVariantMap[item.id] ?? item.variants?.[0]?.code ?? null
     );
+    setActiveGalleryIdx(0);
   }
 
   function openOrderModal(item: SareeItem, overrideCode?: string | null) {
@@ -1387,7 +1447,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1133, 1261)..."
+              placeholder="Search saree or code (1268, 1133, 1261)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
@@ -1449,7 +1509,7 @@ export default function HomePage() {
                       {item.lengthInfo}
                     </span>
                     <span className="absolute right-3 bottom-3 rounded-sm border border-[var(--accent-soft)]/50 bg-black/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--accent-soft)] opacity-0 transition group-hover:opacity-100">
-                      {item.variants?.length ? "6 Shades" : "Quick View"}
+                      {item.variants?.length ? "6 Shades Gallery" : "Quick View"}
                     </span>
                   </button>
 
@@ -1983,14 +2043,53 @@ export default function HomePage() {
             </div>
 
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
-              <img
-                src={activeQuickVariant?.image || quickViewSaree.image}
-                alt={quickViewSaree.title}
-                onError={(e) => {
-                  e.currentTarget.src = "/saree/Silk-saree.jpeg";
-                }}
-                className="aspect-[3/4] w-full rounded-sm object-cover object-top"
-              />
+              {(() => {
+                const gallery = activeQuickVariant?.images?.length
+                  ? activeQuickVariant.images
+                  : [activeQuickVariant?.image || quickViewSaree.image];
+                const mainImg = gallery[activeGalleryIdx] || gallery[0];
+
+                return (
+                  <div className="flex gap-2.5">
+                    {gallery.length > 1 && (
+                      <div className="flex w-14 shrink-0 flex-col gap-1.5 overflow-y-auto">
+                        {gallery.map((src, i) => (
+                          <button
+                            key={`${src}-${i}`}
+                            type="button"
+                            onClick={() => setActiveGalleryIdx(i)}
+                            className={`overflow-hidden rounded-sm border ${
+                              activeGalleryIdx === i
+                                ? "border-[var(--dark-panel)] ring-2 ring-[var(--dark-panel)]"
+                                : "border-[#dfd5c5]"
+                            }`}
+                          >
+                            <img
+                              src={src}
+                              alt={`Shade ${i + 1}`}
+                              onError={(e) => {
+                                e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                              }}
+                              className="aspect-[3/4] w-full object-cover object-top"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                    <div className="flex-1 overflow-hidden rounded-sm bg-[#f4f1ea]">
+                      <img
+                        src={mainImg}
+                        alt={quickViewSaree.title}
+                        onError={(e) => {
+                          e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                        }}
+                        className="aspect-[3/4] w-full object-cover object-top"
+                      />
+                    </div>
+                  </div>
+                );
+              })()}
+
               <div className="space-y-4 text-sm">
                 <p className="font-semibold">₹{quickViewSaree.price} + shipping</p>
                 <p>{quickViewSaree.fabric}</p>
@@ -2004,7 +2103,10 @@ export default function HomePage() {
                         <button
                           key={v.code}
                           type="button"
-                          onClick={() => setSelectedVariantCode(v.code)}
+                          onClick={() => {
+                            setSelectedVariantCode(v.code);
+                            setActiveGalleryIdx(0);
+                          }}
                           className={`rounded-sm border px-2.5 py-1.5 text-xs ${
                             activeQuickVariant?.code === v.code
                               ? "border-[var(--dark-panel)] bg-[var(--dark-panel)] text-[var(--accent-soft)]"
