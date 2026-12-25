@@ -20,6 +20,12 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
+const IMG_VER = "v=20261225";
+
+function withImgVer(src: string) {
+  if (!src) return src;
+  return `${src}${src.includes("?") ? "&" : "?"}${IMG_VER}`;
+}
 
 type ThemeKey = "ivory-zari" | "royal-maroon" | "emerald-gold";
 
@@ -1233,10 +1239,11 @@ export default function HomePage() {
                 className="relative h-[470px] w-full shrink-0 sm:h-[560px] lg:h-[600px]"
               >
                 <img
-                  src={banner.src}
+                  src={withImgVer(banner.src)}
                   alt={banner.alt}
                   onError={(e) => {
-                    e.currentTarget.src = "/saree/banner-new.png";
+                    e.currentTarget.onerror = null;
+                    e.currentTarget.src = withImgVer("/saree/banner-new.png");
                   }}
                   className="h-full w-full object-cover object-top"
                 />
@@ -1371,10 +1378,11 @@ export default function HomePage() {
                   className="h-full w-full text-left"
                 >
                   <img
-                    src={currentImg}
+                    src={withImgVer(currentImg)}
                     alt={card.title}
                     onError={(e) => {
-                      e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = withImgVer("/saree/Silk-saree.jpeg");
                     }}
                     className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
                   />
@@ -1495,10 +1503,11 @@ export default function HomePage() {
                     aria-label={`Quick view ${item.title}`}
                   >
                     <img
-                      src={displayImage}
+                      src={withImgVer(displayImage)}
                       alt={item.title}
                       onError={(e) => {
-                        e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src = withImgVer("/saree/Silk-saree.jpeg");
                       }}
                       className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
                     />
@@ -1967,7 +1976,7 @@ export default function HomePage() {
                     className="flex items-center gap-3 rounded-sm border border-[#efe9df] p-3"
                   >
                     <img
-                      src={entry.item.image}
+                      src={withImgVer(entry.item.image)}
                       alt={entry.item.title}
                       className="h-16 w-12 rounded-sm object-cover object-top"
                     />
@@ -2044,10 +2053,14 @@ export default function HomePage() {
 
             <div className="mt-5 grid gap-6 sm:grid-cols-2">
               {(() => {
+                const baseImg = activeQuickVariant?.image || quickViewSaree.image;
                 const gallery = activeQuickVariant?.images?.length
-                  ? activeQuickVariant.images
-                  : [activeQuickVariant?.image || quickViewSaree.image];
-                const mainImg = gallery[activeGalleryIdx] || gallery[0];
+                  ? [
+                      baseImg,
+                      ...activeQuickVariant.images.filter((u) => u !== baseImg),
+                    ]
+                  : [baseImg];
+                const mainImg = gallery[activeGalleryIdx] || baseImg;
 
                 return (
                   <div className="flex gap-2.5">
@@ -2065,10 +2078,12 @@ export default function HomePage() {
                             }`}
                           >
                             <img
-                              src={src}
+                              src={withImgVer(src)}
                               alt={`Shade ${i + 1}`}
                               onError={(e) => {
-                                e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                                e.currentTarget.onerror = null;
+                                e.currentTarget.src =
+                                  withImgVer("/saree/Silk-saree.jpeg");
                               }}
                               className="aspect-[3/4] w-full object-cover object-top"
                             />
@@ -2078,10 +2093,12 @@ export default function HomePage() {
                     )}
                     <div className="flex-1 overflow-hidden rounded-sm bg-[#f4f1ea]">
                       <img
-                        src={mainImg}
+                        src={withImgVer(mainImg)}
                         alt={quickViewSaree.title}
                         onError={(e) => {
-                          e.currentTarget.src = "/saree/Silk-saree.jpeg";
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src =
+                            withImgVer("/saree/Silk-saree.jpeg");
                         }}
                         className="aspect-[3/4] w-full object-cover object-top"
                       />
@@ -2327,7 +2344,7 @@ export default function HomePage() {
 
               {showQr && (
                 <img
-                  src={QR_IMAGE_PATH}
+                  src={withImgVer(QR_IMAGE_PATH)}
                   alt="UPI QR"
                   className="h-40 w-40 rounded-sm border object-contain"
                 />
