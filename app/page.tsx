@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225-2";
+const IMG_VER = "v=20261225-5shades";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -38,12 +38,6 @@ const themeLabels: Record<ThemeKey, string> = {
 const COPPER_FOLDER = "/saree/Copper%20Zari%20Floral%20Buta%20Banarasi%20Saree";
 
 const copper1268Variants = [
-  {
-    code: "1268-BG",
-    label: "Bottle Green",
-    swatch: "#164232",
-    image: `${COPPER_FOLDER}/Women-Bottle-Green-Banarasi-Soft-Silk-1268.jpg`,
-  },
   {
     code: "1268-MR",
     label: "Maroon",
@@ -87,9 +81,9 @@ const heroBanners = [
   {
     src: copper1268Variants[0].image,
     alt: "Copper Zari Floral Buta Banarasi Saree 1268",
-    kicker: "NEW ARRIVAL • SKU 1268 (6 SHADES)",
+    kicker: "NEW ARRIVAL • SKU 1268 (5 SHADES)",
     title: "Copper Zari Floral Buta Banarasi",
-    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Bottle Green, Maroon, Navy, Olive, Purple & Royal Blue.`,
+    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Maroon, Navy, Olive, Purple & Royal Blue.`,
   },
   {
     src: "/saree/banner_New -1.jpg",
@@ -264,15 +258,15 @@ const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 const collections: SareeItem[] = [
   {
     id: "copper-zari-1268",
-    code: "1268-BG",
+    code: "1268-MR",
     category: "Banarasi Silk",
-    badge: "Copper Zari • 6 Shades",
+    badge: "Copper Zari • 5 Shades",
     title: "Copper Zari Floral Buta Banarasi — 1268",
     price: PRICE_PER_SAREE,
     lengthInfo: LENGTH_INFO,
     fabric: "Soft silk Banarasi weave with copper zari floral buta",
     borderInfo: "Traditional woven border & pallu",
-    note: "6 shades available — tap shade dots or Quick View gallery",
+    note: "5 shades available — tap shade dots or Quick View gallery",
     image: sku1268Variants[0].image,
     variants: sku1268Variants,
   },
@@ -362,7 +356,7 @@ const lookbookCards = [
   {
     tag: "Copper Zari • 1268",
     title: "Banarasi Floral Buta",
-    caption: "All 6 shades rotating • Soft silk weave.",
+    caption: "All 5 shades rotating • Soft silk weave.",
     category: "Banarasi Silk" as const,
     images: copper1268Variants.map((v) => v.image),
   },
@@ -1518,7 +1512,7 @@ export default function HomePage() {
                       {item.lengthInfo}
                     </span>
                     <span className="absolute right-3 bottom-3 rounded-sm border border-[var(--accent-soft)]/50 bg-black/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--accent-soft)] opacity-0 transition group-hover:opacity-100">
-                      {item.variants?.length ? "6 Shades Gallery" : "Quick View"}
+                      {item.variants?.length ? "Shades Gallery" : "Quick View"}
                     </span>
                   </button>
 
