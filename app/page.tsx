@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261226-1298";
+const IMG_VER = "v=20261226-1298-fix";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -2504,4 +2504,232 @@ export default function HomePage() {
               </div>
 
               {shippingQuote && (
-                <p className="rounded-sm bg-[#f7f5f0] px-3 py-
+                <p className="rounded-sm bg-[#f7f5f0] px-3 py-2 text-[11px] font-medium text-[#2b1d16]">
+                  {shippingQuote}
+                </p>
+              )}
+
+              <div className="flex flex-wrap items-center gap-3 rounded-sm bg-[#f7f5f0] px-3 py-2">
+                <label className="flex items-center gap-2 font-medium">
+                  <input
+                    type="checkbox"
+                    checked={orderForm.isReselling}
+                    onChange={(e) =>
+                      setOrderForm({
+                        ...orderForm,
+                        isReselling: e.target.checked,
+                      })
+                    }
+                  />
+                  Reselling Order
+                </label>
+                {orderForm.isReselling && (
+                  <input
+                    placeholder="Final price to collect (₹)"
+                    value={orderForm.resellFinalPrice}
+                    onChange={(e) =>
+                      setOrderForm({
+                        ...orderForm,
+                        resellFinalPrice: e.target.value,
+                      })
+                    }
+                    className="w-40 rounded-sm border border-[#dfd5c5] bg-white px-2.5 py-1"
+                  />
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => handleRazorpayPayment(activeOrderSaree)}
+                  disabled={razorpayLoading}
+                  className="rounded-sm bg-[var(--dark-panel)] px-4 py-2.5 font-semibold text-[var(--accent-soft)]"
+                >
+                  {razorpayLoading
+                    ? "Opening..."
+                    : `Pay ₹${checkoutAmount} (Razorpay)`}
+                </button>
+                <a
+                  href={buildUpiIntentUrl(checkoutAmount, activeOrderSaree.code)}
+                  className="rounded-sm border border-[var(--dark-panel)] px-4 py-2.5 font-semibold"
+                >
+                  Pay via UPI App
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyUpi}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
+                >
+                  {copiedUpi ? "UPI Copied" : "Copy UPI ID"}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowQr((s) => !s)}
+                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
+                >
+                  {showQr ? "Hide QR" : "Show QR"}
+                </button>
+              </div>
+
+              {showQr && (
+                <img
+                  src={withImgVer(QR_IMAGE_PATH)}
+                  alt="UPI QR"
+                  className="h-40 w-40 rounded-sm border object-contain"
+                />
+              )}
+
+              <input
+                placeholder="UTR / Payment Reference (optional)"
+                value={orderForm.utrNumber}
+                onChange={(e) =>
+                  setOrderForm({ ...orderForm, utrNumber: e.target.value })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+
+              <div className="flex flex-wrap gap-2 pt-2">
+                <button
+                  type="submit"
+                  className="flex-1 rounded-sm bg-[#1f4d36] py-2.5 font-semibold text-white"
+                >
+                  Confirm on WhatsApp
+                </button>
+                <button
+                  type="button"
+                  disabled={bookingOrder}
+                  onClick={() => bookShiprocketOrder(activeOrderSaree)}
+                  className="rounded-sm border border-[var(--dark-panel)] px-4 py-2.5 font-semibold"
+                >
+                  {bookingOrder ? "Booking..." : "Book Shiprocket"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {wholesaleItem && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="w-full max-w-md rounded-sm bg-white p-6 text-[#2b1d16]">
+            <div className="flex items-start justify-between">
+              <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                Wholesale / B2B Quote
+              </h3>
+              <button type="button" onClick={() => setWholesaleItem(null)}>
+                ✕
+              </button>
+            </div>
+            <form
+              onSubmit={handleWholesaleSubmit}
+              className="mt-4 space-y-3 text-xs"
+            >
+              <input
+                required
+                placeholder="Buyer Name"
+                value={wholesaleForm.buyerName}
+                onChange={(e) =>
+                  setWholesaleForm({
+                    ...wholesaleForm,
+                    buyerName: e.target.value,
+                  })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                placeholder="Shop / Firm Name"
+                value={wholesaleForm.businessName}
+                onChange={(e) =>
+                  setWholesaleForm({
+                    ...wholesaleForm,
+                    businessName: e.target.value,
+                  })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                required
+                placeholder="City & Pincode"
+                value={wholesaleForm.cityPincode}
+                onChange={(e) =>
+                  setWholesaleForm({
+                    ...wholesaleForm,
+                    cityPincode: e.target.value,
+                  })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                required
+                placeholder="Phone Number"
+                value={wholesaleForm.phone}
+                onChange={(e) =>
+                  setWholesaleForm({ ...wholesaleForm, phone: e.target.value })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <input
+                placeholder="Quantity / Sets"
+                value={wholesaleForm.quantitySets}
+                onChange={(e) =>
+                  setWholesaleForm({
+                    ...wholesaleForm,
+                    quantitySets: e.target.value,
+                  })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <textarea
+                rows={2}
+                placeholder="Notes / Shades"
+                value={wholesaleForm.notes}
+                onChange={(e) =>
+                  setWholesaleForm({ ...wholesaleForm, notes: e.target.value })
+                }
+                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
+              />
+              <button
+                type="submit"
+                className="w-full rounded-sm bg-[var(--dark-panel)] py-2.5 font-semibold text-[var(--accent-soft)]"
+              >
+                Send B2B Inquiry on WhatsApp
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {openPolicy && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
+          <div className="w-full max-w-lg rounded-sm bg-white p-6 text-xs text-[#2b1d16]">
+            <div className="flex items-start justify-between">
+              <div>
+                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
+                  {policyContent[openPolicy].title}
+                </h3>
+                <p className="text-[#7c5c4b]">
+                  {policyContent[openPolicy].updated}
+                </p>
+              </div>
+              <button type="button" onClick={() => setOpenPolicy(null)}>
+                ✕
+              </button>
+            </div>
+            <div className="mt-4 space-y-3">
+              {policyContent[openPolicy].sections.map((sec) => (
+                <div key={sec.heading}>
+                  <p className="font-semibold text-[#2b1d16]">{sec.heading}</p>
+                  <ul className="mt-1 list-disc pl-5 text-[#5c463b]">
+                    {sec.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </main>
+  );
+}
