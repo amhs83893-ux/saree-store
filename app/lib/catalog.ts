@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261226-1220";
+export const IMG_VER = "v=20261226-1227";
 
 export function withImgVer(src: string) {
   if (!src) return src;
@@ -268,3 +268,7 @@ export const collections: SareeItem[] = [
   { id: "cs-1133-set", code: "1133-A", category: "Cotton Silk", badge: "SKU 1133 • 6 Shades", title: "Cotton Silk — SKU 1133", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cotton-silk weave with subtle motifs", borderInfo: "Zari border with pallu & tassels", note: "6 shades available", image: sku1133Variants[0].image, variants: sku1133Variants },
   { id: "cs-1261-set", code: "1261-A", category: "Powerloom", badge: "SKU 1261 • 6 Shades", title: "Zari Border Loom — SKU 1261", price: 699, lengthInfo: LENGTH_INFO, fabric: "Powerloom weave with contrast zari border", borderInfo: "Woven pallu with tassels", note: "6 shades available", image: sku1261Variants[0].image, variants: sku1261Variants },
 ];
+
+export function getSareeById(id: string) {
+  return collections.find((item) => item.id === id);
+}
