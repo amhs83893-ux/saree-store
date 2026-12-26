@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import React, { useEffect, useState } from "react";
 
 declare global {
@@ -20,7 +21,8 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261226-1298-fix";
+const BAG_STORAGE_KEY = "sss_bag_v1";
+const IMG_VER = "v=20261226-pdp";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -473,7 +475,7 @@ const collections: SareeItem[] = [
     lengthInfo: LENGTH_INFO,
     fabric: "Soft cream cotton weave with contrast border",
     borderInfo: "Green, Lavender, Pink & Sage Green borders",
-    note: "4 shades — tap Quick View for Back & CloseUp photos",
+    note: "4 shades — tap photo to see all colors & views",
     image: sku1274Variants[0].image,
     variants: sku1274Variants,
   },
@@ -501,7 +503,7 @@ const collections: SareeItem[] = [
     lengthInfo: LENGTH_INFO,
     fabric: "Soft cotton silk weave with woven buti motifs",
     borderInfo: "Contrast pink woven border & matching pallu",
-    note: "Lime Green & Mint Green — tap Quick View for Back & CloseUp photos",
+    note: "Lime Green & Mint Green — tap photo to see details",
     image: sku1297Variants[0].image,
     variants: sku1297Variants,
   },
@@ -567,7 +569,7 @@ const collections: SareeItem[] = [
     lengthInfo: LENGTH_INFO,
     fabric: "Soft cotton-silk weave with subtle motifs",
     borderInfo: "Zari border with pallu & tassels",
-    note: "Switch shades directly below or tap to zoom",
+    note: "6 shades available",
     image: sku1133Variants[0].image,
     variants: sku1133Variants,
   },
@@ -581,7 +583,7 @@ const collections: SareeItem[] = [
     lengthInfo: LENGTH_INFO,
     fabric: "Powerloom weave with contrast zari border",
     borderInfo: "Woven pallu with tassels",
-    note: "Switch shades directly below or tap to zoom",
+    note: "6 shades available",
     image: sku1261Variants[0].image,
     variants: sku1261Variants,
   },
@@ -824,12 +826,6 @@ export default function HomePage() {
     "cs-1261-set": sku1261Variants[0].code,
   });
 
-  const [quickViewSaree, setQuickViewSaree] = useState<SareeItem | null>(null);
-  const [selectedVariantCode, setSelectedVariantCode] = useState<string | null>(
-    null
-  );
-  const [activeGalleryIdx, setActiveGalleryIdx] = useState(0);
-
   const [bagEntries, setBagEntries] = useState<BagEntry[]>([]);
   const [bagOpen, setBagOpen] = useState(false);
   const [bagToast, setBagToast] = useState<string>("");
@@ -884,6 +880,11 @@ export default function HomePage() {
       if (raw) {
         const parsed = JSON.parse(raw) as TrackedOrder[];
         if (Array.isArray(parsed)) setTrackedOrders(parsed);
+      }
+      const rawBag = window.localStorage.getItem(BAG_STORAGE_KEY);
+      if (rawBag) {
+        const parsedBag = JSON.parse(rawBag) as BagEntry[];
+        if (Array.isArray(parsedBag)) setBagEntries(parsedBag);
       }
     } catch {
       // ignore storage errors
@@ -942,10 +943,7 @@ export default function HomePage() {
   ): SareeItem {
     if (!item.variants?.length) return item;
     const code =
-      overrideCode ??
-      selectedVariantCode ??
-      cardVariantMap[item.id] ??
-      item.variants[0].code;
+      overrideCode ?? cardVariantMap[item.id] ?? item.variants[0].code;
     const chosen =
       item.variants.find((v) => v.code === code) ?? item.variants[0];
     return {
@@ -961,34 +959,36 @@ export default function HomePage() {
     const key = `${resolved.id}-${resolved.code}`;
     setBagEntries((prev) => {
       const existing = prev.find((e) => e.key === key);
-      if (existing) {
-        return prev.map((e) => (e.key === key ? { ...e, qty: e.qty + 1 } : e));
+      const next = existing
+        ? prev.map((e) => (e.key === key ? { ...e, qty: e.qty + 1 } : e))
+        : [...prev, { key, item: resolved, qty: 1 }];
+      try {
+        window.localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
       }
-      return [...prev, { key, item: resolved, qty: 1 }];
+      return next;
     });
     setBagToast(`Added ${resolved.code} to bag`);
     window.setTimeout(() => setBagToast(""), 2000);
   }
 
   function updateBagQty(key: string, delta: number) {
-    setBagEntries((prev) =>
-      prev
+    setBagEntries((prev) => {
+      const next = prev
         .map((e) => (e.key === key ? { ...e, qty: e.qty + delta } : e))
-        .filter((e) => e.qty > 0)
-    );
-  }
-
-  function openQuickView(item: SareeItem) {
-    setQuickViewSaree(item);
-    setSelectedVariantCode(
-      cardVariantMap[item.id] ?? item.variants?.[0]?.code ?? null
-    );
-    setActiveGalleryIdx(0);
+        .filter((e) => e.qty > 0);
+      try {
+        window.localStorage.setItem(BAG_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
   }
 
   function openOrderModal(item: SareeItem, overrideCode?: string | null) {
     const finalItem = resolveItemWithVariant(item, overrideCode);
-    setQuickViewSaree(null);
     setBagOpen(false);
     setIsBagCheckout(false);
     setActiveOrderSaree(finalItem);
@@ -1013,7 +1013,6 @@ export default function HomePage() {
 
   function openWholesaleModal(item: SareeItem | "ALL") {
     const finalItem = item === "ALL" ? "ALL" : resolveItemWithVariant(item);
-    setQuickViewSaree(null);
     setWholesaleItem(finalItem);
     setWholesaleForm(emptyWholesaleForm);
   }
@@ -1193,7 +1192,14 @@ export default function HomePage() {
       : buildRetailWhatsAppUrl(item, form, shippingQuote, orderId);
 
     window.open(url, "_blank", "noopener,noreferrer");
-    if (isBagCheckout) setBagEntries([]);
+    if (isBagCheckout) {
+      setBagEntries([]);
+      try {
+        window.localStorage.removeItem(BAG_STORAGE_KEY);
+      } catch {
+        // ignore
+      }
+    }
     setActiveOrderSaree(null);
     setIsBagCheckout(false);
     setTrackModalOpen(true);
@@ -1355,11 +1361,6 @@ export default function HomePage() {
   }
 
   const currentBanner = heroBanners[activeBanner];
-  const activeQuickVariant =
-    quickViewSaree?.variants?.find((v) => v.code === selectedVariantCode) ??
-    quickViewSaree?.variants?.[0] ??
-    null;
-
   const checkoutAmount = isBagCheckout
     ? bagSubtotal
     : activeOrderSaree?.price ?? PRICE_PER_SAREE;
@@ -1725,11 +1726,10 @@ export default function HomePage() {
                 className="group flex flex-col justify-between overflow-hidden rounded-sm border border-[var(--accent)]/35 bg-[var(--bg-surface)] shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-[var(--accent)]"
               >
                 <div>
-                  <button
-                    type="button"
-                    onClick={() => openQuickView(item)}
+                  <Link
+                    href={`/product/${item.id}?shade=${encodeURIComponent(displayCode)}`}
                     className="relative block aspect-[3/4] w-full overflow-hidden bg-[var(--bg-soft)] text-left"
-                    aria-label={`Quick view ${item.title}`}
+                    aria-label={`Open ${item.title}`}
                   >
                     <img
                       src={withImgVer(displayImage)}
@@ -1747,9 +1747,9 @@ export default function HomePage() {
                       {item.lengthInfo}
                     </span>
                     <span className="absolute right-3 bottom-3 rounded-sm border border-[var(--accent-soft)]/50 bg-black/85 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em] text-[var(--accent-soft)] opacity-0 transition group-hover:opacity-100">
-                      {item.variants?.length ? "Shades Gallery" : "Quick View"}
+                      View Details &amp; Shades
                     </span>
-                  </button>
+                  </Link>
 
                   <div className="p-5">
                     <div className="flex items-center justify-between gap-2">
@@ -1761,7 +1761,12 @@ export default function HomePage() {
                       </span>
                     </div>
                     <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-lg font-semibold">
-                      {item.title}
+                      <Link
+                        href={`/product/${item.id}?shade=${encodeURIComponent(displayCode)}`}
+                        className="hover:underline"
+                      >
+                        {item.title}
+                      </Link>
                     </h3>
                     <p className="mt-1 text-sm font-semibold">
                       ₹{item.price}{" "}
@@ -2254,140 +2259,6 @@ export default function HomePage() {
               >
                 Checkout Bag (Prepaid)
               </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {quickViewSaree && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/60 p-4">
-          <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-sm bg-white p-6 text-[#2b1d16]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#8c7362]">
-                  {quickViewSaree.category} • {quickViewSaree.lengthInfo}
-                </p>
-                <h3 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold">
-                  {quickViewSaree.title}
-                </h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setQuickViewSaree(null)}
-                className="text-sm font-semibold"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="mt-5 grid gap-6 sm:grid-cols-2">
-              {(() => {
-                const baseImg = activeQuickVariant?.image || quickViewSaree.image;
-                const gallery = activeQuickVariant?.images?.length
-                  ? [
-                      baseImg,
-                      ...activeQuickVariant.images.filter((u) => u !== baseImg),
-                    ]
-                  : [baseImg];
-                const mainImg = gallery[activeGalleryIdx] || baseImg;
-
-                return (
-                  <div className="flex gap-2.5">
-                    {gallery.length > 1 && (
-                      <div className="flex w-14 shrink-0 flex-col gap-1.5 overflow-y-auto">
-                        {gallery.map((src, i) => (
-                          <button
-                            key={`${src}-${i}`}
-                            type="button"
-                            onClick={() => setActiveGalleryIdx(i)}
-                            className={`overflow-hidden rounded-sm border ${
-                              activeGalleryIdx === i
-                                ? "border-[var(--dark-panel)] ring-2 ring-[var(--dark-panel)]"
-                                : "border-[#dfd5c5]"
-                            }`}
-                          >
-                            <img
-                              src={withImgVer(src)}
-                              alt={`View ${i + 1}`}
-                              onError={(e) => {
-                                e.currentTarget.onerror = null;
-                                e.currentTarget.src =
-                                  withImgVer("/saree/Silk-saree.jpeg");
-                              }}
-                              className="aspect-[3/4] w-full object-cover object-top"
-                            />
-                          </button>
-                        ))}
-                      </div>
-                    )}
-                    <div className="flex-1 overflow-hidden rounded-sm bg-[#f4f1ea]">
-                      <img
-                        src={withImgVer(mainImg)}
-                        alt={quickViewSaree.title}
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src =
-                            withImgVer("/saree/Silk-saree.jpeg");
-                        }}
-                        className="aspect-[3/4] w-full object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                );
-              })()}
-
-              <div className="space-y-4 text-sm">
-                <p className="font-semibold">₹{quickViewSaree.price} + shipping</p>
-                <p>{quickViewSaree.fabric}</p>
-                <p>{quickViewSaree.borderInfo}</p>
-
-                {quickViewSaree.variants && (
-                  <div className="space-y-2">
-                    <p className="text-xs font-semibold uppercase">Select Shade</p>
-                    <div className="flex flex-wrap gap-2">
-                      {quickViewSaree.variants.map((v) => (
-                        <button
-                          key={v.code}
-                          type="button"
-                          onClick={() => {
-                            setSelectedVariantCode(v.code);
-                            setActiveGalleryIdx(0);
-                          }}
-                          className={`rounded-sm border px-2.5 py-1.5 text-xs ${
-                            activeQuickVariant?.code === v.code
-                              ? "border-[var(--dark-panel)] bg-[var(--dark-panel)] text-[var(--accent-soft)]"
-                              : "border-[#dfd5c5]"
-                          }`}
-                        >
-                          {v.code} • {v.label}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      addToBag(quickViewSaree, selectedVariantCode);
-                      setQuickViewSaree(null);
-                    }}
-                    className="rounded-sm border border-[var(--dark-panel)] py-3 text-xs font-semibold uppercase tracking-[0.14em]"
-                  >
-                    Add to Bag
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      openOrderModal(quickViewSaree, selectedVariantCode)
-                    }
-                    className="rounded-sm bg-[var(--dark-panel)] py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent-soft)]"
-                  >
-                    Order Now
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
         </div>
