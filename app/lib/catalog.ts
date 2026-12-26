@@ -9,11 +9,24 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261226-pdp";
+export const IMG_VER = "v=20261226-1220";
 
 export function withImgVer(src: string) {
   if (!src) return src;
   return `${src}${src.includes("?") ? "&" : "?"}${IMG_VER}`;
+}
+
+export function buildUpiIntentUrl(amount: number, noteText: string) {
+  return (
+    "upi://pay?pa=" +
+    encodeURIComponent(UPI_ID) +
+    "&pn=" +
+    encodeURIComponent(PAYEE_NAME) +
+    "&am=" +
+    encodeURIComponent(String(amount)) +
+    "&cu=INR&tn=" +
+    encodeURIComponent(noteText)
+  );
 }
 
 export type SareeVariant = {
@@ -48,37 +61,37 @@ export type BagEntry = {
 const PAISLEY_1298_FOLDER =
   "/saree/Women%27s%20Paisley%20Buta%20Copper%20Zari%20Border%20Soft%20Silk_1298";
 
-export const sku1298BlackImages = [
+const sku1298BlackImages = [
   `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
 ];
 
-export const sku1298BlueImages = [
+const sku1298BlueImages = [
   `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree%20CloseUp.webp`,
 ];
 
-export const sku1298DarkPurpleImages = [
+const sku1298DarkPurpleImages = [
   `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
 ];
 
-export const sku1298MauveImages = [
+const sku1298MauveImages = [
   `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
 ];
 
-export const sku1298PurpleImages = [
+const sku1298PurpleImages = [
   `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
 ];
 
-export const sku1298RedImages = [
+const sku1298RedImages = [
   `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree.jpg`,
   `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
   `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
@@ -86,99 +99,115 @@ export const sku1298RedImages = [
 
 const COPPER_FOLDER = "/saree/Copper%20Zari%20Floral%20Buta%20Banarasi%20Saree";
 
-export const copper1268BottleGreenImages = [
+const copper1268BottleGreenImages = [
   `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral.jpg`,
   `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral%20Back.webp`,
   `${COPPER_FOLDER}/1268%20-%20Bottle%20Green%20Copper%20Zari%20Floral%20CloseUp.webp`,
 ];
 
-export const copper1268TealBlueImages = [
+const copper1268TealBlueImages = [
   `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral.jpg`,
   `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral%20Back.webp`,
   `${COPPER_FOLDER}/1268%20-%20Teal%20Blue%20Copper%20Zari%20Floral%20closeUp.webp`,
 ];
 
 export const copper1268Variants: SareeVariant[] = [
-  {
-    code: "1268-BG",
-    label: "Bottle Green",
-    swatch: "#164232",
-    image: copper1268BottleGreenImages[0],
-    images: copper1268BottleGreenImages,
-  },
-  {
-    code: "1268-TB",
-    label: "Teal Blue",
-    swatch: "#1c6b78",
-    image: copper1268TealBlueImages[0],
-    images: copper1268TealBlueImages,
-  },
-  {
-    code: "1268-MR",
-    label: "Maroon",
-    swatch: "#5a141c",
-    image: `${COPPER_FOLDER}/Women%27s-Maroon-Banarasi-Soft-Silk-1268.jpg`,
-  },
-  {
-    code: "1268-NB",
-    label: "Navy Blue",
-    swatch: "#192b52",
-    image: `${COPPER_FOLDER}/Women%27s-Navy-Blue-Banarasi-Soft-Silk-1268.jpg`,
-  },
-  {
-    code: "1268-OG",
-    label: "Olive Green",
-    swatch: "#5b6336",
-    image: `${COPPER_FOLDER}/Women%27s-Olive-Green-Banarasi-Soft-Silk-1268.jpg`,
-  },
-  {
-    code: "1268-PR",
-    label: "Purple",
-    swatch: "#4d235c",
-    image: `${COPPER_FOLDER}/Women%27s-Purple-Banarasi-Soft-Silk-1268.jpg`,
-  },
-  {
-    code: "1268-RB",
-    label: "Royal Blue",
-    swatch: "#24479e",
-    image: `${COPPER_FOLDER}/Women%27s-Royal-Blue-Banarasi-Soft-Silk-1268.jpg`,
-  },
+  { code: "1268-BG", label: "Bottle Green", swatch: "#164232", image: copper1268BottleGreenImages[0], images: copper1268BottleGreenImages },
+  { code: "1268-TB", label: "Teal Blue", swatch: "#1c6b78", image: copper1268TealBlueImages[0], images: copper1268TealBlueImages },
+  { code: "1268-MR", label: "Maroon", swatch: "#5a141c", image: `${COPPER_FOLDER}/Women%27s-Maroon-Banarasi-Soft-Silk-1268.jpg` },
+  { code: "1268-NB", label: "Navy Blue", swatch: "#192b52", image: `${COPPER_FOLDER}/Women%27s-Navy-Blue-Banarasi-Soft-Silk-1268.jpg` },
+  { code: "1268-OG", label: "Olive Green", swatch: "#5b6336", image: `${COPPER_FOLDER}/Women%27s-Olive-Green-Banarasi-Soft-Silk-1268.jpg` },
+  { code: "1268-PR", label: "Purple", swatch: "#4d235c", image: `${COPPER_FOLDER}/Women%27s-Purple-Banarasi-Soft-Silk-1268.jpg` },
+  { code: "1268-RB", label: "Royal Blue", swatch: "#24479e", image: `${COPPER_FOLDER}/Women%27s-Royal-Blue-Banarasi-Soft-Silk-1268.jpg` },
 ];
 
-export const sku1274GreenImages = [
+const sku1274GreenImages = [
   "/saree/1274%20-%20Cream%20Green%20Border%20Cotton.jpg",
   "/saree/1274%20-%20Cream%20Green%20Border%20Cotton%20Back.webp",
   "/saree/1274%20-%20Cream%20Green%20Border%20Cotton%20CloseUp.webp",
 ];
 
-export const sku1274LavenderImages = [
+const sku1274LavenderImages = [
   "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton.jpg",
   "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton%20Back.webp",
   "/saree/1274%20-%20Cream%20Lavender%20Border%20Cotton%20CloseUp.webp",
 ];
 
-export const sku1274PinkImages = [
+const sku1274PinkImages = [
   "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton.jpg",
   "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton%20Back.webp",
   "/saree/1274%20-%20Cream%20Pink%20Border%20Cotton%20CloseUp.webp",
 ];
 
-export const sku1274SageImages = [
+const sku1274SageImages = [
   "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton.jpg",
   "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton%20Back.webp",
   "/saree/1274%20-%20Cream%20Sage%20Green%20Border%20Cotton%20CloseUp.webp",
 ];
 
-export const sku1297LimeImages = [
+const sku1297LimeImages = [
   "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti.webp",
   "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti%20Back%20View.webp",
   "/saree/1297%20-%20Lime%20Green%20Pink%20Border%20Cotton%20Buti%20CloseUp%20View.webp",
 ];
 
-export const sku1297MintImages = [
+const sku1297MintImages = [
   "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti.webp",
   "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti%20Back%20view.webp",
   "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti%20CloseUp%20view.webp",
+];
+
+const SKU1311_FOLDER = "/saree/SKU1311%20Checks%20Butta%20Cotton%20Silk";
+
+export const sku1311Variants: SareeVariant[] = [
+  {
+    code: "1311-BK",
+    label: "Black",
+    swatch: "#1e1e22",
+    image: `${SKU1311_FOLDER}/SKU1311%20Black%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+    images: [
+      `${SKU1311_FOLDER}/SKU1311%20Black%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Black%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20side.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Black%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20back.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Black%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20closeup.webp`,
+    ],
+  },
+  {
+    code: "1311-GB",
+    label: "Grey Blue",
+    swatch: "#5a738a",
+    image: `${SKU1311_FOLDER}/SKU1311%20Grey%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+    images: [
+      `${SKU1311_FOLDER}/SKU1311%20Grey%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Grey%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20side.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Grey%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20back.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Grey%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20closeup.webp`,
+    ],
+  },
+  {
+    code: "1311-MR",
+    label: "Maroon",
+    swatch: "#5a141c",
+    image: `${SKU1311_FOLDER}/SKU1311%20Maroon%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+    images: [
+      `${SKU1311_FOLDER}/SKU1311%20Maroon%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Maroon%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20side%20%281%29.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Maroon%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20side%20%282%29.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Maroon%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20back.webp`,
+    ],
+  },
+  {
+    code: "1311-RB",
+    label: "Royal Blue",
+    swatch: "#24479e",
+    image: `${SKU1311_FOLDER}/SKU1311%20Royal%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+    images: [
+      `${SKU1311_FOLDER}/SKU1311%20Royal%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Royal%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20side.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Royal%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20back.webp`,
+      `${SKU1311_FOLDER}/SKU1311%20Royal%20Blue%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border%20and%20Tassel%20Pallu%20closeup.webp`,
+    ],
+  },
 ];
 
 export const sku1298Variants: SareeVariant[] = [
@@ -227,157 +256,15 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 export const collections: SareeItem[] = [
-  {
-    id: "paisley-copper-1298",
-    code: "1298-BK",
-    category: "Banarasi Silk",
-    badge: "SKU 1298 • 6 Shades",
-    title: "Paisley Buta Copper Zari Silk — 1298",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft silk weave with woven paisley buta motifs",
-    borderInfo: "Copper zari border & pallu",
-    note: "Black, Blue, Dark Purple, Mauve, Purple & Red — Front, Back & CloseUp",
-    image: sku1298Variants[0].image,
-    variants: sku1298Variants,
-  },
-  {
-    id: "cream-cotton-1274",
-    code: "1274-CG",
-    category: "Cotton Silk",
-    badge: "SKU 1274 • 4 Shades",
-    title: "Cream Border Cotton — 1274",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft cream cotton weave with contrast border",
-    borderInfo: "Green, Lavender, Pink & Sage Green borders",
-    note: "4 shades — Front, Back & CloseUp gallery",
-    image: sku1274Variants[0].image,
-    variants: sku1274Variants,
-  },
-  {
-    id: "copper-zari-1268",
-    code: "1268-BG",
-    category: "Banarasi Silk",
-    badge: "Copper Zari • 7 Shades",
-    title: "Copper Zari Floral Buta Banarasi — 1268",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft silk Banarasi weave with copper zari floral buta",
-    borderInfo: "Traditional woven border & pallu",
-    note: "7 shades (Bottle Green & Teal Blue with Back/CloseUp views)",
-    image: sku1268Variants[0].image,
-    variants: sku1268Variants,
-  },
-  {
-    id: "cotton-buti-1297",
-    code: "1297-LG",
-    category: "Cotton Silk",
-    badge: "SKU 1297 • 2 Shades",
-    title: "Pink Border Cotton Buti — 1297",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft cotton silk weave with woven buti motifs",
-    borderInfo: "Contrast pink woven border & matching pallu",
-    note: "Lime Green & Mint Green — Front, Back & CloseUp gallery",
-    image: sku1297Variants[0].image,
-    variants: sku1297Variants,
-  },
-  {
-    id: "powerloom-saree",
-    code: "SSS-PL-699",
-    category: "Powerloom",
-    badge: "Powerloom",
-    title: "Powerloom Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Durable powerloom weave",
-    borderInfo: "Defined border and balanced pallu pattern",
-    note: "Reliable choice for daily wear and regular boutique stock",
-    image: "/saree/power-loom-1.jpeg",
-  },
-  {
-    id: "kashmiri-linen-saree",
-    code: "SSS-KL-699",
-    category: "Kashmiri Linen",
-    badge: "Kashmiri Linen",
-    title: "Kashmiri Linen Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Lightweight and comfortable linen texture",
-    borderInfo: "Clean border and classic pallu stripes",
-    note: "Soft feel suited for year-round comfort and easy styling",
-    image: "/saree/kashmiri-linen.jpeg",
-  },
-  {
-    id: "banarasi-silk-saree",
-    code: "SSS-BS-699",
-    category: "Banarasi Silk",
-    badge: "Banarasi Silk",
-    title: "Banarasi Silk Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Rich Banarasi silk weave",
-    borderInfo: "Traditional border and ornate pallu motif",
-    note: "Classic pick for festive gatherings and special occasions",
-    image: "/saree/Maroon_Silk_Saree.jpg",
-  },
-  {
-    id: "cotton-silk-saree",
-    code: "SSS-CS-699",
-    category: "Cotton Silk",
-    badge: "Cotton Silk",
-    title: "Cotton Silk Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft cotton-silk blended weave",
-    borderInfo: "Neat border and refined pallu finish",
-    note: "Easy drape with subtle sheen for everyday elegance",
-    image: "/saree/Silk-saree.jpeg",
-  },
-  {
-    id: "cs-1133-set",
-    code: "1133-A",
-    category: "Cotton Silk",
-    badge: "SKU 1133 • 6 Shades",
-    title: "Cotton Silk — SKU 1133",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft cotton-silk weave with subtle motifs",
-    borderInfo: "Zari border with pallu & tassels",
-    note: "6 shades available",
-    image: sku1133Variants[0].image,
-    variants: sku1133Variants,
-  },
-  {
-    id: "cs-1261-set",
-    code: "1261-A",
-    category: "Powerloom",
-    badge: "SKU 1261 • 6 Shades",
-    title: "Zari Border Loom — SKU 1261",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Powerloom weave with contrast zari border",
-    borderInfo: "Woven pallu with tassels",
-    note: "6 shades available",
-    image: sku1261Variants[0].image,
-    variants: sku1261Variants,
-  },
+  { id: "checks-butta-1311", code: "1311-BK", category: "Cotton Silk", badge: "SKU 1311 • 4 Shades", title: "Checks Butta Cotton Silk — 1311", price: 699, lengthInfo: LENGTH_INFO, fabric: "Checks butta cotton silk weave with tassel pallu", borderInfo: "Copper zari border & pallu", note: "Black, Grey Blue, Maroon & Royal Blue", image: sku1311Variants[0].image, variants: sku1311Variants },
+  { id: "paisley-copper-1298", code: "1298-BK", category: "Banarasi Silk", badge: "SKU 1298 • 6 Shades", title: "Paisley Buta Copper Zari Silk — 1298", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft silk weave with woven paisley buta motifs", borderInfo: "Copper zari border & pallu", note: "Black, Blue, Dark Purple, Mauve, Purple & Red", image: sku1298Variants[0].image, variants: sku1298Variants },
+  { id: "cream-cotton-1274", code: "1274-CG", category: "Cotton Silk", badge: "SKU 1274 • 4 Shades", title: "Cream Border Cotton — 1274", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cream cotton weave with contrast border", borderInfo: "Green, Lavender, Pink & Sage Green borders", note: "4 shades available", image: sku1274Variants[0].image, variants: sku1274Variants },
+  { id: "copper-zari-1268", code: "1268-BG", category: "Banarasi Silk", badge: "Copper Zari • 7 Shades", title: "Copper Zari Floral Buta Banarasi — 1268", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft silk Banarasi weave with copper zari floral buta", borderInfo: "Traditional woven border & pallu", note: "7 shades available", image: sku1268Variants[0].image, variants: sku1268Variants },
+  { id: "cotton-buti-1297", code: "1297-LG", category: "Cotton Silk", badge: "SKU 1297 • 2 Shades", title: "Pink Border Cotton Buti — 1297", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cotton silk weave with woven buti motifs", borderInfo: "Contrast pink woven border & matching pallu", note: "Lime Green & Mint Green", image: sku1297Variants[0].image, variants: sku1297Variants },
+  { id: "powerloom-saree", code: "SSS-PL-699", category: "Powerloom", badge: "Powerloom", title: "Powerloom Saree", price: 699, lengthInfo: LENGTH_INFO, fabric: "Durable powerloom weave", borderInfo: "Defined border and balanced pallu pattern", note: "Daily wear & boutique stock", image: "/saree/power-loom-1.jpeg" },
+  { id: "kashmiri-linen-saree", code: "SSS-KL-699", category: "Kashmiri Linen", badge: "Kashmiri Linen", title: "Kashmiri Linen Saree", price: 699, lengthInfo: LENGTH_INFO, fabric: "Lightweight and comfortable linen texture", borderInfo: "Clean border and classic pallu stripes", note: "Year-round comfort", image: "/saree/kashmiri-linen.jpeg" },
+  { id: "banarasi-silk-saree", code: "SSS-BS-699", category: "Banarasi Silk", badge: "Banarasi Silk", title: "Banarasi Silk Saree", price: 699, lengthInfo: LENGTH_INFO, fabric: "Rich Banarasi silk weave", borderInfo: "Traditional border and ornate pallu motif", note: "Festive pick", image: "/saree/Maroon_Silk_Saree.jpg" },
+  { id: "cotton-silk-saree", code: "SSS-CS-699", category: "Cotton Silk", badge: "Cotton Silk", title: "Cotton Silk Saree", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cotton-silk blended weave", borderInfo: "Neat border and refined pallu finish", note: "Everyday elegance", image: "/saree/Silk-saree.jpeg" },
+  { id: "cs-1133-set", code: "1133-A", category: "Cotton Silk", badge: "SKU 1133 • 6 Shades", title: "Cotton Silk — SKU 1133", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cotton-silk weave with subtle motifs", borderInfo: "Zari border with pallu & tassels", note: "6 shades available", image: sku1133Variants[0].image, variants: sku1133Variants },
+  { id: "cs-1261-set", code: "1261-A", category: "Powerloom", badge: "SKU 1261 • 6 Shades", title: "Zari Border Loom — SKU 1261", price: 699, lengthInfo: LENGTH_INFO, fabric: "Powerloom weave with contrast zari border", borderInfo: "Woven pallu with tassels", note: "6 shades available", image: sku1261Variants[0].image, variants: sku1261Variants },
 ];
-
-export function getSareeById(id: string): SareeItem | undefined {
-  return collections.find((item) => item.id === id);
-}
-
-export function buildUpiIntentUrl(amount: number, noteText: string) {
-  return (
-    "upi://pay?pa=" +
-    encodeURIComponent(UPI_ID) +
-    "&pn=" +
-    encodeURIComponent(PAYEE_NAME) +
-    "&am=" +
-    encodeURIComponent(String(amount)) +
-    "&cu=INR&tn=" +
-    encodeURIComponent(noteText)
-  );
-}
