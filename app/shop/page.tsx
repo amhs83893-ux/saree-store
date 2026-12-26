@@ -8,7 +8,7 @@ import {
   PICKUP_PINCODE,
   withImgVer,
   type SareeItem,
-} from "@/app/lib/catalog";
+} from "../lib/catalog";
 
 const categories: Array<"All" | SareeItem["category"]> = [
   "All",
