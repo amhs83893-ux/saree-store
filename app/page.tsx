@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
 const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const IMG_VER = "v=20261225-1274";
+const IMG_VER = "v=20261226-1298";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -34,6 +34,45 @@ const themeLabels: Record<ThemeKey, string> = {
   "royal-maroon": "Maroon",
   "emerald-gold": "Emerald",
 };
+
+const PAISLEY_1298_FOLDER =
+  "/saree/Women%27s%20Paisley%20Buta%20Copper%20Zari%20Border%20Soft%20Silk_1298";
+
+const sku1298BlackImages = [
+  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
+];
+
+const sku1298BlueImages = [
+  `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree%20CloseUp.webp`,
+];
+
+const sku1298DarkPurpleImages = [
+  `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Dark%20Purple%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
+];
+
+const sku1298MauveImages = [
+  `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Mauve%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
+];
+
+const sku1298PurpleImages = [
+  `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Purple%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
+];
+
+const sku1298RedImages = [
+  `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree.jpg`,
+  `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
+  `${PAISLEY_1298_FOLDER}/Red%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
+];
 
 const COPPER_FOLDER = "/saree/Copper%20Zari%20Floral%20Buta%20Banarasi%20Saree";
 
@@ -141,6 +180,13 @@ const heroBanners = [
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
   },
   {
+    src: sku1298BlackImages[0],
+    alt: "Paisley Buta Copper Zari Border Soft Silk Saree 1298",
+    kicker: "NEW ARRIVAL • SKU 1298 (6 SHADES)",
+    title: "Paisley Buta Copper Zari Silk — 1298",
+    subtitle: `Black, Blue, Dark Purple, Mauve, Purple & Red (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
+  },
+  {
     src: sku1274GreenImages[0],
     alt: "Cream Border Cotton Saree 1274",
     kicker: "NEW ARRIVAL • SKU 1274 (4 SHADES)",
@@ -167,29 +213,6 @@ const heroBanners = [
     kicker: "NEW LOOM ARRIVAL • 6 SHADES AVAILABLE",
     title: "Tissue Cotton & Boutique Sets",
     subtitle: `Fresh powerloom weaves (${LENGTH_INFO}) crafted for everyday grace, prepaid dispatch, and B2B wholesale sets.`,
-  },
-  {
-    src: "/saree/power-loom-1.jpeg",
-    alt: "Powerloom Daily Wear",
-    kicker: "POWERLOOM EDIT",
-    title: "Everyday Loom Classics",
-    subtitle: `Balanced border symmetry with comfortable ${LENGTH_INFO}.`,
-  },
-  {
-    src: "/saree/kashmiri-linen.jpeg",
-    alt: "Kashmiri Linen Saree",
-    kicker: "KASHMIRI LINEN",
-    title: "Soft Linen, Clean Lines",
-    subtitle:
-      "Lightweight texture suited for year-round wear and boutique shelves.",
-  },
-  {
-    src: "/saree/Maroon_Silk_Saree.jpg",
-    alt: "Banarasi Silk Saree",
-    kicker: "BANARASI SILK",
-    title: "Festive Weaves & Pallu",
-    subtitle:
-      "Traditional motifs for gatherings, celebrations, and reseller catalogs.",
   },
 ];
 
@@ -308,6 +331,51 @@ const b2bFeatureCards = [
   },
 ];
 
+const sku1298Variants: SareeVariant[] = [
+  {
+    code: "1298-BK",
+    label: "Black",
+    swatch: "#1e1e22",
+    image: sku1298BlackImages[0],
+    images: sku1298BlackImages,
+  },
+  {
+    code: "1298-BL",
+    label: "Blue",
+    swatch: "#265599",
+    image: sku1298BlueImages[0],
+    images: sku1298BlueImages,
+  },
+  {
+    code: "1298-DP",
+    label: "Dark Purple",
+    swatch: "#3b1d54",
+    image: sku1298DarkPurpleImages[0],
+    images: sku1298DarkPurpleImages,
+  },
+  {
+    code: "1298-MV",
+    label: "Mauve",
+    swatch: "#9e6b7c",
+    image: sku1298MauveImages[0],
+    images: sku1298MauveImages,
+  },
+  {
+    code: "1298-PR",
+    label: "Purple",
+    swatch: "#633282",
+    image: sku1298PurpleImages[0],
+    images: sku1298PurpleImages,
+  },
+  {
+    code: "1298-RD",
+    label: "Red",
+    swatch: "#9e1b24",
+    image: sku1298RedImages[0],
+    images: sku1298RedImages,
+  },
+];
+
 const sku1274Variants: SareeVariant[] = [
   {
     code: "1274-CG",
@@ -381,6 +449,20 @@ const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 const collections: SareeItem[] = [
+  {
+    id: "paisley-copper-1298",
+    code: "1298-BK",
+    category: "Banarasi Silk",
+    badge: "SKU 1298 • 6 Shades",
+    title: "Paisley Buta Copper Zari Silk — 1298",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft silk weave with woven paisley buta motifs",
+    borderInfo: "Copper zari border & pallu",
+    note: "Black, Blue, Dark Purple, Mauve, Purple & Red — Front, Back & CloseUp",
+    image: sku1298Variants[0].image,
+    variants: sku1298Variants,
+  },
   {
     id: "cream-cotton-1274",
     code: "1274-CG",
@@ -507,6 +589,13 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
+    tag: "Paisley Silk • 1298",
+    title: "Copper Zari Paisley Buta",
+    caption: "6 shades • Front, Back & CloseUp.",
+    category: "Banarasi Silk" as const,
+    images: sku1298Variants.map((v) => v.image),
+  },
+  {
     tag: "Cream Cotton • 1274",
     title: "Cream Border Cotton",
     caption: "4 shades • Front, Back & CloseUp.",
@@ -524,13 +613,6 @@ const lookbookCards = [
     caption: "All 7 shades rotating • Soft silk weave.",
     category: "Banarasi Silk" as const,
     images: copper1268Variants.map((v) => v.image),
-  },
-  {
-    tag: "Cotton Buti • 1297",
-    title: "Pink Border Cotton Buti",
-    caption: "Lime & Mint Green • Front, Back & CloseUp.",
-    category: "Cotton Silk" as const,
-    images: [...sku1297LimeImages, ...sku1297MintImages],
   },
 ];
 
@@ -560,7 +642,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 25, 2026",
+    updated: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "Overview",
@@ -577,7 +659,7 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 25, 2026",
+    updated: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "Prepaid Dispatch & Shipping Charges",
@@ -591,7 +673,7 @@ const policyContent: Record<
   },
   terms: {
     title: "Terms & Conditions",
-    updated: "Last updated: December 25, 2026",
+    updated: "Last updated: December 26, 2026",
     sections: [
       {
         heading: "Specs, Pricing & Shades",
@@ -734,6 +816,7 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "paisley-copper-1298": sku1298Variants[0].code,
     "cream-cotton-1274": sku1274Variants[0].code,
     "copper-zari-1268": sku1268Variants[0].code,
     "cotton-buti-1297": sku1297Variants[0].code,
@@ -1601,7 +1684,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1274, 1268, 1297)..."
+              placeholder="Search saree or code (1298, 1274, 1268)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
@@ -2421,232 +2504,4 @@ export default function HomePage() {
               </div>
 
               {shippingQuote && (
-                <p className="rounded-sm bg-[#f7f5f0] px-3 py-2 text-[11px] font-medium text-[#2b1d16]">
-                  {shippingQuote}
-                </p>
-              )}
-
-              <div className="flex flex-wrap items-center gap-3 rounded-sm bg-[#f7f5f0] px-3 py-2">
-                <label className="flex items-center gap-2 font-medium">
-                  <input
-                    type="checkbox"
-                    checked={orderForm.isReselling}
-                    onChange={(e) =>
-                      setOrderForm({
-                        ...orderForm,
-                        isReselling: e.target.checked,
-                      })
-                    }
-                  />
-                  Reselling Order
-                </label>
-                {orderForm.isReselling && (
-                  <input
-                    placeholder="Final price to collect (₹)"
-                    value={orderForm.resellFinalPrice}
-                    onChange={(e) =>
-                      setOrderForm({
-                        ...orderForm,
-                        resellFinalPrice: e.target.value,
-                      })
-                    }
-                    className="w-40 rounded-sm border border-[#dfd5c5] bg-white px-2.5 py-1"
-                  />
-                )}
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                <button
-                  type="button"
-                  onClick={() => handleRazorpayPayment(activeOrderSaree)}
-                  disabled={razorpayLoading}
-                  className="rounded-sm bg-[var(--dark-panel)] px-4 py-2.5 font-semibold text-[var(--accent-soft)]"
-                >
-                  {razorpayLoading
-                    ? "Opening..."
-                    : `Pay ₹${checkoutAmount} (Razorpay)`}
-                </button>
-                <a
-                  href={buildUpiIntentUrl(checkoutAmount, activeOrderSaree.code)}
-                  className="rounded-sm border border-[var(--dark-panel)] px-4 py-2.5 font-semibold"
-                >
-                  Pay via UPI App
-                </a>
-                <button
-                  type="button"
-                  onClick={handleCopyUpi}
-                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
-                >
-                  {copiedUpi ? "UPI Copied" : "Copy UPI ID"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowQr((s) => !s)}
-                  className="rounded-sm border border-[#dfd5c5] px-3 py-2.5"
-                >
-                  {showQr ? "Hide QR" : "Show QR"}
-                </button>
-              </div>
-
-              {showQr && (
-                <img
-                  src={withImgVer(QR_IMAGE_PATH)}
-                  alt="UPI QR"
-                  className="h-40 w-40 rounded-sm border object-contain"
-                />
-              )}
-
-              <input
-                placeholder="UTR / Payment Reference (optional)"
-                value={orderForm.utrNumber}
-                onChange={(e) =>
-                  setOrderForm({ ...orderForm, utrNumber: e.target.value })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                <button
-                  type="submit"
-                  className="flex-1 rounded-sm bg-[#1f4d36] py-2.5 font-semibold text-white"
-                >
-                  Confirm on WhatsApp
-                </button>
-                <button
-                  type="button"
-                  disabled={bookingOrder}
-                  onClick={() => bookShiprocketOrder(activeOrderSaree)}
-                  className="rounded-sm border border-[var(--dark-panel)] px-4 py-2.5 font-semibold"
-                >
-                  {bookingOrder ? "Booking..." : "Book Shiprocket"}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {wholesaleItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
-          <div className="w-full max-w-md rounded-sm bg-white p-6 text-[#2b1d16]">
-            <div className="flex items-start justify-between">
-              <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
-                Wholesale / B2B Quote
-              </h3>
-              <button type="button" onClick={() => setWholesaleItem(null)}>
-                ✕
-              </button>
-            </div>
-            <form
-              onSubmit={handleWholesaleSubmit}
-              className="mt-4 space-y-3 text-xs"
-            >
-              <input
-                required
-                placeholder="Buyer Name"
-                value={wholesaleForm.buyerName}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    buyerName: e.target.value,
-                  })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <input
-                placeholder="Shop / Firm Name"
-                value={wholesaleForm.businessName}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    businessName: e.target.value,
-                  })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <input
-                required
-                placeholder="City & Pincode"
-                value={wholesaleForm.cityPincode}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    cityPincode: e.target.value,
-                  })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <input
-                required
-                placeholder="Phone Number"
-                value={wholesaleForm.phone}
-                onChange={(e) =>
-                  setWholesaleForm({ ...wholesaleForm, phone: e.target.value })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <input
-                placeholder="Quantity / Sets"
-                value={wholesaleForm.quantitySets}
-                onChange={(e) =>
-                  setWholesaleForm({
-                    ...wholesaleForm,
-                    quantitySets: e.target.value,
-                  })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <textarea
-                rows={2}
-                placeholder="Notes / Shades"
-                value={wholesaleForm.notes}
-                onChange={(e) =>
-                  setWholesaleForm({ ...wholesaleForm, notes: e.target.value })
-                }
-                className="w-full rounded-sm border border-[#dfd5c5] px-3 py-2"
-              />
-              <button
-                type="submit"
-                className="w-full rounded-sm bg-[var(--dark-panel)] py-2.5 font-semibold text-[var(--accent-soft)]"
-              >
-                Send B2B Inquiry on WhatsApp
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {openPolicy && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4">
-          <div className="w-full max-w-lg rounded-sm bg-white p-6 text-xs text-[#2b1d16]">
-            <div className="flex items-start justify-between">
-              <div>
-                <h3 className="font-[family-name:var(--font-playfair)] text-xl font-semibold">
-                  {policyContent[openPolicy].title}
-                </h3>
-                <p className="text-[#7c5c4b]">
-                  {policyContent[openPolicy].updated}
-                </p>
-              </div>
-              <button type="button" onClick={() => setOpenPolicy(null)}>
-                ✕
-              </button>
-            </div>
-            <div className="mt-4 space-y-3">
-              {policyContent[openPolicy].sections.map((sec) => (
-                <div key={sec.heading}>
-                  <p className="font-semibold text-[#2b1d16]">{sec.heading}</p>
-                  <ul className="mt-1 list-disc pl-5 text-[#5c463b]">
-                    {sec.points.map((pt) => (
-                      <li key={pt}>{pt}</li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-    </main>
-  );
-}
+                <p className="rounded-sm bg-[#f7f5f0] px-3 py-
