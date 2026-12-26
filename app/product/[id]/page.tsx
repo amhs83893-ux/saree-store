@@ -39,6 +39,16 @@ type StoreReview = {
 };
 
 const REVIEWS_STORAGE_KEY = "sss_reviews_v1";
+const PAGE_IMG_VER = "v=20261226-1245";
+
+function withFreshVer(src: string) {
+  const base = withImgVer(src);
+  if (!base) return base;
+  const clean = base.replace(/([?&])v=[^&]+(&|$)/, (_, sep, end) =>
+    end ? sep : ""
+  );
+  return `${clean}${clean.includes("?") ? "&" : "?"}${PAGE_IMG_VER}`;
+}
 
 function ProductDetailContent() {
   const params = useParams<{ id: string }>();
@@ -55,18 +65,15 @@ function ProductDetailContent() {
   const [toast, setToast] = useState("");
   const [lightboxOpen, setLightboxOpen] = useState(false);
 
-  // PIN code checker
   const [checkPin, setCheckPin] = useState("");
   const [pinMsg, setPinMsg] = useState("");
 
-  // Reviews ("Real Customers, Real Elegance")
   const [reviews, setReviews] = useState<StoreReview[]>([]);
   const [reviewFormOpen, setReviewFormOpen] = useState(false);
   const [reviewerName, setReviewerName] = useState("");
   const [reviewerRating, setReviewerRating] = useState(5);
   const [reviewerComment, setReviewerComment] = useState("");
 
-  // Checkout modal
   const [orderOpen, setOrderOpen] = useState(false);
   const [fullName, setFullName] = useState("");
   const [callingNo, setCallingNo] = useState("");
@@ -133,9 +140,12 @@ function ProductDetailContent() {
 
   const mainImage = galleryImages[galleryIdx] ?? activeImage;
   const bagCount = bag.reduce((sum, e) => sum + e.qty, 0);
-  const totalPrice = (product.price || PRICE_PER_SAREE) * qty;
+  const unitPrice = product.price || PRICE_PER_SAREE;
+  const totalPrice = unitPrice * qty;
 
-  const productReviews = reviews.filter((r) => r.id.startsWith(`${product.id}-`));
+  const productReviews = reviews.filter((r) =>
+    r.id.startsWith(`${product.id}-`)
+  );
   const avgRating =
     productReviews.length > 0
       ? (
@@ -187,7 +197,10 @@ function ProductDetailContent() {
   }
 
   async function handleShareSaree() {
-    const url = typeof window !== "undefined" ? window.location.href : `${SITE_URL}/product/${product!.id}`;
+    const url =
+      typeof window !== "undefined"
+        ? window.location.href
+        : `${SITE_URL}/product/${product!.id}`;
     try {
       if (navigator.share) {
         await navigator.share({ title: product!.title, url });
@@ -315,10 +328,18 @@ function ProductDetailContent() {
     setOrderOpen(false);
   }
 
-  const relatedProducts = collections.filter((c) => c.id !== product.id).slice(0, 4);
+  const relatedProducts = collections
+    .filter((c) => c.id !== product.id)
+    .slice(0, 4);
 
   return (
     <main className="min-h-screen bg-[var(--bg-page)] text-[var(--text-main)]">
+      {/* Top Announcement */}
+      <div className="bg-[#111c30] px-4 py-1.5 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-[#d6e0f0]">
+        A Considered Collection • Shri Sharda Saree
+      </div>
+
+      {/* Header */}
       <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-8">
           <div className="flex items-center gap-4">
@@ -330,14 +351,14 @@ function ProductDetailContent() {
             </Link>
             <Link
               href="/"
-              className="font-[family-name:var(--font-playfair)] text-lg font-bold tracking-[0.1em]"
+              className="font-[family-name:var(--font-playfair)] text-lg font-bold tracking-[0.12em]"
             >
               SHRI SHARDA SAREE
             </Link>
           </div>
           <Link
             href="/shop"
-            className="rounded-sm bg-[var(--dark-panel)] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-soft)]"
+            className="rounded-sm bg-[#16233a] px-3.5 py-2 text-[11px] font-semibold uppercase tracking-wider text-white"
           >
             Bag ({bagCount})
           </Link>
@@ -352,14 +373,21 @@ function ProductDetailContent() {
 
       {/* TOP SECTION: GALLERY + DETAILS */}
       <section className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
+        <p className="mb-4 text-[11px] text-[var(--text-muted)]">
+          <Link href="/shop" className="hover:underline">
+            Sarees
+          </Link>{" "}
+          / <span>{product.title}</span>
+        </p>
+
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-          {/* Left: Main Image + Thumbnails + 4 Trust Badges */}
+          {/* Left: Main Image + Thumbnails */}
           <div className="space-y-4 lg:col-span-7">
             <div className="relative overflow-hidden rounded-sm border border-[var(--accent)]/40 bg-[var(--bg-surface)]">
               <img
-                src={withImgVer(mainImage)}
+                src={withFreshVer(mainImage)}
                 alt={`${product.title} - ${activeLabel}`}
-                className="aspect-[4/3] w-full object-contain bg-[#f8f5f0] sm:aspect-[3/2]"
+                className="aspect-[4/3] w-full bg-[#f8f5f0] object-contain sm:aspect-[3/2]"
               />
               <button
                 type="button"
@@ -384,7 +412,7 @@ function ProductDetailContent() {
                     }`}
                   >
                     <img
-                      src={withImgVer(img)}
+                      src={withFreshVer(img)}
                       alt={`View ${i + 1}`}
                       className="aspect-[3/4] w-full object-cover object-top"
                     />
@@ -392,67 +420,35 @@ function ProductDetailContent() {
                 ))}
               </div>
             )}
-
-            {/* 4 Trust Badges (like reference image) */}
-            <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-4">
-              <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider">
-                  ✓ Quality Checked
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  Every piece is inspected before dispatch
-                </p>
-              </div>
-              <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider">
-                  📦 Tracked Delivery
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  Domestic shipping with dispatch updates
-                </p>
-              </div>
-              <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider">
-                  ↺ Easy Assistance
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  Direct WhatsApp &amp; email support
-                </p>
-              </div>
-              <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-3">
-                <p className="text-[10px] font-bold uppercase tracking-wider">
-                  ✦ Made for Moments
-                </p>
-                <p className="mt-1 text-[11px] text-[var(--text-muted)]">
-                  Woven in Khairabad Bazar, Mau
-                </p>
-              </div>
-            </div>
           </div>
 
-          {/* Right: Title, PIN Checker, Qty, Share, Add to Bag, Product Details Table */}
+          {/* Right: Title, Price, Shades, PIN Checker, Qty, Share, Buttons, Biodata Table */}
           <div className="space-y-5 lg:col-span-5">
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[var(--text-muted)]">
+              <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--text-muted)]">
                 {product.category} • SKU: {activeCode}
               </p>
               <h1 className="mt-1 font-[family-name:var(--font-playfair)] text-2xl font-semibold sm:text-3xl">
                 {product.title}
               </h1>
-              <div className="mt-2 flex items-baseline gap-3">
-                <span className="text-2xl font-bold">
-                  ₹{product.price || PRICE_PER_SAREE}
-                </span>
-                <span className="text-xs text-[var(--text-muted)]">
-                  + shipping • GST 5% (HSN 5407)
+              <p className="mt-1 text-xs text-[var(--text-muted)]">
+                {product.fabric} • Direct from Mau
+              </p>
+              <div className="mt-3 flex items-baseline gap-2.5">
+                <span className="text-2xl font-bold">₹{unitPrice}.00</span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-[#16a34a]">
+                  In Stock
                 </span>
               </div>
+              <p className="mt-0.5 text-[11px] text-[var(--text-muted)]">
+                GST 5% (HSN 5407) • Prepaid Only • {LENGTH_INFO}
+              </p>
             </div>
 
             {product.variants && product.variants.length > 0 && (
               <div>
-                <p className="text-xs font-semibold text-[var(--text-muted)]">
-                  Shade:{" "}
+                <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)]">
+                  Choose Your Colour:{" "}
                   <span className="text-[var(--text-main)]">{activeLabel}</span>
                 </p>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -466,14 +462,14 @@ function ProductDetailContent() {
                           setSelectedCode(v.code);
                           setGalleryIdx(0);
                         }}
-                        className={`flex items-center gap-1.5 rounded-sm border px-2 py-1 text-[11px] ${
+                        className={`flex items-center gap-1.5 rounded-sm border px-2.5 py-1 text-[11px] ${
                           active
-                            ? "border-[var(--dark-panel)] bg-[var(--bg-soft)] font-semibold ring-1 ring-[var(--dark-panel)]"
+                            ? "border-[#16233a] bg-[#16233a] font-semibold text-white"
                             : "border-[var(--accent)]/35 bg-[var(--bg-surface)]"
                         }`}
                       >
                         <span
-                          className="h-3 w-3 rounded-full border border-black/20"
+                          className="h-3 w-3 rounded-full border border-white/40"
                           style={{ backgroundColor: v.swatch }}
                         />
                         {v.label}
@@ -484,7 +480,6 @@ function ProductDetailContent() {
               </div>
             )}
 
-            {/* PIN Code Checker */}
             <form onSubmit={handlePinCheck} className="space-y-1.5">
               <div className="flex gap-2">
                 <input
@@ -508,7 +503,6 @@ function ProductDetailContent() {
               )}
             </form>
 
-            {/* Qty + Share */}
             <div className="flex items-center justify-between border-y border-[var(--accent)]/25 py-3">
               <div className="flex items-center rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)]">
                 <button
@@ -536,19 +530,18 @@ function ProductDetailContent() {
               </button>
             </div>
 
-            {/* Add to Bag & Buy Now */}
             <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               <button
                 type="button"
                 onClick={addCurrentToBag}
-                className="rounded-sm border border-[var(--dark-panel)] bg-[var(--bg-surface)] py-3 text-xs font-semibold uppercase tracking-[0.16em]"
+                className="rounded-sm border border-[#16233a] bg-[var(--bg-surface)] py-3 text-xs font-semibold uppercase tracking-[0.16em]"
               >
                 🛍 Add to Bag
               </button>
               <button
                 type="button"
                 onClick={() => setOrderOpen(true)}
-                className="rounded-sm bg-[var(--dark-panel)] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-soft)]"
+                className="rounded-sm bg-[#16233a] py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white"
               >
                 Buy Now • ₹{totalPrice}
               </button>
@@ -573,16 +566,46 @@ function ProductDetailContent() {
               <p className="mt-3 mb-1.5 text-[11px] font-semibold">Blouse</p>
               <div className="grid grid-cols-3 gap-y-2">
                 <span className="text-[var(--text-muted)]">Fabric</span>
-                <span className="col-span-2">Matching woven blouse piece (0.8m)</span>
+                <span className="col-span-2">
+                  Matching woven blouse piece (0.8m)
+                </span>
                 <span className="text-[var(--text-muted)]">Note</span>
                 <span className="col-span-2">{product.note}</span>
               </div>
             </div>
           </div>
         </div>
+
+        {/* 3 Trust Cards (Reliable Dispatch, Secure Checkout, Human Support) */}
+        <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-5 text-center">
+            <p className="text-xs font-bold uppercase tracking-wider">
+              📦 Reliable Dispatch
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Packed and sent with tracking updates
+            </p>
+          </div>
+          <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-5 text-center">
+            <p className="text-xs font-bold uppercase tracking-wider">
+              🔒 Secure Checkout
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Your Razorpay &amp; UPI payment details stay protected
+            </p>
+          </div>
+          <div className="rounded-sm border border-[var(--accent)]/30 bg-[var(--bg-surface)] p-5 text-center">
+            <p className="text-xs font-bold uppercase tracking-wider">
+              💬 Human Support
+            </p>
+            <p className="mt-1 text-xs text-[var(--text-muted)]">
+              Reach Shri Sharda Saree care team on WhatsApp
+            </p>
+          </div>
+        </div>
       </section>
 
-      {/* SCROLL SECTION: REAL CUSTOMERS, REAL ELEGANCE (Reviews) */}
+      {/* REVIEWS SECTION */}
       <section className="border-t border-[var(--accent)]/30 bg-[var(--bg-surface)]/50 py-12">
         <div className="mx-auto max-w-6xl px-4 sm:px-8">
           <div className="text-center">
@@ -593,14 +616,17 @@ function ProductDetailContent() {
               Real Customers, Real Elegance
             </h2>
             <p className="mt-1 text-xs text-[var(--text-muted)]">
-              Every review is checked against a completed Shri Sharda Saree purchase.
+              Every review is checked against a completed Shri Sharda Saree
+              purchase.
             </p>
           </div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 rounded-sm border border-[var(--accent)]/35 bg-[var(--bg-page)] p-6 md:grid-cols-12">
             <div className="flex flex-col items-center justify-center border-b border-[var(--accent)]/20 pb-4 md:col-span-3 md:border-r md:border-b-0 md:pb-0">
               <p className="text-3xl font-bold">{avgRating}</p>
-              <p className="text-xs tracking-widest text-[var(--accent)]">☆☆☆☆☆</p>
+              <p className="text-xs tracking-widest text-[var(--accent)]">
+                ☆☆☆☆☆
+              </p>
               <p className="mt-1 text-[11px] text-[var(--text-muted)]">
                 {productReviews.length} verified reviews
               </p>
@@ -608,7 +634,9 @@ function ProductDetailContent() {
 
             <div className="space-y-1.5 text-[11px] text-[var(--text-muted)] md:col-span-5">
               {[5, 4, 3, 2, 1].map((star) => {
-                const count = productReviews.filter((r) => r.rating === star).length;
+                const count = productReviews.filter(
+                  (r) => r.rating === star
+                ).length;
                 const pct =
                   productReviews.length > 0
                     ? Math.round((count / productReviews.length) * 100)
@@ -618,7 +646,7 @@ function ProductDetailContent() {
                     <span className="w-10">{star} star</span>
                     <div className="h-2.5 flex-1 rounded-sm bg-[var(--bg-soft)]">
                       <div
-                        className="h-2.5 rounded-sm bg-[var(--dark-panel)]"
+                        className="h-2.5 rounded-sm bg-[#16233a]"
                         style={{ width: `${pct}%` }}
                       />
                     </div>
@@ -632,7 +660,7 @@ function ProductDetailContent() {
               <button
                 type="button"
                 onClick={() => setReviewFormOpen((v) => !v)}
-                className="rounded-sm bg-[var(--dark-panel)] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-soft)]"
+                className="rounded-sm bg-[#16233a] px-5 py-3 text-[11px] font-semibold uppercase tracking-wider text-white"
               >
                 Write a Store Review
               </button>
@@ -702,7 +730,9 @@ function ProductDetailContent() {
                         {"★".repeat(rev.rating)} • {rev.date}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-[var(--text-muted)]">{rev.comment}</p>
+                    <p className="mt-1.5 text-[var(--text-muted)]">
+                      {rev.comment}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -711,33 +741,92 @@ function ProductDetailContent() {
         </div>
       </section>
 
-      {/* RELATED SAREES */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
-        <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold">
-          More from Shri Sharda Saree
-        </h2>
+      {/* YOU MAY ALSO LIKE */}
+      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+        <div className="flex items-end justify-between">
+          <h2 className="font-[family-name:var(--font-playfair)] text-2xl font-semibold">
+            You may also like
+          </h2>
+          <Link
+            href="/shop"
+            className="text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] hover:underline"
+          >
+            View All Sarees →
+          </Link>
+        </div>
         <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-4">
           {relatedProducts.map((rel) => (
             <Link
               key={rel.id}
               href={`/product/${rel.id}`}
-              className="overflow-hidden rounded-sm border border-[var(--accent)]/35 bg-[var(--bg-surface)]"
+              className="group overflow-hidden rounded-sm border border-[var(--accent)]/35 bg-[var(--bg-surface)]"
             >
-              <img
-                src={withImgVer(rel.image)}
-                alt={rel.title}
-                className="aspect-[3/4] w-full object-cover object-top"
-              />
+              <div className="relative aspect-[3/4] overflow-hidden bg-[var(--bg-soft)]">
+                <img
+                  src={withFreshVer(rel.image)}
+                  alt={rel.title}
+                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                />
+                <span className="absolute top-2.5 left-2.5 rounded-sm bg-white/95 px-2 py-0.5 text-[9px] font-semibold uppercase text-[#16233a]">
+                  NEW ARRIVAL
+                </span>
+              </div>
               <div className="p-3">
                 <p className="truncate text-xs font-semibold">{rel.title}</p>
-                <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                  ₹{rel.price}
-                </p>
+                <p className="mt-0.5 text-xs font-bold">₹{rel.price}.00</p>
               </div>
             </Link>
           ))}
         </div>
       </section>
+
+      {/* DARK FOOTER */}
+      <footer className="bg-[#16233a] text-[#d6e0f0]">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-6 py-12 text-xs sm:grid-cols-2 lg:grid-cols-4 sm:px-8">
+          <div className="space-y-2">
+            <p className="font-[family-name:var(--font-playfair)] text-base font-semibold text-white">
+              SHRI SHARDA SAREE
+            </p>
+            <p className="leading-relaxed text-[#a8b7cf]">
+              Powerloom sarees ({LENGTH_INFO}), retail ₹{PRICE_PER_SAREE}, and
+              wholesale dispatch from Khairabad Bazar, Mau, UP.
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-white">
+              Shop
+            </p>
+            <p>
+              <Link href="/shop" className="hover:text-white">
+                All Sarees
+              </Link>
+            </p>
+            <p>
+              <Link href="/" className="hover:text-white">
+                Home &amp; Wholesale
+              </Link>
+            </p>
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-white">
+              Contact
+            </p>
+            <p>Mau ({PICKUP_PINCODE})</p>
+            <p>WhatsApp: +{WHATSAPP_NUMBER}</p>
+            <p className="break-all">{SUPPORT_EMAIL}</p>
+          </div>
+          <div className="space-y-1.5">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-white">
+              Payments
+            </p>
+            <p>Razorpay • UPI • QR</p>
+            <p>GST 5% (HSN 5407)</p>
+          </div>
+        </div>
+        <div className="border-t border-white/10 px-6 py-4 text-center text-[11px] text-[#9aa9c2]">
+          © 2026 Shri Sharda Saree. All rights reserved.
+        </div>
+      </footer>
 
       {/* LIGHTBOX */}
       {lightboxOpen && (
@@ -757,7 +846,7 @@ function ProductDetailContent() {
               Close ✕
             </button>
             <img
-              src={withImgVer(mainImage)}
+              src={withFreshVer(mainImage)}
               alt={product.title}
               className="max-h-[80vh] w-auto object-contain"
             />
@@ -841,13 +930,15 @@ function ProductDetailContent() {
                   type="button"
                   onClick={handleRazorpay}
                   disabled={razorpayLoading}
-                  className="rounded-sm bg-[var(--dark-panel)] px-4 py-2.5 font-semibold text-[var(--accent-soft)]"
+                  className="rounded-sm bg-[#16233a] px-4 py-2.5 font-semibold text-white"
                 >
-                  {razorpayLoading ? "Opening..." : `Pay ₹${totalPrice} (Razorpay)`}
+                  {razorpayLoading
+                    ? "Opening..."
+                    : `Pay ₹${totalPrice} (Razorpay)`}
                 </button>
                 <a
                   href={buildUpiIntentUrl(totalPrice, activeCode)}
-                  className="rounded-sm border border-[var(--dark-panel)] px-4 py-2.5 font-semibold"
+                  className="rounded-sm border border-[#16233a] px-4 py-2.5 font-semibold"
                 >
                   Pay via UPI App
                 </a>
@@ -869,7 +960,7 @@ function ProductDetailContent() {
 
               {showQr && (
                 <img
-                  src={withImgVer(QR_IMAGE_PATH)}
+                  src={withFreshVer(QR_IMAGE_PATH)}
                   alt="UPI QR"
                   className="h-40 w-40 rounded-sm border object-contain"
                 />
@@ -888,7 +979,9 @@ function ProductDetailContent() {
               >
                 Confirm on WhatsApp
               </button>
-              <p className="text-[11px] text-[#7c5c4b]">Support: {SUPPORT_EMAIL}</p>
+              <p className="text-[11px] text-[#7c5c4b]">
+                Support: {SUPPORT_EMAIL}
+              </p>
             </form>
           </div>
         </div>
