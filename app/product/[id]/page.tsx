@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useParams, useSearchParams } from "next/navigation";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 
 declare global {
   interface Window {
@@ -228,7 +228,7 @@ const collections: SareeItem[] = [
   { id: "cs-1261-set", code: "1261-A", category: "Powerloom", badge: "SKU 1261 • 6 Shades", title: "Zari Border Loom — SKU 1261", price: PRICE_PER_SAREE, lengthInfo: LENGTH_INFO, fabric: "Powerloom weave with contrast zari border", borderInfo: "Woven pallu with tassels", note: "6 shades available", image: sku1261Variants[0].image, variants: sku1261Variants },
 ];
 
-export default function ProductDetailPage() {
+function ProductDetailContent() {
   const params = useParams<{ id: string }>();
   const searchParams = useSearchParams();
   const product = useMemo(
@@ -779,5 +779,19 @@ export default function ProductDetailPage() {
         </div>
       )}
     </main>
+  );
+}
+
+export default function ProductDetailPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="mx-auto max-w-4xl px-4 py-16 text-center text-sm">
+          Loading product...
+        </main>
+      }
+    >
+      <ProductDetailContent />
+    </Suspense>
   );
 }
