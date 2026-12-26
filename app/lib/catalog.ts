@@ -157,6 +157,25 @@ const sku1297MintImages = [
   "/saree/1297%20-%20Mint%20Green%20Pink%20Border%20Cotton%20Buti%20CloseUp%20view.webp",
 ];
 
+const SKU1305_FOLDER = "/saree/SKU1305%20Checks%20Cotton%20Saree%20with%20Blouse";
+
+const sku1305BlackGreyImages = [
+  `${SKU1305_FOLDER}/SKU1305%20Black%20Grey%20Border%20Cotton%20Saree.webp`,
+  `${SKU1305_FOLDER}/SKU1305%20Black%20Grey%20Border%20Cotton%20Saree%20side.webp`,
+  `${SKU1305_FOLDER}/SKU1305%20Black%20Grey%20Border%20Cotton%20Saree%20back.webp`,
+  `${SKU1305_FOLDER}/SKU1305%20Black%20Grey%20Border%20Cotton%20Saree%20CloseUp.webp`,
+];
+
+export const sku1305Variants: SareeVariant[] = [
+  {
+    code: "1305-BG",
+    label: "Black & Grey Border",
+    swatch: "#2c2f33",
+    image: sku1305BlackGreyImages[0],
+    images: sku1305BlackGreyImages,
+  },
+];
+
 const SKU1311_FOLDER = "/saree/SKU1311%20Checks%20Butta%20Cotton%20Silk";
 
 export const sku1311Variants: SareeVariant[] = [
@@ -256,6 +275,7 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 export const collections: SareeItem[] = [
+  { id: "checks-cotton-1305", code: "1305-BG", category: "Cotton Silk", badge: "SKU 1305 • New", title: "Checks Cotton Saree with Blouse — 1305", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft breathable checks cotton weave with blouse piece", borderInfo: "Contrast black & grey woven border", note: "Black & Grey Border", image: sku1305Variants[0].image, variants: sku1305Variants },
   { id: "checks-butta-1311", code: "1311-BK", category: "Cotton Silk", badge: "SKU 1311 • 4 Shades", title: "Checks Butta Cotton Silk — 1311", price: 699, lengthInfo: LENGTH_INFO, fabric: "Checks butta cotton silk weave with tassel pallu", borderInfo: "Copper zari border & pallu", note: "Black, Grey Blue, Maroon & Royal Blue", image: sku1311Variants[0].image, variants: sku1311Variants },
   { id: "paisley-copper-1298", code: "1298-BK", category: "Banarasi Silk", badge: "SKU 1298 • 6 Shades", title: "Paisley Buta Copper Zari Silk — 1298", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft silk weave with woven paisley buta motifs", borderInfo: "Copper zari border & pallu", note: "Black, Blue, Dark Purple, Mauve, Purple & Red", image: sku1298Variants[0].image, variants: sku1298Variants },
   { id: "cream-cotton-1274", code: "1274-CG", category: "Cotton Silk", badge: "SKU 1274 • 4 Shades", title: "Cream Border Cotton — 1274", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft cream cotton weave with contrast border", borderInfo: "Green, Lavender, Pink & Sage Green borders", note: "4 shades available", image: sku1274Variants[0].image, variants: sku1274Variants },
