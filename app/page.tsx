@@ -1576,13 +1576,10 @@ export default function HomePage() {
           {lookbookCards.map((card, cardIdx) => {
             const currentIdx = lookbookSlideIndices[cardIdx] ?? 0;
             const currentImg = card.images[currentIdx] ?? card.images[0];
-
-            return (
-              const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
-   const shopHref = skuMatch
-     ? `/shop?category=${encodeURIComponent(card.category)}&q=${encodeURIComponent(skuMatch)}`
-     : `/shop?category=${encodeURIComponent(card.category)}`;
-
+const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
+      const shopHref = skuMatch
+        ? `/shop?category=${encodeURIComponent(card.category)}&q=${encodeURIComponent(skuMatch)}`
+        : `/shop?category=${encodeURIComponent(card.category)}`;
    return (
      <div
        key={card.title}
