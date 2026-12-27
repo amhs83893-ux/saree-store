@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import React, { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import React, { Suspense, useEffect, useMemo, useState } from "react";
 import {
   collections,
   LENGTH_INFO,
@@ -31,7 +32,8 @@ const shades = [
 
 type SortOption = "newest" | "price-low" | "price-high" | "title";
 
-export default function ShopPage() {
+function ShopContent() {
+  const searchParams = useSearchParams();
   const [selectedCategory, setSelectedCategory] =
     useState<"All" | SareeItem["category"]>("All");
   const [selectedShade, setSelectedShade] = useState("All");
@@ -39,6 +41,17 @@ export default function ShopPage() {
   const [search, setSearch] = useState("");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
   const [cols, setCols] = useState<3 | 4>(4);
+
+  useEffect(() => {
+    const cat = searchParams.get("category");
+    const q = searchParams.get("q");
+    if (cat && categories.includes(cat as "All" | SareeItem["category"])) {
+      setSelectedCategory(cat as "All" | SareeItem["category"]);
+    }
+    if (q !== null) {
+      setSearch(q);
+    }
+  }, [searchParams]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -82,8 +95,11 @@ export default function ShopPage() {
               SHRI SHARDA SAREE
             </Link>
             <nav className="hidden items-center gap-4 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)] md:flex">
+              <Link href="/#lookbook" className="hover:text-[var(--text-main)]">
+                Lookbook
+              </Link>
               <Link href="/shop" className="text-[var(--text-main)]">
-                New Arrivals
+                Shop
               </Link>
               <button
                 type="button"
@@ -99,7 +115,7 @@ export default function ShopPage() {
               >
                 Cotton Silk
               </button>
-              <Link href="/#collections" className="hover:text-[var(--text-main)]">
+              <Link href="/#wholesale-b2b" className="hover:text-[var(--text-main)]">
                 Wholesale
               </Link>
             </nav>
@@ -322,5 +338,13 @@ export default function ShopPage() {
         </div>
       </section>
     </main>
+  );
+}
+
+export default function ShopPage() {
+  return (
+    <Suspense fallback={<div className="p-8 text-xs">Loading shop...</div>}>
+      <ShopContent />
+    </Suspense>
   );
 }
