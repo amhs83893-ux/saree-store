@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261226-1227";
+export const IMG_VER = "v=20261227-1806";
 
 export function withImgVer(src: string) {
   if (!src) return src;
@@ -229,6 +229,145 @@ export const sku1311Variants: SareeVariant[] = [
   },
 ];
 
+const SKU1312_FOLDER =
+  "/saree/SKU1312%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border";
+
+export const sku1312Variants: SareeVariant[] = [
+  {
+    code: "1312-BG",
+    label: "Bottle Green",
+    swatch: "#164232",
+    image: `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-Side.webp`,
+    images: [
+      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-Side.webp`,
+      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-Back.webp`,
+      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-TB",
+    label: "Teal Blue",
+    swatch: "#1c6b78",
+    image: `${SKU1312_FOLDER}/1312-Teal-Blue-Banarasi-Soft-Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/1312-Teal-Blue-Banarasi-Soft-Silk.webp`,
+      `${SKU1312_FOLDER}/1312-Teal-Blue-Banarasi-Soft-Silk-Side.webp`,
+      `${SKU1312_FOLDER}/1312-Teal-Blue-Banarasi-Soft-Silk-Back.webp`,
+      `${SKU1312_FOLDER}/1312-Teal-Blue-Banarasi-Soft-Silk-CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-BL",
+    label: "Blue",
+    swatch: "#265599",
+    image: `${SKU1312_FOLDER}/SKU1312%20Blue%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Blue%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Blue%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Blue%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Blue%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-DM",
+    label: "Dark Maroon",
+    swatch: "#4a1219",
+    image: `${SKU1312_FOLDER}/SKU1312%20Dark%20Maroon%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Dark%20Maroon%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Dark%20Maroon%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Dark%20Maroon%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Dark%20Maroon%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-MR",
+    label: "Maroon Red",
+    swatch: "#8c1d28",
+    image: `${SKU1312_FOLDER}/SKU1312%20Maroon%20Red%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Maroon%20Red%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Maroon%20Red%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Maroon%20Red%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Maroon%20Red%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-NB",
+    label: "Navy Blue",
+    swatch: "#192b52",
+    image: `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-PR",
+    label: "Purple",
+    swatch: "#633282",
+    image: `${SKU1312_FOLDER}/SKU1312%20Purple%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Purple%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Purple%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Purple%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Purple%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-RG",
+    label: "Rama Green",
+    swatch: "#156d6b",
+    image: `${SKU1312_FOLDER}/SKU1312%20Rama%20Green%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Rama%20Green%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rama%20Green%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rama%20Green%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rama%20Green%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-RP",
+    label: "Rani Pink",
+    swatch: "#b8286a",
+    image: `${SKU1312_FOLDER}/SKU1312%20Rani%20Pink%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Rani%20Pink%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rani%20Pink%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rani%20Pink%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Rani%20Pink%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-TG",
+    label: "Teal Green",
+    swatch: "#1f7a6d",
+    image: `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk%20Back%20%282%29.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Teal%20Green%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+  {
+    code: "1312-WP",
+    label: "Wine Purple",
+    swatch: "#592347",
+    image: `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk.webp`,
+    images: [
+      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20Back%20%282%29.webp`,
+      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20CloseUp.webp`,
+    ],
+  },
+];
+
 export const sku1298Variants: SareeVariant[] = [
   { code: "1298-BK", label: "Black", swatch: "#1e1e22", image: sku1298BlackImages[0], images: sku1298BlackImages },
   { code: "1298-BL", label: "Blue", swatch: "#265599", image: sku1298BlueImages[0], images: sku1298BlueImages },
@@ -275,6 +414,7 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 export const collections: SareeItem[] = [
+  { id: "copper-zari-1312", code: "1312-BG", category: "Cotton Silk", badge: "SKU 1312 • 11 Shades", title: "Copper Zari Cotton Silk — 1312", price: 699, lengthInfo: LENGTH_INFO, fabric: "Cotton silk weave with copper zari border", borderInfo: "Copper zari border & pallu", note: "11 shades available", image: sku1312Variants[0].image, variants: sku1312Variants },
   { id: "checks-cotton-1305", code: "1305-BG", category: "Cotton Silk", badge: "SKU 1305 • New", title: "Checks Cotton Saree with Blouse — 1305", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft breathable checks cotton weave with blouse piece", borderInfo: "Contrast black & grey woven border", note: "Black & Grey Border", image: sku1305Variants[0].image, variants: sku1305Variants },
   { id: "checks-butta-1311", code: "1311-BK", category: "Cotton Silk", badge: "SKU 1311 • 4 Shades", title: "Checks Butta Cotton Silk — 1311", price: 699, lengthInfo: LENGTH_INFO, fabric: "Checks butta cotton silk weave with tassel pallu", borderInfo: "Copper zari border & pallu", note: "Black, Grey Blue, Maroon & Royal Blue", image: sku1311Variants[0].image, variants: sku1311Variants },
   { id: "paisley-copper-1298", code: "1298-BK", category: "Banarasi Silk", badge: "SKU 1298 • 6 Shades", title: "Paisley Buta Copper Zari Silk — 1298", price: 699, lengthInfo: LENGTH_INFO, fabric: "Soft silk weave with woven paisley buta motifs", borderInfo: "Copper zari border & pallu", note: "Black, Blue, Dark Purple, Mauve, Purple & Red", image: sku1298Variants[0].image, variants: sku1298Variants },
