@@ -1578,18 +1578,37 @@ export default function HomePage() {
             const currentImg = card.images[currentIdx] ?? card.images[0];
 
             return (
-              <div
-                key={card.title}
-                className="group relative h-80 overflow-hidden rounded-sm border border-[var(--accent)]/65 bg-[var(--dark-panel)] shadow-md sm:h-96"
-              >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedCategory(card.category);
-                    document
-                      .getElementById("collections")
-                      ?.scrollIntoView({ behavior: "smooth" });
-                  }}
+              const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
+   const shopHref = skuMatch
+     ? `/shop?category=${encodeURIComponent(card.category)}&q=${encodeURIComponent(skuMatch)}`
+     : `/shop?category=${encodeURIComponent(card.category)}`;
+
+   return (
+     <div
+       key={card.title}
+       className="group relative h-80 overflow-hidden rounded-sm border border-[var(--accent)]/65 bg-[var(--dark-panel)] shadow-md sm:h-96"
+     >
+       <a href={shopHref} className="block h-full w-full text-left">
+         <img
+           src={withImgVer(currentImg)}
+           alt={card.title}
+           onError={(e) => {
+             e.currentTarget.onerror = null;
+             e.currentTarget.src = withImgVer("/saree/Silk-saree.jpeg");
+           }}
+           className="h-full w-full object-cover object-top transition duration-700 group-hover:scale-105"
+         />
+         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+         <div className="absolute right-5 bottom-11 left-5 text-white">
+           <p className="text-[10px] font-semibold uppercase tracking-[0.24em] text-[var(--accent-soft)]">
+             {card.tag} • {currentIdx + 1}/{card.images.length}
+           </p>
+           <h3 className="mt-1 font-[family-name:var(--font-playfair)] text-xl font-semibold">
+             {card.title}
+           </h3>
+           <p className="mt-1 text-xs text-[#ede3d8]">{card.caption}</p>
+         </div>
+       </a>
                   className="h-full w-full text-left"
                 >
                   <img
