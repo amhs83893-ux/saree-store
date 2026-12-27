@@ -800,7 +800,7 @@ export default function HomePage() {
   const [themeName, setThemeName] = useState<ThemeKey>("royal-maroon");
   const [activeBanner, setActiveBanner] = useState(0);
   const [pauseBanner, setPauseBanner] = useState(false);
-  const [lookbookSlideIndices, setLookbookSlideIndices] = useState<number[]>([
+  const [lookbookSlideIndices, setlookbookSlideIndices] = useState<number[]>([
     0, 0, 0,
   ]);
 
@@ -855,7 +855,7 @@ export default function HomePage() {
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      setLookbookSlideIndices((prev) =>
+      setlookbookSlideIndices((prev) =>
         prev.map((idx, cardIdx) => {
           const total = lookbookCards[cardIdx]?.images.length || 1;
           return (idx + 1) % total;
@@ -1367,15 +1367,9 @@ export default function HomePage() {
       <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-4 py-4 sm:px-8">
           <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
-            <a href="#collections" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-              Collections
-            </a>
-            <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-              Lookbook
-            </a>
-            <a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-              Wholesale
-            </a>
+        <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Lookbook</a>
+<a href="/shop" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Shop</a>
+<a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Wholesale</a>
           </nav>
 
           <div className="col-span-2 md:col-span-1 md:text-center">
@@ -1626,7 +1620,7 @@ export default function HomePage() {
                       type="button"
                       aria-label={`${card.title} photo ${i + 1}`}
                       onClick={() =>
-                        setLookbookSlideIndices((prev) =>
+                        setlookbookSlideIndices((prev) =>
                           prev.map((val, idx) => (idx === cardIdx ? i : val))
                         )
                       }
