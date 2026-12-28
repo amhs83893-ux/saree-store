@@ -1977,31 +1977,9 @@ const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
                   <button
                     type="button"
                     onClick={() => setOpenPolicy("terms")}
-                "use client";
+             
 
-import Link from "next/link";
-import React, { useEffect, useState } from "react";
 
-declare global {
-  interface Window {
-    Razorpay?: new (options: Record<string, unknown>) => {
-      open: () => void;
-    };
-  }
-}
-
-const WHATSAPP_NUMBER = "919236760668";
-const SITE_URL = "https://shrishardasaree.com";
-const PRICE_PER_SAREE = 699;
-const LENGTH_INFO = "6.1m Saree + 0.8m Blouse";
-const UPI_ID = "9236069089.ibz@icici";
-const PAYEE_NAME = "Shri Sharda Saree";
-const SUPPORT_EMAIL = "shrishardasareefizr@gmail.com";
-const QR_IMAGE_PATH = "/saree/qr.png";
-const PICKUP_PINCODE = "276403";
-const ORDERS_STORAGE_KEY = "sss_orders_v1";
-const BAG_STORAGE_KEY = "sss_bag_v1";
-const IMG_VER = "v=20261226-1312";
 
 function withImgVer(src: string) {
   if (!src) return src;
