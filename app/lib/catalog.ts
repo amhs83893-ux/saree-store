@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261228-1312-v2";
+export const IMG_VER = "v=20261228-1312-v3";
 
 export function withImgVer(src: string) {
   if (!src) return src;
