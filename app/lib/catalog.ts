@@ -361,7 +361,7 @@ export const sku1312Variants: SareeVariant[] = [
     images: [
       `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk.webp`,
       `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20Side.webp`,
-      `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20Back.webp`,
+     `${SKU1312_FOLDER}/SKU1312%20WinePurple%20Cotton%20Silk%20Back.webp`,
       `${SKU1312_FOLDER}/SKU1312%20Wine%20Purple%20Cotton%20Silk%20CloseUp.webp`,
     ],
   },
