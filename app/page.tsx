@@ -1977,15 +1977,7 @@ const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
                   <button
                     type="button"
                     onClick={() => setOpenPolicy("terms")}
-             
-
-
-
-function withImgVer(src: string) {
-  if (!src) return src;
-  return `${src}${src.includes("?") ? "&" : "?"}${IMG_VER}`;
-}
-
+          
 type ThemeKey = "ivory-zari" | "royal-maroon" | "emerald-gold";
 
 const themeLabels: Record<ThemeKey, string> = {
