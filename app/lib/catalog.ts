@@ -300,7 +300,7 @@ export const sku1312Variants: SareeVariant[] = [
     image: `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk.webp`,
     images: [
       `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk.webp`,
-      `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20Side.webp`,
+    ${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20Side.webp
       `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20Back.webp`,
       `${SKU1312_FOLDER}/SKU1312%20Navy%20Blue%20Cotton%20Silk%20CloseUp.webp`,
     ],
