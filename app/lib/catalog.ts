@@ -240,9 +240,9 @@ export const sku1312Variants: SareeVariant[] = [
     image: `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk.webp`,
     images: [
       `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk.webp`,
-      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-Side.webp`,
-      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-Back.webp`,
-      `${SKU1312_FOLDER}/1312-Bottle-Green-Banarasi-Soft-Silk-CloseUp.webp`,
+     `${SKU1312_FOLDER}/1312-Bottle-Green-Soft-Silk%20Side.webp`,
+      `${SKU1312_FOLDER}/1312-Bottle-Green-Soft-Silk%20Back.webp`,
+      `${SKU1312_FOLDER}/1312-Bottle-Green-Soft-Silk%20CloseUp.webp`,
     ],
   },
   {
