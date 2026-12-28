@@ -14,7 +14,6 @@ import {
 const categories: Array<"All" | SareeItem["category"]> = [
   "All",
   "Powerloom",
-  "Kashmiri Linen",
   "Banarasi Silk",
   "Cotton Silk",
 ];
