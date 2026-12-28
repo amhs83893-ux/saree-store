@@ -1976,14 +1976,6 @@ const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
                 <li>
                   <button
 
-const PAISLEY_1298_FOLDER =
-  "/saree/Women%27s%20Paisley%20Buta%20Copper%20Zari%20Border%20Soft%20Silk_1298";
-
-const sku1298BlackImages = [
-  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree.jpg`,
-  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20Back.webp`,
-  `${PAISLEY_1298_FOLDER}/Black%20Paisley%20Copper%20Zari%20Saree%20CloseUp.webp`,
-];
 
 const sku1298BlueImages = [
   `${PAISLEY_1298_FOLDER}/Blue%20Paisley%20Zari%20Saree.jpg`,
