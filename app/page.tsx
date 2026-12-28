@@ -253,7 +253,7 @@ const heroBanners = [
     src: sku1298BlackImages[0],
     alt: "Paisley Buta Copper Zari Border Soft Silk Saree 1298",
     kicker: "NEW ARRIVAL • SKU 1298 (6 SHADES)",
-    title: "Paisley Buta Copper Zari Silk — 1298",
+    title: "Paisley Buta Copper  Silk — 1298",
     subtitle: `Black, Blue, Dark Purple, Mauve, Purple & Red (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
   },
   {
