@@ -1975,11 +1975,6 @@ const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
                 </li>
                 <li>
                   <button
-                    type="button"
-  
-  "royal-maroon": "Maroon",
-  "emerald-gold": "Emerald",
-};
 
 const PAISLEY_1298_FOLDER =
   "/saree/Women%27s%20Paisley%20Buta%20Copper%20Zari%20Border%20Soft%20Silk_1298";
