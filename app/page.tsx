@@ -282,7 +282,7 @@ const heroBanners = [
 type SareeItem = {
   id: string;
   code: string;
-  category: "Powerloom" | "Kashmiri Linen" | "Banarasi Silk" | "Cotton Silk";
+  category: "Powerloom" | "Banarasi Silk" | "Cotton Silk";
   badge: string;
   title: string;
   price: number;
@@ -516,19 +516,6 @@ const collections: SareeItem[] = [
     image: "/saree/power-loom-1.jpeg",
   },
   {
-    id: "kashmiri-linen-saree",
-    code: "SSS-KL-699",
-    category: "Kashmiri Linen",
-    badge: "Kashmiri Linen",
-    title: "Kashmiri Linen Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Lightweight and comfortable linen texture",
-    borderInfo: "Clean border and classic pallu stripes",
-    note: "Soft feel suited for year-round comfort and easy styling",
-    image: "/saree/kashmiri-linen.jpeg",
-  },
-  {
     id: "banarasi-silk-saree",
     code: "SSS-BS-699",
     category: "Banarasi Silk",
@@ -540,19 +527,6 @@ const collections: SareeItem[] = [
     borderInfo: "Traditional border and ornate pallu motif",
     note: "Classic pick for festive gatherings and special occasions",
     image: "/saree/Maroon_Silk_Saree.jpg",
-  },
-  {
-    id: "cotton-silk-saree",
-    code: "SSS-CS-699",
-    category: "Cotton Silk",
-    badge: "Cotton Silk",
-    title: "Cotton Silk Saree",
-    price: PRICE_PER_SAREE,
-    lengthInfo: LENGTH_INFO,
-    fabric: "Soft cotton-silk blended weave",
-    borderInfo: "Neat border and refined pallu finish",
-    note: "Easy drape with subtle sheen for everyday elegance",
-    image: "/saree/Silk-saree.jpeg",
   },
   {
     id: "cs-1133-set",
@@ -611,7 +585,6 @@ const lookbookCards = [
 const filterOptions: Array<"All" | SareeItem["category"]> = [
   "All",
   "Powerloom",
-  "Kashmiri Linen",
   "Banarasi Silk",
   "Cotton Silk",
 ];
@@ -619,7 +592,6 @@ const filterOptions: Array<"All" | SareeItem["category"]> = [
 const filterLabels: Record<"All" | SareeItem["category"], string> = {
   All: "All Sarees",
   Powerloom: "Powerloom",
-  "Kashmiri Linen": "Kashmiri Linen",
   "Banarasi Silk": "Banarasi Silk",
   "Cotton Silk": "Cotton Silk",
 };
@@ -1367,9 +1339,24 @@ export default function HomePage() {
       <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
         <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-4 py-4 sm:px-8">
           <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
-        <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Lookbook</a>
-<a href="/shop" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Shop</a>
-<a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">Wholesale</a>
+            <a
+              href="#lookbook"
+              className="whitespace-nowrap transition hover:text-[var(--text-main)]"
+            >
+              Lookbook
+            </a>
+            <a
+              href="/shop"
+              className="whitespace-nowrap transition hover:text-[var(--text-main)]"
+            >
+              Shop
+            </a>
+            <a
+              href="#wholesale-b2b"
+              className="whitespace-nowrap transition hover:text-[var(--text-main)]"
+            >
+              Wholesale
+            </a>
           </nav>
 
           <div className="col-span-2 md:col-span-1 md:text-center">
