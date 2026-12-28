@@ -535,7 +535,7 @@ export const collections: SareeItem[] = [
     code: "1298-BK",
     category: "Banarasi Silk",
     badge: "SKU 1298 • 6 Shades",
-    title: "Paisley Buta Copper Zari Silk — 1298",
+    title: "Paisley Buta Copper Silk — 1298",
     price: PRICE_PER_SAREE,
     lengthInfo: LENGTH_INFO,
     fabric: "Soft silk weave with woven paisley buta motifs",
