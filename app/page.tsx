@@ -1976,12 +1976,7 @@ const skuMatch = card.tag.match(/\d{4}/)?.[0] ?? "";
                 <li>
                   <button
                     type="button"
-                    onClick={() => setOpenPolicy("terms")}
-          
-type ThemeKey = "ivory-zari" | "royal-maroon" | "emerald-gold";
-
-const themeLabels: Record<ThemeKey, string> = {
-  "ivory-zari": "Ivory",
+  
   "royal-maroon": "Maroon",
   "emerald-gold": "Emerald",
 };
