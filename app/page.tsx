@@ -413,7 +413,6 @@ const sku1133Variants: SareeVariant[] = [
   { code: "1133-C", label: "Mustard & Rose", swatch: "#d4a843", image: "/saree/cs-1133-mustard-rose.jpg" },
   { code: "1133-D", label: "Rust & Sky", swatch: "#b55d3d", image: "/saree/cs-1133-rust-sky.jpg" },
   { code: "1133-E", label: "Pista & Rose", swatch: "#9cb89c", image: "/saree/cs-1133-pista-rose.jpg" },
-  { code: "1133-F", label: "Berry & Pista", swatch: "#8a3b58", image: "/saree/cs-1133-berry-pista.jpg" },
 ];
 
 const sku1261Variants: SareeVariant[] = [
@@ -519,13 +518,13 @@ const collections: SareeItem[] = [
     id: "cs-1133-set",
     code: "1133-A",
     category: "Cotton Silk",
-    badge: "SKU 1133 • 6 Shades",
+    badge: "SKU 1133 • 5 Shades",
     title: "Cotton Silk — SKU 1133",
     price: PRICE_PER_SAREE,
     lengthInfo: LENGTH_INFO,
     fabric: "Soft cotton-silk weave with subtle motifs",
     borderInfo: "Zari border with pallu & tassels",
-    note: "6 shades available",
+    note: "5 shades available",
     image: sku1133Variants[0].image,
     variants: sku1133Variants,
   },
