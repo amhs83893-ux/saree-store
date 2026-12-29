@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261228-1313-v1";
+export const IMG_VER = "v=20261229-1310-v1";
 
 export function withImgVer(src: string) {
   if (!src) return src;
@@ -173,6 +173,72 @@ export const sku1305Variants: SareeVariant[] = [
     swatch: "#2c2f33",
     image: sku1305BlackGreyImages[0],
     images: sku1305BlackGreyImages,
+  },
+];
+
+const SKU1310_FOLDER =
+  "/saree/SKU1310%20Cotton%20Silk%20Saree%20with%20Copper%20Zari%20Border";
+
+export const sku1310Variants: SareeVariant[] = [
+  {
+    code: "1310-MR",
+    label: "Maroon",
+    swatch: "#6b1d2f",
+    image: `${SKU1310_FOLDER}/SKU1310-%20Maroon-Cotton-Silk-Banarasi.jpg`,
+    images: [
+      `${SKU1310_FOLDER}/SKU1310-%20Maroon-Cotton-Silk-Banarasi.jpg`,
+      `${SKU1310_FOLDER}/SKU1310-%20Maroon-Cotton-Silk-Banarasi%20Back.webp`,
+      `${SKU1310_FOLDER}/SKU1310-%20Maroon-Cotton-Silk-Banarasi%20CloseUp.webp`,
+      `${SKU1310_FOLDER}/SKU1310-%20Maroon-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
+  },
+  {
+    code: "1310-NB",
+    label: "Navy Blue",
+    swatch: "#192b52",
+    image: `${SKU1310_FOLDER}/SKU1310-Navy-Blue-Cotton-Silk-Banarasi.jpg`,
+    images: [
+      `${SKU1310_FOLDER}/SKU1310-Navy-Blue-Cotton-Silk-Banarasi.jpg`,
+      `${SKU1310_FOLDER}/SKU1310-Navy-Blue-Cotton-Silk-Banarasi%20Back.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Navy-Blue-Cotton-Silk-Banarasi%20CloseUp.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Navy-Blue-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
+  },
+  {
+    code: "1310-RP",
+    label: "Rani Pink",
+    swatch: "#b8286a",
+    image: `${SKU1310_FOLDER}/SKU1310-Rani-Pink-Cotton-Silk-Banarasi.jpg`,
+    images: [
+      `${SKU1310_FOLDER}/SKU1310-Rani-Pink-Cotton-Silk-Banarasi.jpg`,
+      `${SKU1310_FOLDER}/SKU1310-Rani-Pink-Cotton-Silk-Banarasi%20Back.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Rani-Pink-Cotton-Silk-Banarasi%20CloseUp.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Rani-Pink-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
+  },
+  {
+    code: "1310-RB",
+    label: "Royal Blue",
+    swatch: "#24479e",
+    image: `${SKU1310_FOLDER}/SKU1310-Royal-Blue-Cotton-Silk-Banarasi.jpg`,
+    images: [
+      `${SKU1310_FOLDER}/SKU1310-Royal-Blue-Cotton-Silk-Banarasi.jpg`,
+      `${SKU1310_FOLDER}/SKU1310-Royal-Blue-Cotton-Silk-Banarasi%20Back.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Royal-Blue-Cotton-Silk-Banarasi%20CloseUp.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Royal-Blue-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
+  },
+  {
+    code: "1310-TG",
+    label: "Teal Green",
+    swatch: "#1f7a6d",
+    image: `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi.jpg`,
+    images: [
+      `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi.jpg`,
+      `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi%20Back.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi%20CloseUp.webp`,
+      `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
   },
 ];
 
@@ -474,6 +540,20 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 
 export const collections: SareeItem[] = [
   {
+    id: "copper-zari-1310",
+    code: "1310-MR",
+    category: "Cotton Silk",
+    badge: "SKU 1310 • 5 Shades",
+    title: "Copper Zari Cotton Silk — 1310",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Cotton silk weave with copper zari border",
+    borderInfo: "Copper zari border & pallu",
+    note: "Maroon, Navy Blue, Rani Pink, Royal Blue & Teal Green",
+    image: sku1310Variants[0].image,
+    variants: sku1310Variants,
+  },
+  {
     id: "copper-zari-1312",
     code: "1312-BG",
     category: "Cotton Silk",
@@ -534,7 +614,7 @@ export const collections: SareeItem[] = [
     code: "1298-BK",
     category: "Banarasi Silk",
     badge: "SKU 1298 • 6 Shades",
-    title: "Paisley Buta Copper Silk — 1298",
+    title: "Paisley Buta Copper Zari Silk — 1298",
     price: PRICE_PER_SAREE,
     lengthInfo: LENGTH_INFO,
     fabric: "Soft silk weave with woven paisley buta motifs",
@@ -561,8 +641,8 @@ export const collections: SareeItem[] = [
     id: "copper-zari-1268",
     code: "1268-BG",
     category: "Banarasi Silk",
-    badge: "Copper Floral • 7 Shades",
-    title: "Copper Floral Buta Banarasi — 1268",
+    badge: "Copper Zari • 7 Shades",
+    title: "Copper Zari Floral Buta Banarasi — 1268",
     price: PRICE_PER_SAREE,
     lengthInfo: LENGTH_INFO,
     fabric: "Soft silk Banarasi weave with copper zari floral buta",
@@ -597,6 +677,19 @@ export const collections: SareeItem[] = [
     borderInfo: "Defined border and balanced pallu pattern",
     note: "Daily wear & boutique stock",
     image: "/saree/power-loom-1.jpeg",
+  },
+  {
+    id: "banarasi-silk-saree",
+    code: "SSS-BS-699",
+    category: "Banarasi Silk",
+    badge: "Banarasi Silk",
+    title: "Banarasi Silk Saree",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Rich Banarasi silk weave",
+    borderInfo: "Traditional border and ornate pallu motif",
+    note: "Festive pick",
+    image: copper1268Variants[0].image,
   },
   {
     id: "cs-1133-set",
