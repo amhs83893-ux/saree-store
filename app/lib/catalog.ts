@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20261229-1310-v1";
+export const IMG_VER = "v=20261229-1336-v1";
 
 export function withImgVer(src: string) {
   if (!src) return src;
@@ -238,6 +238,86 @@ export const sku1310Variants: SareeVariant[] = [
       `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi%20Back.webp`,
       `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi%20CloseUp.webp`,
       `${SKU1310_FOLDER}/SKU1310-Teal-Green-Cotton-Silk-Banarasi-Collage.webp`,
+    ],
+  },
+];
+
+const SKU1336_FOLDER = "/saree/SKU1336%20South%20Indian%20Silk";
+
+export const sku1336Variants: SareeVariant[] = [
+  {
+    code: "1336-MR",
+    label: "Maroon Red",
+    swatch: "#6b1d2f",
+    image: `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Closeup.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Maroon-Red-South-Indian-Saree-Collage.webp`,
+    ],
+  },
+  {
+    code: "1336-NB",
+    label: "Navy Blue",
+    swatch: "#192b52",
+    image: `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Closeup.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Navy-Blue-South-Indian-Saree-Collage.webp`,
+    ],
+  },
+  {
+    code: "1336-PR",
+    label: "Purple",
+    swatch: "#5a2d6b",
+    image: `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Closeup.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Purple-South-Indian-Saree-Collage.webp`,
+    ],
+  },
+  {
+    code: "1336-RP",
+    label: "Rani Pink",
+    swatch: "#b8286a",
+    image: `${SKU1336_FOLDER}/SKU1336-Rani-Pink-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Rani-Pink-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Rani-Pink-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Rani-Pink-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Rani-Pink-South-Indian-Saree-Closeup.webp`,
+    ],
+  },
+  {
+    code: "1336-RB",
+    label: "Royal Blue",
+    swatch: "#24479e",
+    image: `${SKU1336_FOLDER}/SKU1336-Royal-Blue-South-Indian-Saree-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Royal-Blue-South-Indian-Saree-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Royal-Blue-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Royal-Blue-South-Indian-Saree-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Royal-Blue-South-Indian-Saree-Closeup.webp`,
+    ],
+  },
+  {
+    code: "1336-TG",
+    label: "Teal Green",
+    swatch: "#1f7a6d",
+    image: `${SKU1336_FOLDER}/SKU1336-Teal-Green-South-Indian-Saree-Front.jpg`,
+    images: [
+      `${SKU1336_FOLDER}/SKU1336-Teal-Green-South-Indian-Saree-Front.jpg`,
+      `${SKU1336_FOLDER}/SKU1336-Teal-Green-South-Indian-Saree-Side.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Teal-Green-South-Indian-Saree-Back.webp`,
+      `${SKU1336_FOLDER}/SKU1336-Teal-Green-South-Indian-Saree-Closeup.webp`,
     ],
   },
 ];
@@ -539,6 +619,20 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 export const collections: SareeItem[] = [
+  {
+    id: "south-indian-silk-1336",
+    code: "1336-MR",
+    category: "Banarasi Silk",
+    badge: "SKU 1336 • 6 Shades",
+    title: "South Indian Silk Saree — 1336",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft South Indian silk weave",
+    borderInfo: "Traditional woven border & pallu",
+    note: "Maroon Red, Navy Blue, Purple, Rani Pink, Royal Blue & Teal Green",
+    image: sku1336Variants[0].image,
+    variants: sku1336Variants,
+  },
   {
     id: "copper-zari-1310",
     code: "1310-MR",
