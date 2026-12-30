@@ -1322,8 +1322,8 @@ export default function HomePage() {
         MAU ({PICKUP_PINCODE})
       </div>
 
-      <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-3 px-4 py-3 sm:px-8 md:grid-cols-[1fr_auto_1fr]">
+     <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+  <div className="flex items-center gap-4 sm:gap-6">
   <a href="#" className="shrink-0">
     <img
       src={withImgVer("/saree/logo.jpg")}
