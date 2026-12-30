@@ -1345,21 +1345,23 @@ export default function HomePage() {
             </a>
           </nav>
 
-       <div className="col-span-2 md:col-span-1 md:text-center">
-  <a
-    href="#"
-    className="inline-flex items-center justify-center gap-2 border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-wide text-[var(--text-main)]"
-  >
-    <img
-      src={withImgVer("/saree/logo.png")}
-      alt="Shri Sharda Saree"
-      className="h-8 w-8 rounded-full object-cover ring-1 ring-[#c69c3a]/60"
-    />
-    <span>SHRI SHARDA SAREE</span>
-  </a>
-  <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
-    ROYAL LOOM • MAU
-  </p>
+ <div className="col-span-2 flex items-center justify-center gap-2.5 md:col-span-1">
+  <img
+    src={withImgVer("/saree/logo.png")}
+    alt="Shri Sharda Saree"
+    className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[#c69c3a]/60"
+  />
+  <div className="text-center">
+    <a
+      href="#"
+      className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-wide text-[var(--text-main)]"
+    >
+      SHRI SHARDA SAREE
+    </a>
+    <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
+      ROYAL LOOM • MAU
+    </p>
+  </div>
 </div>
           <div className="flex items-center justify-end gap-2">
             <button
