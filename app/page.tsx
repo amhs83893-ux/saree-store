@@ -1409,9 +1409,9 @@ export default function HomePage() {
                 )
               )}
             </div>
-          </div>
-        </div>
-      </header>
+         </div>
+  </div>
+</header>
 
       {bagToast && (
         <div className="fixed top-24 right-5 z-40 rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-4 py-2.5 text-xs font-medium text-[var(--accent-soft)] shadow-lg">
