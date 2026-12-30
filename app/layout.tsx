@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
 import "./globals.css";
+import { withImgVer } from "./lib/catalog";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -14,10 +15,17 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
+const logoUrl = withImgVer("/saree/logo.png");
+
 export const metadata: Metadata = {
   title: "Shri Sharda Saree | Royal Loom • Mau",
   description:
     "Direct powerloom sarees (6.1m saree + 0.8m blouse), prepaid retail, order tracking, and B2B wholesale from Khairabad Bazar, Mau.",
+  icons: {
+    icon: logoUrl,
+    shortcut: logoUrl,
+    apple: logoUrl,
+  },
 };
 
 export default function RootLayout({
