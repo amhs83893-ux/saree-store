@@ -1323,7 +1323,14 @@ export default function HomePage() {
       </div>
 
       <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
-        <div className="mx-auto grid max-w-7xl grid-cols-3 items-center gap-2 px-4 py-4 sm:px-8">
+        <div className="flex items-center gap-3">
+  <a href="#" className="shrink-0">
+    <img
+      src={withImgVer("/saree/logo.jpg")}
+      alt="Shri Sharda Saree"
+      className="h-14 w-14 rounded-full object-cover ring-2 ring-[#c69c3a]/70 sm:h-16 sm:w-16"
+    />
+  </a>
           <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
             <a
               href="#lookbook"
