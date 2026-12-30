@@ -1322,18 +1322,18 @@ export default function HomePage() {
         MAU ({PICKUP_PINCODE})
       </div>
 
-     <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
-  <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-8">
+ <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
+  <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 sm:px-8">
     {/* 1. बाईं तरफ: लोगो + Lookbook / Shop / Wholesale */}
-    <div className="flex items-center gap-4 sm:gap-6">
+    <div className="flex items-center justify-start gap-4 sm:gap-6">
       <a href="#" className="shrink-0">
         <img
           src={withImgVer("/saree/logo.jpg")}
           alt="Shri Sharda Saree"
-          className="h-14 w-14 rounded-full object-cover ring-2 ring-[#c69c3a]/70 sm:h-16 sm:w-16"
+          className="h-12 w-12 rounded-full object-cover ring-2 ring-[#c69c3a]/70 sm:h-14 sm:w-14"
         />
       </a>
-      <nav className="hidden items-center gap-6 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
+      <nav className="hidden items-center gap-5 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
         <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
           Lookbook
         </a>
@@ -1346,11 +1346,11 @@ export default function HomePage() {
       </nav>
     </div>
 
-    {/* 2. बीच में: SHRI SHARDA SAREE */}
+    {/* 2. बिल्कुल बीच में: SHRI SHARDA SAREE */}
     <div className="text-center">
       <a
         href="#"
-        className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-wide text-[var(--text-main)] sm:text-xl"
+        className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-base font-bold tracking-wide text-[var(--text-main)] sm:text-xl"
       >
         SHRI SHARDA SAREE
       </a>
@@ -1367,23 +1367,23 @@ export default function HomePage() {
           setTrackResult(trackedOrders[0] ?? null);
           setTrackModalOpen(true);
         }}
-        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-2 text-[11px]"
+        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-main)] transition hover:opacity-80"
       >
         Track ({trackedOrders.length})
       </button>
       <button
         type="button"
         onClick={() => setBagOpen(true)}
-        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-2 text-[11px]"
+        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-90"
       >
         Bag ({bagCount})
       </button>
     </div>
   </div>
 
-  {/* Theme Switcher बार */}
-  <div className="border-t border-[var(--accent)]/20 bg-[var(--bg-soft)] px-4 py-2">
-    <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 text-[11px] sm:px-4">
+  {/* Theme Switcher की अलग पतली पट्टी */}
+  <div className="border-t border-[var(--accent)]/20 bg-[var(--bg-soft)] px-4 py-1.5 sm:px-8">
+    <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 text-[11px]">
       <span className="font-medium text-[var(--text-muted)]">Theme Switcher:</span>
       <div className="flex items-center gap-1.5">
         {(["ivory-zari", "royal-maroon", "emerald-gold"] as const).map((t) => (
@@ -1393,8 +1393,8 @@ export default function HomePage() {
             onClick={() => setThemeName(t)}
             className={
               themeName === t
-                ? "rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-2.5 py-1 text-[10px] font-semibold uppercase"
-                : "rounded-sm border border-[var(--accent)]/40 bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-medium uppercase"
+                ? "rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-2.5 py-1 text-[10px] font-semibold uppercase text-white"
+                : "rounded-sm border border-[var(--accent)]/40 bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-medium uppercase text-[var(--text-main)]"
             }
           >
             {themeLabels[t]}
