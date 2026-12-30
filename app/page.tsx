@@ -1346,7 +1346,17 @@ export default function HomePage() {
           </nav>
 
           <div className="col-span-2 md:col-span-1 md:text-center">
-            <a
+             <a
+  href="#"
+  className="inline-flex items-center justify-center gap-2 border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] ..."
+>
+  <img
+    src={withImgVer("/saree/logo.png")}
+    alt="Shri Sharda Saree"
+    className="h-8 w-8 rounded-full object-cover ring-1 ring-[#c69c3a]/60"
+  />
+  <span>Shri Sharda Saree</span>
+</a>
               href="#"
               className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-[0.12em] text-[var(--text-main)] sm:text-2xl"
             >
