@@ -1352,8 +1352,7 @@ export default function HomePage() {
             </a>
           </nav>
 
- <div className="col-span-2 flex items-center justify-center gap-2.5 md:col-span-1">
-
+<div className="col-span-2 text-center md:col-span-1">
   <div className="text-center">
     <a
       href="#"
