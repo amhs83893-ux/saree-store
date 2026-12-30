@@ -1347,7 +1347,7 @@ export default function HomePage() {
 
  <div className="col-span-2 flex items-center justify-center gap-2.5 md:col-span-1">
   <img
-    src={withImgVer("/saree/logo.jng")}
+    src={withImgVer("/saree/logo.jpg")}
     alt="Shri Sharda Saree"
     className="h-9 w-9 shrink-0 rounded-full object-cover ring-1 ring-[#c69c3a]/60"
   />
