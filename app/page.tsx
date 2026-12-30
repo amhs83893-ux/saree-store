@@ -1357,12 +1357,7 @@ export default function HomePage() {
   />
   <span>Shri Sharda Saree</span>
 </a>
-              href="#"
-              className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-lg font-bold tracking-[0.12em] text-[var(--text-main)] sm:text-2xl"
-            >
-              SHRI SHARDA SAREE
-            </a>
-            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
+            
               ROYAL LOOM • MAU
             </p>
           </div>
