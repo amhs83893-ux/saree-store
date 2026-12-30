@@ -15,7 +15,7 @@ const inter = Inter({
   weight: ["400", "500", "600", "700"],
 });
 
-const logoUrl = withImgVer("/saree/logo.png");
+const logoUrl = withImgVer("/saree/logo.jpg");
 
 export const metadata: Metadata = {
   title: "Shri Sharda Saree | Royal Loom • Mau",
