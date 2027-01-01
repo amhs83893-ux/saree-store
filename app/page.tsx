@@ -22,7 +22,7 @@ const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
 const BAG_STORAGE_KEY = "sss_bag_v1";
-const IMG_VER = "v=20270101-1320";
+const IMG_VER = "v=20270101-banners";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -383,6 +383,20 @@ const sku1320Variants: SareeVariant[] = [
 
 const heroBanners = [
   {
+    src: "/saree/banner-new_3.jpg",
+    alt: "Copper Zari Border Saree Draped Editorial Banner",
+    kicker: "NEW ARRIVAL • DIRECT FROM LOOM",
+    title: "Timeless drape, woven to last",
+    subtitle: `Soft weave with rich zari border & tassel pallu (${LENGTH_INFO}) at flat ₹${PRICE_PER_SAREE}, shipping extra.`,
+  },
+  {
+    src: "/saree/banner-new_2.jpg",
+    alt: "Assorted Loom Sarees Wholesale Lot Banner",
+    kicker: "WHOLESALE & RETAIL SETS • KHAIRABAD BAZAR, MAU",
+    title: "Curated shades for every counter",
+    subtitle: `Assorted festive & daily-wear lots with prepaid dispatch, live tracking, and direct B2B quotes.`,
+  },
+  {
     src: sku1320Variants[0].image,
     alt: "Boota Contrast Border Saree 1320",
     kicker: "NEW ARRIVAL • SKU 1320 (11 SHADES)",
@@ -407,7 +421,7 @@ const heroBanners = [
     src: sku1298BlackImages[0],
     alt: "Paisley Buta Copper Zari Border Soft Silk Saree 1298",
     kicker: "NEW ARRIVAL • SKU 1298 (6 SHADES)",
-    title: "Paisley Buta Copper  Silk — 1298",
+    title: "Paisley Buta Copper Silk — 1298",
     subtitle: `Black, Blue, Dark Purple, Mauve, Purple & Red (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
   },
   {
@@ -760,7 +774,7 @@ const policyContent: Record<
 > = {
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: January 1, 2027",
     sections: [
       {
         heading: "Overview",
@@ -777,7 +791,7 @@ const policyContent: Record<
   },
   shipping: {
     title: "Shipping Policy",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: January 1, 2027",
     sections: [
       {
         heading: "Prepaid Dispatch & Shipping Charges",
@@ -791,7 +805,7 @@ const policyContent: Record<
   },
   terms: {
     title: "Terms & Conditions",
-    updated: "Last updated: December 26, 2026",
+    updated: "Last updated: January 1, 2027",
     sections: [
       {
         heading: "Specs, Pricing & Shades",
@@ -2139,7 +2153,7 @@ export default function HomePage() {
           </div>
 
           <div className="flex flex-col items-start justify-between gap-4 pt-5 text-[11px] text-[#8f958c] sm:flex-row sm:items-center">
-            <p>© 2026 Shri Sharda Saree. All rights reserved.</p>
+            <p>© 2027 Shri Sharda Saree. All rights reserved.</p>
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#a3a89f]">
                 SECURE CHECKOUT
