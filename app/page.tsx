@@ -22,7 +22,7 @@ const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
 const BAG_STORAGE_KEY = "sss_bag_v1";
-const IMG_VER = "v=20261226-1311";
+const IMG_VER = "v=20270101-1320";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -174,6 +174,7 @@ const sku1297MintImages = [
 ];
 
 const SKU1311_FOLDER = "/saree/SKU1311%20Checks%20Butta%20Cotton%20Silk";
+const SKU1320_FOLDER = "/saree/1320_Boota-Contrast-Border-Saree";
 
 type SareeVariant = {
   code: string;
@@ -234,7 +235,160 @@ const sku1311Variants: SareeVariant[] = [
   },
 ];
 
+const sku1320Variants: SareeVariant[] = [
+  {
+    code: "1320-BG",
+    label: "Bottle Green",
+    swatch: "#164232",
+    image: `${SKU1320_FOLDER}/1320_Bottle-Green_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Bottle-Green_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Bottle-Green_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Bottle-Green_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Bottle-Green_Closeup.webp`,
+      `${SKU1320_FOLDER}/1320_Bottle-Green_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-DG",
+    label: "Dark Green",
+    swatch: "#1e4d3b",
+    image: `${SKU1320_FOLDER}/1320_Dark-Green_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Dark-Green_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Dark-Green_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Dark-Green_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Dark-Green_CloseUp.webp`,
+      `${SKU1320_FOLDER}/1320_Dark-Green_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-NB",
+    label: "Navy Blue",
+    swatch: "#192b52",
+    image: `${SKU1320_FOLDER}/1320_Navy-Blue_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Navy-Blue_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Navy-Blue_Side.jpg.webp`,
+      `${SKU1320_FOLDER}/1320_Navy-Blue_Back.jpg.webp`,
+      `${SKU1320_FOLDER}/1320_Navy-Blue_Closeup.jpg.webp`,
+      `${SKU1320_FOLDER}/1320_Navy-Blue_Collage.jpg.webp`,
+    ],
+  },
+  {
+    code: "1320-PR",
+    label: "Purple",
+    swatch: "#5a2d6b",
+    image: `${SKU1320_FOLDER}/1320_Purple_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Purple_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Purple_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Purple_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Purple_Closeup.webp`,
+      `${SKU1320_FOLDER}/1320_Purple_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-RB",
+    label: "Royal Blue",
+    swatch: "#24479e",
+    image: `${SKU1320_FOLDER}/1320_Royal-Blue_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Royal-Blue_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Royal-Blue_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Royal-Blue_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Royal-Blue_CloseUp.webp`,
+      `${SKU1320_FOLDER}/1320_Royal-Blue_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-TG",
+    label: "Teal Green",
+    swatch: "#1f7a6d",
+    image: `${SKU1320_FOLDER}/1320_Teal-Green_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Teal-Green_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Teal-Green_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Teal-Green_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Teal-Green_CloseUp.webp`,
+      `${SKU1320_FOLDER}/1320_Teal-Green_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-WM",
+    label: "Wine Maroon",
+    swatch: "#5a141c",
+    image: `${SKU1320_FOLDER}/1320_Wine-Maroon_Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/1320_Wine-Maroon_Front.jpg`,
+      `${SKU1320_FOLDER}/1320_Wine-Maroon_Side.webp`,
+      `${SKU1320_FOLDER}/1320_Wine-Maroon_Back.webp`,
+      `${SKU1320_FOLDER}/1320_Wine-Maroon_Closeup.webp`,
+      `${SKU1320_FOLDER}/1320_Wine-Maroon_Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-OG",
+    label: "Olive Green",
+    swatch: "#5b6336",
+    image: `${SKU1320_FOLDER}/SKU1320-Olive-Green-Front%20(1).jpg`,
+    images: [
+      `${SKU1320_FOLDER}/SKU1320-Olive-Green-Front%20(1).jpg`,
+      `${SKU1320_FOLDER}/SKU1320-Olive-Green-Side.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Olive-Green-Back.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Olive-Green-CloseUp.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Olive-Green-Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-PSI",
+    label: "Purple South Indian",
+    swatch: "#633282",
+    image: `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-Front.jpg`,
+      `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-Side.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-Back.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-CloseUp.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Purple-South-Indian-Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-RSI",
+    label: "Royal Blue South Indian",
+    swatch: "#2c52b3",
+    image: `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-Front.jpg`,
+      `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-Side.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-Back.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-CloseUp.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Royal-Blue-South-Indian-Collage.webp`,
+    ],
+  },
+  {
+    code: "1320-TSI",
+    label: "Teal Green South Indian",
+    swatch: "#156d6b",
+    image: `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-Front.jpg`,
+    images: [
+      `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-Front.jpg`,
+      `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-Side.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-Back.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-CloseUp.webp`,
+      `${SKU1320_FOLDER}/SKU1320-Teal-Green-South-Indian-Collage.webp`,
+    ],
+  },
+];
+
 const heroBanners = [
+  {
+    src: sku1320Variants[0].image,
+    alt: "Boota Contrast Border Saree 1320",
+    kicker: "NEW ARRIVAL • SKU 1320 (11 SHADES)",
+    title: "Boota Contrast Border Saree — 1320",
+    subtitle: `11 shades including South Indian styles (${LENGTH_INFO}) at flat ₹${PRICE_PER_SAREE}.`,
+  },
   {
     src: "/saree/banner-new.png",
     alt: "Shri Sharda Saree Power Loom & Boutique Banner",
@@ -432,6 +586,20 @@ const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 
 const collections: SareeItem[] = [
   {
+    id: "boota-contrast-1320",
+    code: "1320-BG",
+    category: "Banarasi Silk",
+    badge: "SKU 1320 • 11 Shades",
+    title: "Boota Contrast Border Saree — 1320",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft silk weave with woven boota motifs",
+    borderInfo: "Contrast woven border & pallu",
+    note: "11 shades available (incl. South Indian styles)",
+    image: sku1320Variants[0].image,
+    variants: sku1320Variants,
+  },
+  {
     id: "checks-butta-1311",
     code: "1311-BK",
     category: "Cotton Silk",
@@ -546,6 +714,13 @@ const collections: SareeItem[] = [
 
 const lookbookCards = [
   {
+    tag: "Boota Silk • 1320",
+    title: "Boota Contrast Border Saree",
+    caption: "11 shades • South Indian & classic weaves.",
+    category: "Banarasi Silk" as const,
+    images: sku1320Variants.map((v) => v.image),
+  },
+  {
     tag: "Checks Cotton • 1311",
     title: "Checks Butta Cotton Silk",
     caption: "4 shades • Copper zari & tassel pallu.",
@@ -558,13 +733,6 @@ const lookbookCards = [
     caption: "6 shades • Front, Back & CloseUp.",
     category: "Banarasi Silk" as const,
     images: sku1298Variants.map((v) => v.image),
-  },
-  {
-    tag: "Copper Zari • 1268",
-    title: "Banarasi Floral Buta",
-    caption: "All 7 shades rotating • Soft silk weave.",
-    category: "Banarasi Silk" as const,
-    images: copper1268Variants.map((v) => v.image),
   },
 ];
 
@@ -766,6 +934,7 @@ export default function HomePage() {
     useState<"All" | SareeItem["category"]>("All");
   const [searchQuery, setSearchQuery] = useState("");
   const [cardVariantMap, setCardVariantMap] = useState<Record<string, string>>({
+    "boota-contrast-1320": sku1320Variants[0].code,
     "checks-butta-1311": sku1311Variants[0].code,
     "paisley-copper-1298": sku1298Variants[0].code,
     "cream-cotton-1274": sku1274Variants[0].code,
@@ -1322,88 +1491,84 @@ export default function HomePage() {
         MAU ({PICKUP_PINCODE})
       </div>
 
- <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
-  <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 sm:px-8">
-    {/* 1. बाईं तरफ: लोगो + Lookbook / Shop / Wholesale */}
-    <div className="flex items-center justify-start gap-4 sm:gap-6">
-      <a href="#" className="shrink-0">
-        <img
-          src={withImgVer("/saree/logo.jpg")}
-          alt="Shri Sharda Saree"
-          className="h-12 w-12 rounded-full object-cover ring-2 ring-[#c69c3a]/70 sm:h-14 sm:w-14"
-        />
-      </a>
-      <nav className="hidden items-center gap-5 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
-        <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-          Lookbook
-        </a>
-        <a href="/shop" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-          Shop
-        </a>
-        <a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
-          Wholesale
-        </a>
-      </nav>
-    </div>
+      <header className="sticky top-0 z-20 border-b border-[var(--accent)]/35 bg-[var(--bg-page)]/95 backdrop-blur-md">
+        <div className="mx-auto grid max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 py-3 sm:px-8">
+          <div className="flex items-center justify-start gap-4 sm:gap-6">
+            <a href="#" className="shrink-0">
+              <img
+                src={withImgVer("/saree/logo.jpg")}
+                alt="Shri Sharda Saree"
+                className="h-12 w-12 rounded-full object-cover ring-2 ring-[#c69c3a]/70 sm:h-14 sm:w-14"
+              />
+            </a>
+            <nav className="hidden items-center gap-5 text-[12px] font-medium tracking-[0.08em] text-[var(--text-muted)] md:flex">
+              <a href="#lookbook" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
+                Lookbook
+              </a>
+              <a href="/shop" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
+                Shop
+              </a>
+              <a href="#wholesale-b2b" className="whitespace-nowrap transition hover:text-[var(--text-main)]">
+                Wholesale
+              </a>
+            </nav>
+          </div>
 
-    {/* 2. बिल्कुल बीच में: SHRI SHARDA SAREE */}
-    <div className="text-center">
-      <a
-        href="#"
-        className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-base font-bold tracking-wide text-[var(--text-main)] sm:text-xl"
-      >
-        SHRI SHARDA SAREE
-      </a>
-      <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
-        ROYAL LOOM • MAU
-      </p>
-    </div>
+          <div className="text-center">
+            <a
+              href="#"
+              className="inline-block border-b border-[var(--accent)] pb-0.5 font-[family-name:var(--font-playfair)] text-base font-bold tracking-wide text-[var(--text-main)] sm:text-xl"
+            >
+              SHRI SHARDA SAREE
+            </a>
+            <p className="mt-0.5 text-[9px] font-medium uppercase tracking-[0.3em] text-[var(--text-muted)]">
+              ROYAL LOOM • MAU
+            </p>
+          </div>
 
-    {/* 3. दाईं तरफ: Track + Bag */}
-    <div className="flex items-center justify-end gap-2">
-      <button
-        type="button"
-        onClick={() => {
-          setTrackResult(trackedOrders[0] ?? null);
-          setTrackModalOpen(true);
-        }}
-        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-main)] transition hover:opacity-80"
-      >
-        Track ({trackedOrders.length})
-      </button>
-      <button
-        type="button"
-        onClick={() => setBagOpen(true)}
-        className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-90"
-      >
-        Bag ({bagCount})
-      </button>
-    </div>
-  </div>
+          <div className="flex items-center justify-end gap-2">
+            <button
+              type="button"
+              onClick={() => {
+                setTrackResult(trackedOrders[0] ?? null);
+                setTrackModalOpen(true);
+              }}
+              className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--bg-surface)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-main)] transition hover:opacity-80"
+            >
+              Track ({trackedOrders.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => setBagOpen(true)}
+              className="shrink-0 whitespace-nowrap rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-3.5 py-1.5 text-[11px] font-semibold text-white transition hover:opacity-90"
+            >
+              Bag ({bagCount})
+            </button>
+          </div>
+        </div>
 
-  {/* Theme Switcher की अलग पतली पट्टी */}
-  <div className="border-t border-[var(--accent)]/20 bg-[var(--bg-soft)] px-4 py-1.5 sm:px-8">
-    <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 text-[11px]">
-      <span className="font-medium text-[var(--text-muted)]">Theme Switcher:</span>
-      <div className="flex items-center gap-1.5">
-        {(["ivory-zari", "royal-maroon", "emerald-gold"] as const).map((t) => (
-          <button
-            key={t}
-            type="button"
-            onClick={() => setThemeName(t)}
-            className={
-              themeName === t
-                ? "rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-2.5 py-1 text-[10px] font-semibold uppercase text-white"
-                : "rounded-sm border border-[var(--accent)]/40 bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-medium uppercase text-[var(--text-main)]"
-            }
-          >
-            {themeLabels[t]}
-          </button>
-        ))}
-      </div>
-    </div>
-  </div>
-</header>
+        <div className="border-t border-[var(--accent)]/20 bg-[var(--bg-soft)] px-4 py-1.5 sm:px-8">
+          <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 text-[11px]">
+            <span className="font-medium text-[var(--text-muted)]">Theme Switcher:</span>
+            <div className="flex items-center gap-1.5">
+              {(["ivory-zari", "royal-maroon", "emerald-gold"] as const).map((t) => (
+                <button
+                  key={t}
+                  type="button"
+                  onClick={() => setThemeName(t)}
+                  className={
+                    themeName === t
+                      ? "rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-2.5 py-1 text-[10px] font-semibold uppercase text-white"
+                      : "rounded-sm border border-[var(--accent)]/40 bg-[var(--bg-surface)] px-2.5 py-1 text-[10px] font-medium uppercase text-[var(--text-main)]"
+                  }
+                >
+                  {themeLabels[t]}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </header>
 
       {bagToast && (
         <div className="fixed top-24 right-5 z-40 rounded-sm border border-[var(--accent)] bg-[var(--dark-panel)] px-4 py-2.5 text-xs font-medium text-[var(--accent-soft)] shadow-lg">
@@ -1643,7 +1808,7 @@ export default function HomePage() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search saree or code (1311, 1298, 1274, 1268)..."
+              placeholder="Search saree or code (1320, 1311, 1298, 1274, 1268)..."
               className="rounded-sm border border-[var(--accent)]/50 bg-[var(--bg-surface)] px-3.5 py-2 text-xs text-[var(--text-main)] focus:border-[var(--dark-panel)] focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
