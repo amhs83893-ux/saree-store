@@ -22,7 +22,7 @@ const QR_IMAGE_PATH = "/saree/qr.png";
 const PICKUP_PINCODE = "276403";
 const ORDERS_STORAGE_KEY = "sss_orders_v1";
 const BAG_STORAGE_KEY = "sss_bag_v1";
-const IMG_VER = "v=20270101-banners";
+const IMG_VER = "v=20270101-3banners";
 
 function withImgVer(src: string) {
   if (!src) return src;
@@ -397,53 +397,11 @@ const heroBanners = [
     subtitle: `Assorted festive & daily-wear lots with prepaid dispatch, live tracking, and direct B2B quotes.`,
   },
   {
-    src: sku1320Variants[0].image,
-    alt: "Boota Contrast Border Saree 1320",
-    kicker: "NEW ARRIVAL • SKU 1320 (11 SHADES)",
-    title: "Boota Contrast Border Saree — 1320",
-    subtitle: `11 shades including South Indian styles (${LENGTH_INFO}) at flat ₹${PRICE_PER_SAREE}.`,
-  },
-  {
     src: "/saree/banner-new.png",
     alt: "Shri Sharda Saree Power Loom & Boutique Banner",
     kicker: "DIRECT POWER LOOM UNIT • KHAIRABAD BAZAR, MAU",
     title: "Quiet luxury, woven in Mau",
     subtitle: `Prepaid retail at flat ₹${PRICE_PER_SAREE} (${LENGTH_INFO}, shipping extra) with Razorpay & UPI, plus bulk B2B dispatch.`,
-  },
-  {
-    src: sku1311Variants[0].image,
-    alt: "Checks Butta Cotton Silk Saree 1311",
-    kicker: "NEW ARRIVAL • SKU 1311 (4 SHADES)",
-    title: "Checks Butta Cotton Silk — 1311",
-    subtitle: `Black, Grey Blue, Maroon & Royal Blue (${LENGTH_INFO}) with Copper Zari Border & Tassel Pallu.`,
-  },
-  {
-    src: sku1298BlackImages[0],
-    alt: "Paisley Buta Copper Zari Border Soft Silk Saree 1298",
-    kicker: "NEW ARRIVAL • SKU 1298 (6 SHADES)",
-    title: "Paisley Buta Copper Silk — 1298",
-    subtitle: `Black, Blue, Dark Purple, Mauve, Purple & Red (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
-  },
-  {
-    src: sku1274GreenImages[0],
-    alt: "Cream Border Cotton Saree 1274",
-    kicker: "NEW ARRIVAL • SKU 1274 (4 SHADES)",
-    title: "Cream Border Cotton — 1274",
-    subtitle: `Green, Lavender, Pink & Sage Green borders (${LENGTH_INFO}) with Front, Back & CloseUp gallery.`,
-  },
-  {
-    src: copper1268BottleGreenImages[0],
-    alt: "Copper Zari Floral Buta Banarasi Saree 1268",
-    kicker: "NEW ARRIVAL • SKU 1268 (7 SHADES)",
-    title: "Copper Zari Floral Buta Banarasi",
-    subtitle: `Soft silk Banarasi weave (${LENGTH_INFO}) in Bottle Green, Teal Blue, Maroon, Navy, Olive, Purple & Royal Blue.`,
-  },
-  {
-    src: sku1297LimeImages[0],
-    alt: "Cotton Buti Pink Border Saree 1297",
-    kicker: "NEW ARRIVAL • SKU 1297 (2 SHADES)",
-    title: "Cotton Buti Pink Border — 1297",
-    subtitle: `Fresh Lime Green & Mint Green weaves (${LENGTH_INFO}) with contrast pink border & closeup gallery.`,
   },
 ];
 
