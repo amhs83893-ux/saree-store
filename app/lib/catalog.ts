@@ -9,7 +9,7 @@ export const QR_IMAGE_PATH = "/saree/qr.png";
 export const PICKUP_PINCODE = "276403";
 export const ORDERS_STORAGE_KEY = "sss_orders_v1";
 export const BAG_STORAGE_KEY = "sss_bag_v1";
-export const IMG_VER = "v=20270101-1320-v1";
+export const IMG_VER = "v=20270101-1750";
 
 export function withImgVer(src: string) {
   if (!src) return src;
@@ -57,6 +57,83 @@ export type BagEntry = {
   item: SareeItem;
   qty: number;
 };
+
+const SKU1750_FOLDER = "/saree/SKU1750-Linen-Silver-Butta-Saree";
+
+export const sku1750Variants: SareeVariant[] = [
+  {
+    code: "1750-BSB",
+    label: "Beige SkyBlue",
+    swatch: "#8cb3c9",
+    image: `${SKU1750_FOLDER}/SKU1750-Beige-SkyBlue-Saree-Front.webp`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-Beige-SkyBlue-Saree-Front.webp`,
+      `${SKU1750_FOLDER}/SKU1750-Beige-SkyBlue-Saree-Side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Beige-SkyBlue-Saree-Back.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Beige-SkyBlue-Saree-CloseUp.jpg`,
+    ],
+  },
+  {
+    code: "1750-GP",
+    label: "Grey Pink",
+    swatch: "#b88b9d",
+    image: `${SKU1750_FOLDER}/SKU1750-Grey-Pink-Saree-Front.jpg`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-Grey-Pink-Saree-Front.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Grey-Pink-Saree-Side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Grey-Pink-Saree-Back.webp`,
+      `${SKU1750_FOLDER}/SKU1750-Grey-Pink-Saree-CloseUp.jpg`,
+    ],
+  },
+  {
+    code: "1750-PG",
+    label: "Peach Grey",
+    swatch: "#d99b84",
+    image: `${SKU1750_FOLDER}/SKU1750-Peach-Grey-Saree-front.webp`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-Peach-Grey-Saree-front.webp`,
+      `${SKU1750_FOLDER}/SKU1750-Peach-Grey-Saree-Side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Peach-Grey-Saree-Back.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Peach-Grey-Saree-CloseUp.jpg`,
+    ],
+  },
+  {
+    code: "1750-PT",
+    label: "Pink Teal",
+    swatch: "#2f858d",
+    image: `${SKU1750_FOLDER}/SKU1750-Pink-Teal-Saree-Front.jpg`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-Pink-Teal-Saree-Front.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Pink-Teal-Saree-Side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Pink-Teal-Saree-Back.webp`,
+      `${SKU1750_FOLDER}/SKU1750-Pink-Teal-Saree-CloseUp.jpg`,
+    ],
+  },
+  {
+    code: "1750-SBB",
+    label: "SkyBlue Beige",
+    swatch: "#6fa3c7",
+    image: `${SKU1750_FOLDER}/SKU1750-SkyBlue-Beige-Saree-Front.jpg`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-SkyBlue-Beige-Saree-Front.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-SkyBlue-Beige-Saree-side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-SkyBlue-Beige-Saree-Back.webp`,
+      `${SKU1750_FOLDER}/SKU1750-SkyBlue-Beige-Saree-CloseUp.jpg`,
+    ],
+  },
+  {
+    code: "1750-TP",
+    label: "Teal Pink",
+    swatch: "#1f7a7d",
+    image: `${SKU1750_FOLDER}/SKU1750-Teal-Pink-Saree-Front.jpg`,
+    images: [
+      `${SKU1750_FOLDER}/SKU1750-Teal-Pink-Saree-Front.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Teal-Pink-Saree-Side.jpg`,
+      `${SKU1750_FOLDER}/SKU1750-Teal-Pink-Saree-Back.webp`,
+      `${SKU1750_FOLDER}/SKU1750-Teal-Pink-Saree-CloseUp.jpg`,
+    ],
+  },
+];
 
 const PAISLEY_1298_FOLDER =
   "/saree/Women%27s%20Paisley%20Buta%20Copper%20Zari%20Border%20Soft%20Silk_1298";
@@ -767,6 +844,20 @@ export const sku1268Variants: SareeVariant[] = copper1268Variants.map((v) => ({
 }));
 
 export const collections: SareeItem[] = [
+  {
+    id: "linen-silver-butta-1750",
+    code: "1750-BSB",
+    category: "Cotton Silk",
+    badge: "SKU 1750 • 6 Shades",
+    title: "Linen Silver Butta Saree — 1750",
+    price: PRICE_PER_SAREE,
+    lengthInfo: LENGTH_INFO,
+    fabric: "Soft linen weave with silver butta motifs",
+    borderInfo: "Contrast woven border & pallu",
+    note: "Beige SkyBlue, Grey Pink, Peach Grey, Pink Teal, SkyBlue Beige & Teal Pink",
+    image: sku1750Variants[0].image,
+    variants: sku1750Variants,
+  },
   {
     id: "boota-contrast-1320",
     code: "1320-BG",
